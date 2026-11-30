@@ -18,7 +18,7 @@
   onMount(async () => {
     try {
       const list = await api.vndbPendingChanges();
-      for (const p of list) ticked[keyOf(p)] = p.suggested;
+      for (const p of list) ticked[keyOf(p)] = p.suggested && !p.blocked;
       items = list;
     } catch (e) {
       error = errorText(e);
@@ -34,10 +34,11 @@
     }
     return [...m.values()].sort((a, b) => a.title.localeCompare(b.title));
   });
-  const chosen = $derived((items ?? []).filter((p) => ticked[keyOf(p)]));
+  const chosen = $derived((items ?? []).filter((p) => ticked[keyOf(p)] && !p.blocked));
+  const sendable = $derived((items ?? []).filter((p) => !p.blocked).length);
 
   function setAll(v: boolean) {
-    for (const p of items ?? []) ticked[keyOf(p)] = v;
+    for (const p of items ?? []) ticked[keyOf(p)] = v && !p.blocked;
   }
 
   async function review() {
@@ -69,11 +70,12 @@
       {#each groups as g (g.vnId)}
         <div class="game">{g.title} <span class="muted mono">{g.vnId}</span></div>
         {#each g.items as p (keyOf(p))}
-          <label class="row" class:off={!ticked[keyOf(p)]}>
-            <input type="checkbox" bind:checked={ticked[keyOf(p)]} />
-            <span class="field">{p.key.startsWith("release:") ? `Release: ${p.label}` : p.label}</span>
+          <label class="row" class:off={!ticked[keyOf(p)]} class:blocked={!!p.blocked}>
+            <input type="checkbox" bind:checked={ticked[keyOf(p)]} disabled={!!p.blocked} />
+            <span class="fname">{p.key.startsWith("release:") ? `Release: ${p.label}` : p.label}</span>
             <span class="local">{show(p.local)}</span>
             <span class="remote">{show(p.remote)}</span>
+            {#if p.blocked}<span class="why">Can't be sent: {p.blocked} (vndb.org/{p.vnId}).</span>{/if}
           </label>
         {/each}
       {/each}
@@ -81,7 +83,7 @@
   {/if}
 
   {#snippet footer()}
-    {#if items?.length}<span class="summary">{chosen.length} of {items.length} ticked</span>{/if}
+    {#if items?.length}<span class="summary">{chosen.length} of {sendable} ticked</span>{/if}
     <button class="btn" onclick={onclose}>Cancel</button>
     <button class="btn primary" onclick={review} disabled={!chosen.length}>Review and send…</button>
   {/snippet}
@@ -137,7 +139,15 @@
   .row.off {
     opacity: 0.6;
   }
-  .field {
+  .row.blocked {
+    cursor: default;
+  }
+  .why {
+    grid-column: 2 / -1;
+    color: var(--muted);
+    font-size: 12px;
+  }
+  .fname {
     color: var(--muted);
     min-width: 0;
     overflow: hidden;

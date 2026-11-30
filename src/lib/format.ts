@@ -110,6 +110,13 @@ export function platformName(code?: string | null): string {
   return PLATFORMS[code] ?? code;
 }
 
+/** A short list for one-row places like the info bar: the first `max` names, then "+N";
+ *  `title` holds the whole list for a tooltip (empty when nothing was cut). */
+export function shortList(names: string[], max = 3): { text: string; title: string } {
+  if (names.length <= max) return { text: names.join(", "), title: "" };
+  return { text: `${names.slice(0, max).join(", ")} +${names.length - max}`, title: names.join(", ") };
+}
+
 export function languageName(code?: string | null): string {
   if (!code) return "Unknown";
   return LANGS[code] ?? code;

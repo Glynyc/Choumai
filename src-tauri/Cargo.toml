@@ -1,6 +1,6 @@
 [package]
 name = "choumai"
-version = "0.1.1"
+version = "0.1.2"
 description = "Visual novel library and launcher"
 license = "GPL-3.0-or-later"
 repository = "https://github.com/Glynyc/Choumai"

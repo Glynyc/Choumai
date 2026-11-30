@@ -24,6 +24,8 @@ class Library {
   recent = $state<RecentGame[]>([]);
   /** Continue playing collapsed (saved as `continue_collapsed`). */
   continueCollapsed = $state(false);
+  /** Dim the covers of games with no active install (Settings → Library; default on). */
+  dimUninstalled = $state(true);
 
   search = $state("");
   sortKey = $state<SortKey>("name");
@@ -139,6 +141,7 @@ class Library {
       if (s.sort_asc) this.sortAsc = s.sort_asc === "true";
       if (s.hide_blacklisted) this.hideBlacklisted = s.hide_blacklisted !== "false";
       this.continueCollapsed = s.continue_collapsed === "true";
+      this.dimUninstalled = s.dim_uninstalled !== "false";
       const tile = Number(s.tile_size);
       if (tile >= TILE_MIN && tile <= TILE_MAX) this.tileSize = tile;
       if (s.install_status === "all" || s.install_status === "installed" || s.install_status === "notInstalled")
@@ -171,13 +174,18 @@ class Library {
     this.savePref("continue_collapsed", String(this.continueCollapsed));
   }
 
+  setDimUninstalled(v: boolean) {
+    this.dimUninstalled = v;
+    this.savePref("dim_uninstalled", String(v));
+  }
+
   setHideBlacklisted(v: boolean) {
     this.hideBlacklisted = v;
     this.savePref("hide_blacklisted", String(v));
   }
 
   savePref(
-    key: "view_mode" | "sort_key" | "sort_asc" | "install_status" | "tile_size" | "hide_blacklisted" | "continue_collapsed",
+    key: "view_mode" | "sort_key" | "sort_asc" | "install_status" | "tile_size" | "hide_blacklisted" | "continue_collapsed" | "dim_uninstalled",
     value: string,
   ) {
     api.setSetting(key, value).catch(() => {});

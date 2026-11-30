@@ -17,7 +17,7 @@
   let error = $state("");
   let importing = $state(false);
   let writeOn = $state(false);
-  let pendingOpen = $state(false);
+  let pendingOpen = $state(import.meta.env.DEV && new URLSearchParams(location.search).has("pending"));
   let outbox = $state<OutboxItem[]>([]);
   const canWrite = $derived(!!account?.permissions.includes("listwrite"));
 

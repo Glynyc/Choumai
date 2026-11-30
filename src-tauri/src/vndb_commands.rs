@@ -348,12 +348,12 @@ fn writeback_enabled(state: &AppState) -> AppResult<bool> {
 /// Turns saved local edits into the exact VNDB requests, for the confirmation dialog.
 /// Empty when write-back is off or there's nothing to send. Sends nothing.
 #[tauri::command]
-pub fn vndb_write_plan(state: S, changes: Vec<writeback::Change>) -> AppResult<Vec<writeback::PlannedWrite>> {
+pub fn vndb_write_plan(state: S, changes: Vec<writeback::Change>) -> AppResult<writeback::Plan> {
     if !writeback_enabled(&state)? {
-        return Ok(vec![]);
+        return Ok(writeback::Plan { writes: vec![], not_sent: vec![] });
     }
-    let planned = state.db.with(|c| writeback::plan(c, &changes))?;
-    Ok(state.vndb.writes.register(planned))
+    let plan = state.db.with(|c| writeback::plan(c, &changes))?;
+    Ok(writeback::Plan { writes: state.vndb.writes.register(plan.writes), not_sent: plan.not_sent })
 }
 
 /// Every difference between Choumai and my VNDB list that write-back could send.

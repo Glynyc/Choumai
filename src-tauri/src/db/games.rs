@@ -168,6 +168,11 @@ pub struct GameDetail {
     /// Platforms of the releases I own (Obtained, Pending or On loan): the info
     /// bar's fallback when the game has no installs.
     pub owned_platforms: Vec<String>,
+    /// Languages of the releases I own: the info bar's Language fallback, the same way.
+    pub owned_languages: Vec<String>,
+    /// Platforms of all this VN's releases (patches left out): the Platform fallback when
+    /// nothing is owned either, like Language falls back to the original language.
+    pub vn_platforms: Vec<String>,
 }
 
 /// Distinct platforms of this VN's owned releases, most common first.
@@ -181,6 +186,56 @@ pub fn owned_platforms(conn: &Connection, vndb_id: &str) -> AppResult<Vec<String
     )?;
     let rows = stmt.query_map([vndb_id], |r| r.get(0))?;
     Ok(rows.collect::<Result<_, _>>()?)
+}
+
+/// Distinct platforms of all this VN's cached releases except patches, most common first.
+/// VNDB's own VN platforms are the same union of its releases' platforms.
+pub fn vn_platforms(conn: &Connection, vndb_id: &str) -> AppResult<Vec<String>> {
+    let mut stmt = conn.prepare(
+        "SELECT p.value FROM vndb_release_vns rv
+           JOIN vndb_releases r ON r.id = rv.release_id,
+           json_each(r.raw_json, '$.platforms') p
+         WHERE rv.vn_id = ?1 AND COALESCE(json_extract(r.raw_json, '$.patch'), 0) = 0
+         GROUP BY p.value ORDER BY COUNT(*) DESC, MIN(r.released), p.value",
+    )?;
+    let rows = stmt.query_map([vndb_id], |r| r.get(0))?;
+    Ok(rows.collect::<Result<_, _>>()?)
+}
+
+/// The info bar's languages for a VN without installs, from the releases I own (Obtained,
+/// Pending or On loan). Multi-language releases list many languages (a Steam release can
+/// have 14, the original Japanese among them), so this picks, in order:
+/// 1. owned languages that are in my languages (`my_languages`, default `en`), in that order;
+/// 2. else the owned releases' main languages (VNDB's `main` flag);
+/// 3. else every owned language.
+///
+/// Each step's list is most common first. Empty when nothing is owned.
+pub fn owned_languages(conn: &Connection, vndb_id: &str) -> AppResult<Vec<String>> {
+    let mut stmt = conn.prepare(
+        "SELECT json_extract(l.value, '$.lang') AS lang,
+                MAX(COALESCE(json_extract(l.value, '$.main'), 0)) AS main
+           FROM vndb_release_vns rv
+           JOIN vndb_releases r ON r.id = rv.release_id
+           JOIN release_ownership o ON o.release_id = r.id AND o.status IN (1, 2, 3),
+           json_each(r.raw_json, '$.languages') l
+         WHERE rv.vn_id = ?1 AND lang IS NOT NULL
+         GROUP BY lang ORDER BY COUNT(*) DESC, MIN(r.released), lang",
+    )?;
+    let owned: Vec<(String, bool)> = stmt
+        .query_map([vndb_id], |r| Ok((r.get(0)?, r.get::<_, i64>(1)? != 0)))?
+        .collect::<Result<_, _>>()?;
+    let mine = crate::db::settings::all(conn)?.remove("my_languages").unwrap_or_else(|| "en".into());
+    let preferred: Vec<String> = mine
+        .split(',')
+        .map(str::trim)
+        .filter(|m| owned.iter().any(|(l, _)| l == m))
+        .map(String::from)
+        .collect();
+    if !preferred.is_empty() {
+        return Ok(preferred);
+    }
+    let main: Vec<String> = owned.iter().filter(|(_, m)| *m).map(|(l, _)| l.clone()).collect();
+    Ok(if main.is_empty() { owned.into_iter().map(|(l, _)| l).collect() } else { main })
 }
 
 #[derive(Debug, Clone, Deserialize)]
@@ -382,9 +437,9 @@ pub fn detail(conn: &Connection, id: i64) -> AppResult<GameDetail> {
         None => VnExtras::default(),
     };
 
-    let owned_platforms = match &summary.vndb_id {
-        Some(v) => owned_platforms(conn, v)?,
-        None => vec![],
+    let (owned_platforms, owned_languages, vn_platforms) = match &summary.vndb_id {
+        Some(v) => (owned_platforms(conn, v)?, owned_languages(conn, v)?, vn_platforms(conn, v)?),
+        None => (vec![], vec![], vec![]),
     };
     let installs = installs::list_for_game(conn, id)?;
     let selected_install_id = installs::select_initial(default_install_id, last_install_id, &installs);
@@ -402,6 +457,8 @@ pub fn detail(conn: &Connection, id: i64) -> AppResult<GameDetail> {
         selected_install_id,
         installs,
         owned_platforms,
+        owned_languages,
+        vn_platforms,
     })
 }
 
@@ -831,8 +888,9 @@ mod tests {
                 r#"UPDATE games SET vndb_id = 'v1' WHERE title = 'Alpha';
                  UPDATE games SET vndb_id = 'v2' WHERE title = 'beta';
                  INSERT INTO vndb_releases (id, title, raw_json, fetched_at) VALUES
-                   ('r1', 'R1', '{"platforms":["win"]}', 'x'), ('r2', 'R2', '{"platforms":["lin","win"]}', 'x'),
-                   ('r3', 'R3', '{"platforms":["swi"]}', 'x');
+                   ('r1', 'R1', '{"platforms":["win"],"languages":[{"lang":"en","mtl":false}]}', 'x'),
+                   ('r2', 'R2', '{"platforms":["lin","win"],"languages":[{"lang":"en"},{"lang":"zh-Hans"}]}', 'x'),
+                   ('r3', 'R3', '{"platforms":["swi"],"languages":[{"lang":"ja"}]}', 'x');
                  INSERT INTO vndb_release_vns (release_id, vn_id, rtype) VALUES ('r1', 'v1', 'complete'), ('r2', 'v1', 'complete'),
                    ('r3', 'v2', 'complete');
                  INSERT INTO release_ownership (release_id, status, local_modified_at) VALUES ('r1', 2, 'x'), ('r2', 1, 'x');
@@ -854,6 +912,50 @@ mod tests {
         // The info-bar fallback: platforms of owned releases, most common first.
         assert_eq!(db.with(|c| owned_platforms(c, "v1")).unwrap(), ["win", "lin"]);
         assert!(db.with(|c| owned_platforms(c, "v2")).unwrap().is_empty(), "r3 isn't owned");
+        // Language falls back the same way, preferring my languages (default: English).
+        assert_eq!(db.with(|c| owned_languages(c, "v1")).unwrap(), ["en"]);
+        assert!(db.with(|c| owned_languages(c, "v2")).unwrap().is_empty(), "r3 isn't owned: no language from it");
+        // With nothing owned, Platform falls back to all the VN's releases, patches left out.
+        db.with(|c| {
+            c.execute_batch(
+                r#"INSERT INTO vndb_releases (id, title, raw_json, fetched_at) VALUES
+                     ('r4', 'Patch', '{"platforms":["and"],"patch":true}', 'x'),
+                     ('r5', 'R5', '{"platforms":["swi","ps4"],"patch":false}', 'x');
+                   INSERT INTO vndb_release_vns (release_id, vn_id, rtype) VALUES ('r4', 'v2', 'complete'), ('r5', 'v2', 'complete');"#,
+            )?;
+            Ok(())
+        })
+        .unwrap();
+        assert_eq!(db.with(|c| vn_platforms(c, "v2")).unwrap(), ["swi", "ps4"], "most common first, no patch platforms");
+        assert_eq!(db.with(|c| vn_platforms(c, "v1")).unwrap(), ["win", "lin"], "owned or not");
+        assert!(db.with(|c| vn_platforms(c, "v9")).unwrap().is_empty());
+    }
+
+    #[test]
+    fn owned_languages_prefer_my_languages_then_the_main_one() {
+        let db = Db::open_in_memory();
+        db.with(|c| {
+            c.execute_batch(
+                r#"INSERT INTO vndb_releases (id, title, raw_json, fetched_at) VALUES
+                   -- one owned release in many languages, Japanese main (like a Steam release)
+                   ('r1', 'R1', '{"languages":[{"lang":"en","main":false},{"lang":"fr","main":false},{"lang":"ja","main":true},{"lang":"zh-Hans","main":false}]}', 'x'),
+                   ('r2', 'R2', '{"languages":[{"lang":"de","main":true}]}', 'x');
+                 INSERT INTO vndb_release_vns (release_id, vn_id, rtype) VALUES ('r1', 'v1', 'complete'), ('r2', 'v2', 'complete');
+                 INSERT INTO release_ownership (release_id, status, local_modified_at) VALUES ('r1', 2, 'x'), ('r2', 2, 'x');"#,
+            )?;
+            Ok(())
+        })
+        .unwrap();
+        let langs = |vn: &str| db.with(|c| owned_languages(c, vn)).unwrap();
+        // Default my languages = en: English, not the 4 languages or the Japanese original.
+        assert_eq!(langs("v1"), ["en"]);
+        // My languages in their order, only those the release has.
+        db.with(|c| crate::db::settings::set(c, "my_languages", "zh-Hans,fr,ko")).unwrap();
+        assert_eq!(langs("v1"), ["zh-Hans", "fr"]);
+        // None of mine: the release's main language.
+        db.with(|c| crate::db::settings::set(c, "my_languages", "ko")).unwrap();
+        assert_eq!(langs("v1"), ["ja"]);
+        assert_eq!(langs("v2"), ["de"]);
     }
 
     #[test]

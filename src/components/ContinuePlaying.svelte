@@ -42,7 +42,7 @@
         {@const running = sessions.forGame(g.id)}
         <div class="card">
           <button class="open" onclick={() => library.open(g.id)} title="Open {g.title}">
-            <span class="thumb" class:uninstalled={g.installCount === 0}>
+            <span class="thumb" class:uninstalled={g.installCount === 0 && library.dimUninstalled}>
               <Cover title={g.title} image={g.cover} minAge={g.minAge} />
             </span>
             <span class="text">

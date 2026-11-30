@@ -82,6 +82,8 @@ function build(): GameDetail[] {
       selectedInstallId: (def >= 0 ? installs[def] : active[0])?.id ?? null,
       installs,
       ownedPlatforms: ["win", "lin", "mac"],
+      ownedLanguages: ["en"],
+      vnPlatforms: ["win", "lin", "mac"],
       routesDone: 0,
       routesTotal: 0,
     };
@@ -406,11 +408,13 @@ export function installMockBackend() {
       }
       case "vndb_pending_changes":
         return [
-          { gameId: 1, title: games[0].title, vnId: "v90001", key: "started", label: "Started", local: "2025-03-01", remote: null, change: { kind: "started", gameId: 1, date: "2025-03-01" }, suggested: true },
-          { gameId: 1, title: games[0].title, vnId: "v90001", key: "finished", label: "Finished", local: "2025-04-10", remote: null, change: { kind: "finished", gameId: 1, date: "2025-04-10" }, suggested: true },
-          { gameId: 2, title: games[1].title, vnId: "v90002", key: "vote", label: "My score", local: null, remote: "7", change: { kind: "vote", gameId: 2, vote: null }, suggested: false },
+          { gameId: 1, title: games[0].title, vnId: "v90001", key: "started", label: "Started", local: "2025-03-01", remote: null, change: { kind: "started", gameId: 1, date: "2025-03-01" }, suggested: true, blocked: null },
+          { gameId: 1, title: games[0].title, vnId: "v90001", key: "finished", label: "Finished", local: "2025-04-10", remote: null, change: { kind: "finished", gameId: 1, date: "2025-04-10" }, suggested: true, blocked: null },
+          { gameId: 2, title: games[1].title, vnId: "v90002", key: "vote", label: "My score", local: null, remote: "7", change: { kind: "vote", gameId: 2, vote: null }, suggested: false, blocked: null },
+          { gameId: 2, title: games[1].title, vnId: "v90002", key: "finished", label: "Finished", local: null, remote: "2025-05-02", change: { kind: "finished", gameId: 2, date: null }, suggested: false, blocked: "VNDB's API can't clear dates, so clear it on vndb.org" },
         ];
       case "vndb_write_plan":
+        return { writes: [], notSent: [] };
       case "vndb_outbox":
         return [];
       case "blacklist_info":

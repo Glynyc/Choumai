@@ -24,6 +24,7 @@ const ALLOWED: &[&str] = &[
     "vndb_writeback",   // "true" | "false" (default false): write changes back to VNDB (3c, needs listwrite)
     "tile_size",        // grid card minimum width in px (120..=280, default 168)
     "continue_collapsed", // "true" | "false" (default false): Continue playing collapsed (Phase 7)
+    "dim_uninstalled",    // "true" | "false" (default true): dim covers of games with no active install
 ];
 
 /// Keys only the backend writes (VNDB account info: never the token itself).

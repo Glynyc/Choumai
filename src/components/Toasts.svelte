@@ -31,6 +31,7 @@
     box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
     text-align: left;
     line-height: 1.45;
+    white-space: pre-line;
   }
   .toast.error {
     border-color: rgba(230, 110, 110, 0.5);

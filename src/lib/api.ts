@@ -13,6 +13,7 @@ import type {
   RouteSuggestion,
   OutboxItem,
   PlannedWrite,
+  WritePlan,
   WriteChange,
   WriteResult,
   BlacklistInfo,
@@ -126,7 +127,7 @@ export const api = {
   vndbImportPreview: () => invoke<ImportPreview>("vndb_import_preview"),
   vndbImportApply: (decisions: ImportDecisions) => invoke<ImportSummary>("vndb_import_apply", { decisions }),
   // 3c: write-back. Plan (nothing sent) → confirm in the app → send by one-time IDs.
-  vndbWritePlan: (changes: WriteChange[]) => invoke<PlannedWrite[]>("vndb_write_plan", { changes }),
+  vndbWritePlan: (changes: WriteChange[]) => invoke<WritePlan>("vndb_write_plan", { changes }),
   vndbPendingChanges: () => invoke<PendingChange[]>("vndb_pending_changes"),
   vndbWriteSend: (ids: string[]) => invoke<WriteResult[]>("vndb_write_send", { ids }),
   vndbWriteCancel: (ids: string[]) => invoke<void>("vndb_write_cancel", { ids }),

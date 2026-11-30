@@ -2,7 +2,7 @@
 // Every write is shown exactly (method, path, body) and only sent on "Send to VNDB";
 // Cancel, Esc and ✕ send nothing. Off unless enabled in Settings (and the token has listwrite).
 import { api, errorText } from "../api";
-import type { PlannedWrite, WriteChange } from "../types";
+import type { PlannedWrite, WriteChange, WritePlan } from "../types";
 import { ui } from "./ui.svelte";
 
 class Writeback {
@@ -15,14 +15,16 @@ class Writeback {
   /** Call after the local change is saved. Never throws; local data is kept whatever happens. */
   async offer(changes: WriteChange[]) {
     if (!changes.length) return;
-    let planned: PlannedWrite[];
+    let plan: WritePlan;
     try {
-      planned = await api.vndbWritePlan(changes);
+      plan = await api.vndbWritePlan(changes);
     } catch (e) {
       ui.toast(`Couldn't prepare the VNDB update: ${errorText(e)}`, "error");
       return;
     }
-    if (planned?.length) await this.confirmAndSend(planned);
+    // E.g. a cleared date: VNDB's API can't clear dates, so it's not offered at all.
+    if (plan.notSent.length) ui.toast(plan.notSent.join("\n"), "info", 10000);
+    if (plan.writes.length) await this.confirmAndSend(plan.writes);
   }
 
   /** Shows the writes; sends them only if confirmed. */

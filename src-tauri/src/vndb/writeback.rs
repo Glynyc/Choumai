@@ -65,15 +65,30 @@ fn score(v: Option<i64>) -> String {
     }
 }
 
+/// VNDB's API can't clear a ulist date: `started`/`finished` have no default in its
+/// validation, so `null` (and `""`) are refused with "400 Invalid 'started' member",
+/// although the docs say null unsets any field. (`vote: null` works.)
+pub const DATE_CLEAR_UNSUPPORTED: &str = "VNDB's API can't clear dates, so clear it on vndb.org";
+
+/// Planned writes plus the edits that can't be sent (one readable line each).
+#[derive(Debug, Clone, PartialEq, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct Plan {
+    pub writes: Vec<PlannedWrite>,
+    pub not_sent: Vec<String>,
+}
+
 /// (vn, title, body, summary lines)
 type UlistDraft = (String, String, Map<String, Value>, Vec<String>);
 
 /// Builds the requests for these edits. Several edits of one VN become one PATCH.
-/// Games without a VNDB ID and edits with nothing to send are left out.
-pub fn plan(c: &Connection, changes: &[Change]) -> AppResult<Vec<PlannedWrite>> {
+/// Games without a VNDB ID and edits with nothing to send are left out; a cleared date
+/// can't be sent (see [`DATE_CLEAR_UNSUPPORTED`]) and is listed in `not_sent` instead.
+pub fn plan(c: &Connection, changes: &[Change]) -> AppResult<Plan> {
     // vn → (title, body, summary lines), in first-seen order.
     let mut ulist: Vec<UlistDraft> = vec![];
     let mut out: Vec<PlannedWrite> = vec![];
+    let mut not_sent: Vec<String> = vec![];
     fn entry(ulist: &mut Vec<UlistDraft>, vn: String, title: String) -> usize {
         match ulist.iter().position(|(v, ..)| *v == vn) {
             Some(i) => i,
@@ -102,9 +117,13 @@ pub fn plan(c: &Connection, changes: &[Change]) -> AppResult<Vec<PlannedWrite>> 
                 let date = games::clean_date(date.as_deref())?;
                 let Some((vn, title)) = game(*game_id)? else { continue };
                 let (key, label) = if matches!(ch, Change::Started { .. }) { ("started", "Started") } else { ("finished", "Finished") };
+                let Some(date) = date else {
+                    not_sent.push(format!("“{title}”: {label} date cleared only in Choumai. {DATE_CLEAR_UNSUPPORTED} (vndb.org/{vn})."));
+                    continue;
+                };
                 let i = entry(&mut ulist, vn, title);
                 ulist[i].2.insert(key.into(), json!(date));
-                ulist[i].3.push(format!("{label}: {}", date.as_deref().unwrap_or("cleared")));
+                ulist[i].3.push(format!("{label}: {date}"));
             }
             Change::Labels { game_id, added, removed } => {
                 let Some((vn, title)) = game(*game_id)? else { continue };
@@ -168,7 +187,7 @@ pub fn plan(c: &Connection, changes: &[Change]) -> AppResult<Vec<PlannedWrite>> 
         })
         .collect();
     all.extend(out);
-    Ok(all)
+    Ok(Plan { writes: all, not_sent })
 }
 
 /// Planned writes waiting for the user's confirmation. `take` hands each out once.
@@ -302,10 +321,37 @@ pub fn outbox(c: &Connection) -> AppResult<Vec<OutboxItem>> {
     Ok(rows.collect::<Result<_, _>>()?)
 }
 
-/// An outbox entry as a write to confirm again.
+/// An outbox entry as a write to confirm again. Entries saved before date clears were
+/// left out of plans can carry `"started": null` / `"finished": null`, which VNDB refuses:
+/// those members (and their summary lines) are dropped, and the stored entry is fixed too.
+/// An entry left with nothing to send is removed, with an error that says why.
 pub fn plan_retry(c: &Connection, id: i64) -> AppResult<PlannedWrite> {
-    let item = outbox(c)?.into_iter().find(|o| o.id == id).ok_or_else(|| AppError::msg("That outbox entry no longer exists"))?;
+    let mut item = outbox(c)?.into_iter().find(|o| o.id == id).ok_or_else(|| AppError::msg("That outbox entry no longer exists"))?;
     method_of(&item.method)?;
+    if let Value::Object(body) = &mut item.body {
+        let mut cleared = vec![];
+        for (key, label) in [("started", "Started"), ("finished", "Finished")] {
+            if body.get(key).is_some_and(|v| !v.is_string()) {
+                body.remove(key);
+                cleared.push(label);
+            }
+        }
+        if !cleared.is_empty() {
+            item.summary.retain(|l| !cleared.iter().any(|label| *l == format!("{label}: cleared")));
+            let what = cleared.join(" and ");
+            if body.is_empty() {
+                discard(c, id)?;
+                let vn = item.path.trim_start_matches("/ulist/");
+                return Err(AppError::msg(format!(
+                    "This update only cleared the {what} date. {DATE_CLEAR_UNSUPPORTED} (vndb.org/{vn}). It was removed from the outbox; Choumai keeps the date cleared."
+                )));
+            }
+            c.execute(
+                "UPDATE vndb_outbox SET body_json = ?2, description = ?3 WHERE id = ?1",
+                params![id, item.body.to_string(), item.summary.join("\n")],
+            )?;
+        }
+    }
     Ok(PlannedWrite { id: String::new(), method: item.method, path: item.path, body: item.body, summary: item.summary, outbox_id: Some(item.id) })
 }
 
@@ -353,21 +399,24 @@ mod tests {
                     Change::Release { release_id: "r6".into(), status: None },
                 ],
             )?;
+            assert_eq!(p.not_sent, ["“Lanterns”: Started date cleared only in Choumai. VNDB's API can't clear dates, so clear it on vndb.org (vndb.org/v17)."]);
+            let p = p.writes;
             assert_eq!(p.len(), 3, "one PATCH per VN, one per release; the unmatched game is skipped");
             assert_eq!((p[0].method.as_str(), p[0].path.as_str()), ("PATCH", "/ulist/v17"));
             assert_eq!(
                 p[0].body,
-                json!({ "vote": 75, "labels_set": [2], "labels_unset": [1, 10], "finished": "2025-04-10", "started": null }),
-                "Voted and local-only labels are never sent"
+                json!({ "vote": 75, "labels_set": [2], "labels_unset": [1, 10], "finished": "2025-04-10" }),
+                "Voted and local-only labels are never sent, nor a cleared date"
             );
             assert_eq!(p[0].summary[0], "“Lanterns” (v17)");
             assert!(p[0].summary.contains(&"My score: 7.5".to_string()));
-            assert!(p[0].summary.contains(&"Started: cleared".to_string()));
+            assert!(p[0].summary.contains(&"Finished: 2025-04-10".to_string()));
+            assert!(!p[0].summary.iter().any(|l| l.starts_with("Started")));
             assert_eq!((p[1].method.as_str(), p[1].path.as_str(), &p[1].body), ("PATCH", "/rlist/r5", &json!({ "status": 2 })));
             assert_eq!(p[1].summary, ["“Lanterns EN”: Obtained"]);
             assert_eq!((p[2].method.as_str(), p[2].path.as_str(), &p[2].body), ("DELETE", "/rlist/r6", &Value::Null));
 
-            assert!(plan(c, &[Change::Labels { game_id: g, added: s(&["Voted"]), removed: vec![] }])?.is_empty(), "nothing to send");
+            assert!(plan(c, &[Change::Labels { game_id: g, added: s(&["Voted"]), removed: vec![] }])?.writes.is_empty(), "nothing to send");
             assert!(plan(c, &[Change::Vote { game_id: g, vote: Some(5) }]).is_err());
             assert!(plan(c, &[Change::Release { release_id: "v1".into(), status: Some(2) }]).is_err());
             Ok(())
@@ -393,7 +442,7 @@ mod tests {
         let db = Db::open_in_memory();
         let g = db.with(|c| Ok(setup(c))).unwrap();
         let token = Token::parse("abcd-efghi-jklmn-opqr-stuvw-xyz12-3456").unwrap();
-        let writes = db.with(|c| plan(c, &[Change::Vote { game_id: g, vote: Some(90) }, Change::Release { release_id: "r5".into(), status: Some(1) }])).unwrap();
+        let writes = db.with(|c| plan(c, &[Change::Vote { game_id: g, vote: Some(90) }, Change::Release { release_id: "r5".into(), status: Some(1) }])).unwrap().writes;
         let client = Client::new(Fake::new(vec![
             Response { status: 204, retry_after: None, body: String::new() },
             Response { status: 400, retry_after: None, body: "Invalid release".into() },
@@ -419,5 +468,67 @@ mod tests {
         assert!(res[0].ok);
         assert!(db.with(|c| outbox(c)).unwrap().is_empty());
         db.with(|c| discard(c, 999)).unwrap();
+    }
+
+    /// VNDB refuses `null` for `started`/`finished` (400 "Invalid 'started' member") but
+    /// accepts it for `vote`. Each field cleared on its own:
+    #[test]
+    fn clearing_each_field() {
+        let db = Db::open_in_memory();
+        db.with(|c| {
+            let g = setup(c);
+            let vote = plan(c, &[Change::Vote { game_id: g, vote: None }])?;
+            assert_eq!(vote.writes[0].body, json!({ "vote": null }), "a cleared score is sent as null");
+            assert_eq!(vote.writes[0].summary[1], "My score: no score");
+            assert!(vote.not_sent.is_empty());
+            for (ch, label) in [(Change::Started { game_id: g, date: None }, "Started"), (Change::Finished { game_id: g, date: None }, "Finished")] {
+                let p = plan(c, &[ch])?;
+                assert!(p.writes.is_empty(), "{label}: nothing VNDB would accept");
+                assert_eq!(p.not_sent.len(), 1);
+                assert!(p.not_sent[0].starts_with(&format!("“Lanterns”: {label} date cleared only in Choumai.")));
+            }
+            // Cleared together with a score: the PATCH carries only the score.
+            let both = plan(c, &[Change::Finished { game_id: g, date: None }, Change::Vote { game_id: g, vote: Some(80) }])?;
+            assert_eq!(both.writes[0].body, json!({ "vote": 80 }));
+            assert_eq!(both.not_sent.len(), 1);
+            // Notes and labels are never cleared by write-back (notes aren't sent at all).
+            Ok(())
+        })
+        .unwrap();
+    }
+
+    #[test]
+    fn retrying_an_old_outbox_entry_with_a_null_date() {
+        let db = Db::open_in_memory();
+        db.with(|c| {
+            setup(c);
+            let add = |body: &str, desc: &str| -> AppResult<i64> {
+                c.execute(
+                    "INSERT INTO vndb_outbox (method, path, body_json, description, created_at, last_error) VALUES ('PATCH', '/ulist/v17', ?1, ?2, 'x', 'VNDB returned 400: Invalid ''started'' member.')",
+                    params![body, desc],
+                )?;
+                Ok(c.last_insert_rowid())
+            };
+            // Only a cleared date: nothing to send, so the entry goes away with the reason.
+            let only = add(r#"{"started":null}"#, "“Lanterns” (v17)\nStarted: cleared")?;
+            let err = plan_retry(c, only).unwrap_err().to_string();
+            assert!(err.contains("only cleared the Started date") && err.contains("vndb.org/v17"), "{err}");
+            assert!(outbox(c)?.iter().all(|o| o.id != only), "removed from the outbox");
+
+            // Mixed: the score still goes, the null date is dropped (also from the stored entry).
+            let mixed = add(r#"{"vote":80,"finished":null}"#, "“Lanterns” (v17)\nMy score: 8\nFinished: cleared")?;
+            let w = plan_retry(c, mixed)?;
+            assert_eq!(w.body, json!({ "vote": 80 }));
+            assert_eq!(w.summary, ["“Lanterns” (v17)", "My score: 8"]);
+            assert_eq!(w.outbox_id, Some(mixed));
+            let stored = outbox(c)?.into_iter().find(|o| o.id == mixed).unwrap();
+            assert_eq!((stored.body, stored.summary), (json!({ "vote": 80 }), w.summary.clone()));
+
+            // A normal entry is retried unchanged.
+            let ok = add(r#"{"started":"2025-01-02"}"#, "“Lanterns” (v17)\nStarted: 2025-01-02")?;
+            assert_eq!(plan_retry(c, ok)?.body, json!({ "started": "2025-01-02" }));
+            Ok(())
+        })
+        .unwrap();
     }
 }

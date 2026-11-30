@@ -81,6 +81,18 @@
       </dl>
     </section>
 
+    <section class="card">
+      <h2>Library</h2>
+      <label class="check">
+        <input type="checkbox" checked={library.dimUninstalled} onchange={(e) => library.setDimUninstalled(e.currentTarget.checked)} />
+        Dim covers of games that aren't installed
+      </label>
+      <p class="hint">
+        Games with no install show a faded cover in the library and in Continue playing. When this is off, their covers show in
+        full colour and only the “Not installed” badge marks them.
+      </p>
+    </section>
+
     <Backups backupsDir={info.backupsDir} schemaVersion={info.schemaVersion} />
 
     <VndbAccount />
@@ -115,6 +127,11 @@
 </div>
 
 <style>
+  .check {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
   .page {
     max-width: 860px;
     margin: 0 auto;

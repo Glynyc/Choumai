@@ -2,7 +2,7 @@
 
 A visual novel library and launcher for Linux. Choumai keeps track of your VNs and their installs, pulls metadata from [VNDB](https://vndb.org), syncs your VNDB list, launches games natively or through Wine/Proton, and tracks how long you play.
 
-**Status:** 0.1.1, Linux only (built and tested on Fedora KDE Plasma). Windows support is planned.
+**Status:** 0.1.2, Linux only (built and tested on Fedora KDE Plasma). Windows support is planned.
 
 <!-- Screenshots (SFW covers only) go here:
      docs/screenshots/library.png  – the library grid
@@ -31,7 +31,7 @@ Download the RPM or the AppImage from the [Releases](https://github.com/Glynyc/C
 **RPM (Fedora and similar):**
 
 ```sh
-sudo dnf install ./Choumai-0.1.1-1.x86_64.rpm
+sudo dnf install ./Choumai-0.1.2-1.x86_64.rpm
 ```
 
 This adds Choumai to your application menu (under Games).
@@ -39,8 +39,8 @@ This adds Choumai to your application menu (under Games).
 **AppImage (any distribution):**
 
 ```sh
-chmod +x Choumai_0.1.1_amd64.AppImage
-./Choumai_0.1.1_amd64.AppImage
+chmod +x Choumai_0.1.2_amd64.AppImage
+./Choumai_0.1.2_amd64.AppImage
 ```
 
 Your library is stored in `~/.local/share/app.choumai.launcher/`.

@@ -1,6 +1,7 @@
 <script lang="ts">
   import { formatDate, formatDateTime, formatLength } from "../lib/format";
   import { vndb } from "../lib/stores/vndb.svelte";
+  import DateField from "./DateField.svelte";
   import type { GameDetail, ListFields } from "../lib/types";
 
   let {
@@ -14,11 +15,6 @@
     onsavelist: (patch: Partial<ListFields>, revert: () => void) => void;
   } = $props();
 
-  function saveDate(key: "started" | "finished", el: HTMLInputElement) {
-    const before = game[key] ?? "";
-    const value = el.value.trim() || null;
-    if (value !== game[key]) onsavelist({ [key]: value }, () => (el.value = before));
-  }
 
   /** Per-view override of the spoiler setting. */
   let reveal = $state(false);
@@ -68,24 +64,22 @@
     <dd>{formatDate(game.dateAdded)}</dd>
     <dt><label for="started">Started</label></dt>
     <dd>
-      <input
+      <DateField
         id="started"
-        class="date"
-        type="date"
-        value={game.started ?? ""}
-        max={game.finished ?? undefined}
-        onchange={(e) => saveDate("started", e.currentTarget)}
+        label="started date"
+        value={game.started}
+        max={game.finished}
+        onsave={(v, revert) => onsavelist({ started: v }, revert)}
       />
     </dd>
     <dt><label for="finished">Finished</label></dt>
     <dd>
-      <input
+      <DateField
         id="finished"
-        class="date"
-        type="date"
-        value={game.finished ?? ""}
-        min={game.started ?? undefined}
-        onchange={(e) => saveDate("finished", e.currentTarget)}
+        label="finished date"
+        value={game.finished}
+        min={game.started}
+        onsave={(v, revert) => onsavelist({ finished: v }, revert)}
       />
     </dd>
     {#if game.fetchedAt}
@@ -268,18 +262,5 @@
     margin: 0;
     white-space: pre-wrap;
     line-height: 1.55;
-  }
-  .date {
-    padding: 2px 6px;
-    border: 1px solid var(--border);
-    border-radius: 6px;
-    background: rgba(0, 0, 0, 0.2);
-    color: var(--text-strong);
-    color-scheme: dark;
-    font: inherit;
-  }
-  .date:focus {
-    outline: none;
-    border-color: var(--accent);
   }
 </style>

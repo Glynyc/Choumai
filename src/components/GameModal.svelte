@@ -4,7 +4,7 @@
   import { openUrl } from "@tauri-apps/plugin-opener";
   import { api, errorText } from "../lib/api";
   import { coverFor } from "../lib/covers";
-  import { formatRating, languageName, platformName } from "../lib/format";
+  import { formatRating, languageName, platformName, shortList } from "../lib/format";
   import { imageSrc } from "../lib/media";
   import { library } from "../lib/stores/library.svelte";
   import { ui } from "../lib/stores/ui.svelte";
@@ -46,17 +46,23 @@
   // The backdrop is heavily blurred anyway, so it uses the real cover even when NSFW blur is on.
   const backdrop = $derived(imageSrc(game?.cover) ?? coverFor(game?.title ?? ""));
   const selected = $derived(game?.installs.find((i) => i.id === selectedId && !i.archived) ?? null);
-  // Info bar: the selected install's own platform; with no installs, the owned releases' platforms.
-  // Language: the install's linked release, else the VN's original language.
-  const platform = $derived(
-    selected
-      ? platformName(selected.platform)
-      : game?.ownedPlatforms.length
-        ? game.ownedPlatforms.map((p) => platformName(p)).join(", ")
-        : platformName(null),
-  );
+  // Info bar: the selected install's own platform; with no installs, the owned releases' platforms,
+  // else the platforms of all the VN's releases (VNDB), else "Unknown platform".
+  // Language: the install's linked release; with no installs, the owned releases' languages;
+  // else (or for an install without a release) the VN's original language.
+  const platform = $derived.by(() => {
+    if (selected) return { text: platformName(selected.platform), title: "" };
+    const codes = game?.ownedPlatforms.length ? game.ownedPlatforms : (game?.vnPlatforms ?? []);
+    return codes.length ? shortList(codes.map((p) => platformName(p))) : { text: platformName(null), title: "" };
+  });
   const routes = $derived(game ? routeProgress(game.routesDone, game.routesTotal) : null);
-  const language = $derived(languageName(selected?.release?.languages[0] ?? game?.olang));
+  const language = $derived(
+    selected
+      ? languageName(selected.release?.languages[0] ?? game?.olang)
+      : game?.ownedLanguages.length
+        ? game.ownedLanguages.map((l) => languageName(l)).join(", ")
+        : languageName(game?.olang),
+  );
 
   /** Reloads the detail (and the library list, whose totals may have changed). */
   async function reload(opts: { select?: number } = {}) {
@@ -256,7 +262,7 @@
       </header>
 
       <div class="infobar">
-        <div class="info"><span>Platform</span>{platform}</div>
+        <div class="info" title={platform.title || undefined}><span>Platform</span>{platform.text}</div>
         <div class="info"><span>Language</span>{language}</div>
         <div class="info labels"><span>Labels</span><LabelsDropdown {game} onchanged={() => changed()} /></div>
         {#if routes}

@@ -545,6 +545,8 @@ pub struct PendingChange {
     pub change: super::writeback::Change,
     /// Ticked by default: Choumai has a value. Clearing or removing something on VNDB starts unticked.
     pub suggested: bool,
+    /// Why this can't be sent (a date cleared in Choumai: VNDB's API can't clear dates).
+    pub blocked: Option<String>,
 }
 
 /// Every difference between the library and my list, for the fields write-back can send
@@ -559,8 +561,10 @@ pub fn pending(c: &Connection, list: &RemoteList) -> AppResult<Vec<PendingChange
         let empty = Entry { vn_id: vn.clone(), ..Default::default() };
         let e = list.entry(&vn).unwrap_or(&empty);
         let mut push = |key: String, label: String, local: Option<String>, remote: Option<String>, change: Change| {
+            let blocked = (local.is_none() && matches!(change, Change::Started { .. } | Change::Finished { .. }))
+                .then(|| super::writeback::DATE_CLEAR_UNSUPPORTED.to_string());
             let suggested = local.is_some();
-            out.push(PendingChange { game_id: g.id, title: g.title.clone(), vn_id: vn.clone(), key, label, local, remote, change, suggested });
+            out.push(PendingChange { game_id: g.id, title: g.title.clone(), vn_id: vn.clone(), key, label, local, remote, change, suggested, blocked });
         };
         if g.vote != e.vote {
             push("vote".into(), "My score".into(), score(g.vote), score(e.vote), Change::Vote { game_id: g.id, vote: g.vote });
@@ -591,6 +595,7 @@ pub fn pending(c: &Connection, list: &RemoteList) -> AppResult<Vec<PendingChange
                 remote: show(&remote_set),
                 change: Change::Labels { game_id: g.id, added, removed },
                 suggested,
+                blocked: None,
             });
         }
         // Releases of this VN that either side has on the list.
@@ -616,6 +621,7 @@ pub fn pending(c: &Connection, list: &RemoteList) -> AppResult<Vec<PendingChange
                     remote: status_name(remote).or(Some("Not on my list".into())),
                     change: Change::Release { release_id: rid.clone(), status: local },
                     suggested,
+                    blocked: None,
                 });
             }
         }
@@ -1001,6 +1007,8 @@ mod tests {
             assert_eq!(v.change, Change::Vote { game_id: a, vote: Some(90) });
             let s = get(a, "started").unwrap();
             assert!(!s.suggested, "clearing VNDB's date starts unticked");
+            assert!(s.blocked.as_deref().is_some_and(|b| b.contains("can't clear dates")), "and can't be sent at all");
+            assert!(v.blocked.is_none(), "a score can be cleared or set");
             assert!(get(a, "finished").is_none(), "same on both sides");
             let l = get(a, "labels").unwrap();
             assert_eq!(l.change, Change::Labels { game_id: a, added: vec!["Playing".into()], removed: vec![] });

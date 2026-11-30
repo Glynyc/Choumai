@@ -25,10 +25,10 @@ class Ui {
   }
   #next = 0;
 
-  toast(text: string, kind: Toast["kind"] = "info") {
+  toast(text: string, kind: Toast["kind"] = "info", ms?: number) {
     const id = ++this.#next;
     this.toasts = [...this.toasts, { id, text, kind }];
-    setTimeout(() => this.dismiss(id), kind === "error" ? 7000 : 3500);
+    setTimeout(() => this.dismiss(id), ms ?? (kind === "error" ? 7000 : 3500));
   }
 
   dismiss(id: number) {

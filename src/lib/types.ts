@@ -194,6 +194,10 @@ export interface GameDetail extends GameSummary {
   installs: Install[];
   /** Platforms of owned releases (info-bar fallback when there are no installs) */
   ownedPlatforms: string[];
+  /** Languages of owned releases: the info bar's Language when no install is selected */
+  ownedLanguages: string[];
+  /** Platforms of all the VN's releases (no patches): Platform's last fallback. */
+  vnPlatforms: string[];
 }
 
 export interface GameUpdate {
@@ -575,6 +579,13 @@ export interface PlannedWrite {
   outboxId: number | null;
 }
 
+/** `vndb_write_plan`: writes to confirm, plus edits that can't be sent (one line each,
+ *  e.g. a cleared date: VNDB's API can't clear dates). */
+export interface WritePlan {
+  writes: PlannedWrite[];
+  notSent: string[];
+}
+
 export interface WriteResult {
   id: string;
   ok: boolean;
@@ -606,6 +617,8 @@ export interface PendingChange {
   change: WriteChange;
   /** Ticked by default; clearing something on VNDB starts unticked */
   suggested: boolean;
+  /** Why it can't be sent (a cleared date: VNDB's API can't clear dates); not tickable */
+  blocked: string | null;
 }
 
 // ── Friends (Phase 9) ────────────────────────────────────────────────────────

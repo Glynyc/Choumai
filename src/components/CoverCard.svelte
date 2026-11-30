@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { library } from "../lib/stores/library.svelte";
   import { sessions } from "../lib/stores/sessions.svelte";
   import Cover from "./Cover.svelte";
   import { formatPlaytime } from "../lib/format";
@@ -10,7 +11,7 @@
 </script>
 
 <button class="card" onclick={onopen} title={game.title}>
-  <div class="cover" class:uninstalled={game.installCount === 0}>
+  <div class="cover" class:uninstalled={game.installCount === 0 && library.dimUninstalled}>
     <Cover title={game.title} image={game.cover} minAge={game.minAge} />
     {#if sessions.forGame(game.id)}
       <span class="badge playing">● Playing</span>
