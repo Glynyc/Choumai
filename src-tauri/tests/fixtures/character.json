@@ -1,0 +1,10206 @@
+{
+ "more": false,
+ "results": [
+  {
+   "age": 17,
+   "aliases": [],
+   "birthday": null,
+   "blood_type": null,
+   "bust": null,
+   "cup": null,
+   "description": "Placeholder character description for tests (c15). See [url=/c15]VNDB[/url].",
+   "height": 167,
+   "hips": null,
+   "id": "c15",
+   "image": {
+    "dims": [
+     208,
+     300
+    ],
+    "id": "ch17",
+    "sexual": 0,
+    "url": "https://t.vndb.org/ch/17/17.jpg",
+    "violence": 0
+   },
+   "name": "Emiya Shirou",
+   "original": "衛宮 士郎",
+   "sex": [
+    "m",
+    "m"
+   ],
+   "traits": [
+    {
+     "group_name": "Hair",
+     "id": "i10",
+     "name": "Red",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Hair",
+     "id": "i29",
+     "name": "Short",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Hair",
+     "id": "i30",
+     "name": "Straight",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Body",
+     "id": "i54",
+     "name": "Teen",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Body",
+     "id": "i55",
+     "name": "Slim",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Body",
+     "id": "i59",
+     "name": "Pale",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Clothes",
+     "id": "i64",
+     "name": "Sweater",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Clothes",
+     "id": "i66",
+     "name": "Trousers",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Clothes",
+     "id": "i68",
+     "name": "Dress Shoes",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Items",
+     "id": "i70",
+     "name": "Dao",
+     "spoiler": 1
+    },
+    {
+     "group_name": "Items",
+     "id": "i72",
+     "name": "Shinai",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Personality",
+     "id": "i74",
+     "name": "Proactive",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Personality",
+     "id": "i75",
+     "name": "Donkan",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Personality",
+     "id": "i76",
+     "name": "Hard Worker",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Role",
+     "id": "i79",
+     "name": "Magician",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Engages in",
+     "id": "i82",
+     "name": "Swordsmanship",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Role",
+     "id": "i83",
+     "name": "Hero",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Role",
+     "id": "i85",
+     "name": "Orphan",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Engages in",
+     "id": "i86",
+     "name": "Cooking",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Engages in",
+     "id": "i87",
+     "name": "Fighting",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Subject of",
+     "id": "i89",
+     "name": "Disaster",
+     "spoiler": 1
+    },
+    {
+     "group_name": "Subject of",
+     "id": "i90",
+     "name": "Assault",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Subject of",
+     "id": "i91",
+     "name": "Amnesia",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Engages in (Sexual)",
+     "id": "i102",
+     "name": "Sixty-nine",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Engages in (Sexual)",
+     "id": "i104",
+     "name": "Virgin Sex",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Personality",
+     "id": "i107",
+     "name": "Hotblooded",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Eyes",
+     "id": "i108",
+     "name": "Amber",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Clothes",
+     "id": "i143",
+     "name": "Suit",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Clothes",
+     "id": "i181",
+     "name": "Sports Shoes",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Items",
+     "id": "i199",
+     "name": "Bow",
+     "spoiler": 1
+    },
+    {
+     "group_name": "Items",
+     "id": "i204",
+     "name": "Dagger",
+     "spoiler": 1
+    },
+    {
+     "group_name": "Items",
+     "id": "i209",
+     "name": "Longsword",
+     "spoiler": 2
+    },
+    {
+     "group_name": "Personality",
+     "id": "i227",
+     "name": "Ore",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Engages in",
+     "id": "i256",
+     "name": "Planning",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Subject of",
+     "id": "i270",
+     "name": "Hypnotism",
+     "spoiler": 2
+    },
+    {
+     "group_name": "Role",
+     "id": "i313",
+     "name": "Friend",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Role",
+     "id": "i318",
+     "name": "Ward",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Role",
+     "id": "i343",
+     "name": "Superhero",
+     "spoiler": 2
+    },
+    {
+     "group_name": "Engages in",
+     "id": "i405",
+     "name": "Cleaning",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Role",
+     "id": "i412",
+     "name": "Non-blood-related Brother",
+     "spoiler": 2
+    },
+    {
+     "group_name": "Subject of",
+     "id": "i420",
+     "name": "Injury",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Subject of",
+     "id": "i421",
+     "name": "Wounding",
+     "spoiler": 1
+    },
+    {
+     "group_name": "Engages in",
+     "id": "i437",
+     "name": "Archery",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Personality",
+     "id": "i441",
+     "name": "Altruistic",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Role",
+     "id": "i443",
+     "name": "Classmate",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Role",
+     "id": "i444",
+     "name": "Senpai",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Subject of",
+     "id": "i485",
+     "name": "Amputation",
+     "spoiler": 2
+    },
+    {
+     "group_name": "Personality",
+     "id": "i515",
+     "name": "Kind",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Clothes",
+     "id": "i553",
+     "name": "Swim Shorts",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Role",
+     "id": "i567",
+     "name": "Mechanic",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Personality",
+     "id": "i575",
+     "name": "Stubborn",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Engages in",
+     "id": "i619",
+     "name": "Unarmed Fighting",
+     "spoiler": 2
+    },
+    {
+     "group_name": "Personality",
+     "id": "i628",
+     "name": "Naive",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Role",
+     "id": "i635",
+     "name": "Non-blood-related Son",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Subject of",
+     "id": "i667",
+     "name": "Kidnapping",
+     "spoiler": 1
+    },
+    {
+     "group_name": "Engages in",
+     "id": "i685",
+     "name": "Self-sacrifice",
+     "spoiler": 2
+    },
+    {
+     "group_name": "Personality",
+     "id": "i725",
+     "name": "Protective",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Subject of",
+     "id": "i759",
+     "name": "Psychological Trauma",
+     "spoiler": 1
+    },
+    {
+     "group_name": "Clothes",
+     "id": "i764",
+     "name": "Bow Tie",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Engages in",
+     "id": "i767",
+     "name": "Swimming",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Role",
+     "id": "i771",
+     "name": "Living Doll",
+     "spoiler": 2
+    },
+    {
+     "group_name": "Personality",
+     "id": "i822",
+     "name": "Honest",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Subject of (Sexual)",
+     "id": "i916",
+     "name": "Intercrural Sex",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Hair",
+     "id": "i1021",
+     "name": "Spiky Bangs",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Engages in (Sexual)",
+     "id": "i1067",
+     "name": "Sex in Water",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Body",
+     "id": "i1243",
+     "name": "Magic Tattoo",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Personality",
+     "id": "i1252",
+     "name": "Brave",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Subject of",
+     "id": "i1280",
+     "name": "Survival",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Items",
+     "id": "i1301",
+     "name": "Dual-Wield Weapon",
+     "spoiler": 1
+    },
+    {
+     "group_name": "Engages in (Sexual)",
+     "id": "i1342",
+     "name": "Sexual Fantasy",
+     "spoiler": 1
+    },
+    {
+     "group_name": "Personality",
+     "id": "i1495",
+     "name": "Idealist",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Role",
+     "id": "i1517",
+     "name": "Psychometrist",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Engages in (Sexual)",
+     "id": "i1551",
+     "name": "Nipple Sucking",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Subject of (Sexual)",
+     "id": "i1633",
+     "name": "Handjob",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Subject of (Sexual)",
+     "id": "i1637",
+     "name": "Blowjob",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Subject of (Sexual)",
+     "id": "i1638",
+     "name": "Twin Blowjob",
+     "spoiler": 1
+    },
+    {
+     "group_name": "Subject of (Sexual)",
+     "id": "i1641",
+     "name": "Deepthroat",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Body",
+     "id": "i1680",
+     "name": "Prosthesis",
+     "spoiler": 2
+    },
+    {
+     "group_name": "Engages in (Sexual)",
+     "id": "i1689",
+     "name": "Cowgirl",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Engages in (Sexual)",
+     "id": "i1690",
+     "name": "Reverse Cowgirl",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Engages in (Sexual)",
+     "id": "i1691",
+     "name": "Sitting Sex",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Engages in (Sexual)",
+     "id": "i1692",
+     "name": "Doggy Style",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Engages in (Sexual)",
+     "id": "i1693",
+     "name": "Quickie Fix",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Engages in (Sexual)",
+     "id": "i1694",
+     "name": "Missionary",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Engages in (Sexual)",
+     "id": "i1826",
+     "name": "Bathroom Sex",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Engages in",
+     "id": "i2177",
+     "name": "Polyamory",
+     "spoiler": 2
+    },
+    {
+     "group_name": "Items",
+     "id": "i2565",
+     "name": "Named Weapon",
+     "spoiler": 1
+    },
+    {
+     "group_name": "Engages in (Sexual)",
+     "id": "i2967",
+     "name": "Group Sex of One Male and Several Females",
+     "spoiler": 1
+    },
+    {
+     "group_name": "Subject of",
+     "id": "i3085",
+     "name": "Uncontrollable Superpowers",
+     "spoiler": 2
+    },
+    {
+     "group_name": "Clothes",
+     "id": "i3089",
+     "name": "Gakuran",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Role",
+     "id": "i3119",
+     "name": "Eleventh Grader",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Role",
+     "id": "i3142",
+     "name": "Superstrength",
+     "spoiler": 2
+    },
+    {
+     "group_name": "Subject of",
+     "id": "i3144",
+     "name": "Completely Avoidable Death",
+     "spoiler": 2
+    },
+    {
+     "group_name": "Engages in",
+     "id": "i3159",
+     "name": "Killing in Battle",
+     "spoiler": 2
+    },
+    {
+     "group_name": "Engages in",
+     "id": "i3261",
+     "name": "Summoning",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Personality",
+     "id": "i3326",
+     "name": "Savior Complex",
+     "spoiler": 1
+    },
+    {
+     "group_name": "Role",
+     "id": "i3422",
+     "name": "Superspeed",
+     "spoiler": 2
+    }
+   ],
+   "vns": [
+    {
+     "id": "v11",
+     "role": "main",
+     "spoiler": 0
+    },
+    {
+     "id": "v50",
+     "role": "main",
+     "spoiler": 0
+    }
+   ],
+   "waist": null,
+   "weight": 58
+  },
+  {
+   "age": null,
+   "aliases": [
+    "Altria Pendragon",
+    "アルトリア・ペンドラゴン",
+    "Artoria Pendragon"
+   ],
+   "birthday": null,
+   "blood_type": "o",
+   "bust": 73,
+   "cup": null,
+   "description": "Placeholder character description for tests (c33). See [url=/c33]VNDB[/url].",
+   "height": 154,
+   "hips": 76,
+   "id": "c33",
+   "image": {
+    "dims": [
+     208,
+     300
+    ],
+    "id": "ch34",
+    "sexual": 0,
+    "url": "https://t.vndb.org/ch/34/34.jpg",
+    "violence": 0
+   },
+   "name": "Saber",
+   "original": "セイバー",
+   "sex": [
+    "f",
+    "f"
+   ],
+   "traits": [
+    {
+     "group_name": "Engages in (Sexual)",
+     "id": "i100",
+     "name": "Blowjob",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Hair",
+     "id": "i1021",
+     "name": "Spiky Bangs",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Engages in (Sexual)",
+     "id": "i104",
+     "name": "Virgin Sex",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Clothes",
+     "id": "i1061",
+     "name": "Ribbon Hair Tie",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Engages in (Sexual)",
+     "id": "i1067",
+     "name": "Sex in Water",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Eyes",
+     "id": "i112",
+     "name": "Green",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Clothes",
+     "id": "i1248",
+     "name": "Maid's Headdress",
+     "spoiler": 1
+    },
+    {
+     "group_name": "Personality",
+     "id": "i1252",
+     "name": "Brave",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Hair",
+     "id": "i13",
+     "name": "Ahoge",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Personality",
+     "id": "i1307",
+     "name": "Competitive",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Subject of (Sexual)",
+     "id": "i1327",
+     "name": "Quickie Fix",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Clothes",
+     "id": "i135",
+     "name": "Rain Coat",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Clothes",
+     "id": "i137",
+     "name": "Dress",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Personality",
+     "id": "i1408",
+     "name": "Watashi",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Clothes",
+     "id": "i1457",
+     "name": "Pleated Skirt",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Clothes",
+     "id": "i1462",
+     "name": "Puffy Sleeves",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Clothes",
+     "id": "i1463",
+     "name": "String Ribbon Tie",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Clothes",
+     "id": "i1508",
+     "name": "Cufflink",
+     "spoiler": 1
+    },
+    {
+     "group_name": "Clothes",
+     "id": "i1573",
+     "name": "Ankle Boots",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Subject of (Sexual)",
+     "id": "i1636",
+     "name": "Cunnilingus",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Subject of (Sexual)",
+     "id": "i1645",
+     "name": "Vaginal Fingering",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Clothes",
+     "id": "i1681",
+     "name": "Off-The-Shoulder Shirt",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Hair",
+     "id": "i1682",
+     "name": "Sidehair",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Clothes",
+     "id": "i170",
+     "name": "Gauntlet",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Clothes",
+     "id": "i172",
+     "name": "Skirt",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Clothes",
+     "id": "i1728",
+     "name": "Greave",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Clothes",
+     "id": "i175",
+     "name": "Jeans",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Engages in (Sexual)",
+     "id": "i1826",
+     "name": "Bathroom Sex",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Clothes",
+     "id": "i184",
+     "name": "Pantyhose",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Clothes",
+     "id": "i186",
+     "name": "Thigh-high Stockings",
+     "spoiler": 1
+    },
+    {
+     "group_name": "Clothes",
+     "id": "i189",
+     "name": "Plate Armor",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Items",
+     "id": "i209",
+     "name": "Longsword",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Engages in",
+     "id": "i2177",
+     "name": "Polyamory",
+     "spoiler": 2
+    },
+    {
+     "group_name": "Hair",
+     "id": "i22",
+     "name": "Long",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Personality",
+     "id": "i220",
+     "name": "Kuudere",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Clothes",
+     "id": "i2204",
+     "name": "Tassets",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Clothes",
+     "id": "i2282",
+     "name": "Breastplate",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Personality",
+     "id": "i235",
+     "name": "Stoic",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Engages in",
+     "id": "i2379",
+     "name": "Invisibility",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Hair",
+     "id": "i2382",
+     "name": "Braided Bun",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Personality",
+     "id": "i239",
+     "name": "Pretending",
+     "spoiler": 1
+    },
+    {
+     "group_name": "Personality",
+     "id": "i249",
+     "name": "Reserved",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Personality",
+     "id": "i253",
+     "name": "Low Self-esteem",
+     "spoiler": 1
+    },
+    {
+     "group_name": "Items",
+     "id": "i2565",
+     "name": "Named Weapon",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Hair",
+     "id": "i26",
+     "name": "Shoulder-length",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Engages in (Sexual)",
+     "id": "i2967",
+     "name": "Group Sex of One Male and Several Females",
+     "spoiler": 1
+    },
+    {
+     "group_name": "Hair",
+     "id": "i30",
+     "name": "Straight",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Clothes",
+     "id": "i3052",
+     "name": "Sabaton",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Role",
+     "id": "i3142",
+     "name": "Superstrength",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Engages in (Sexual)",
+     "id": "i3143",
+     "name": "Sex with Protagonist Only",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Body",
+     "id": "i3153",
+     "name": "Small Breasts",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Role",
+     "id": "i343",
+     "name": "Superhero",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Role",
+     "id": "i382",
+     "name": "Bodyguard",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Role",
+     "id": "i384",
+     "name": "Knight",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Subject of",
+     "id": "i3937",
+     "name": "Unavoidable Death",
+     "spoiler": 2
+    },
+    {
+     "group_name": "Role",
+     "id": "i395",
+     "name": "Based on a Fictional Character",
+     "spoiler": 2
+    },
+    {
+     "group_name": "Subject of",
+     "id": "i401",
+     "name": "Torture",
+     "spoiler": 2
+    },
+    {
+     "group_name": "Engages in (Sexual)",
+     "id": "i403",
+     "name": "Lesbian Sex",
+     "spoiler": 1
+    },
+    {
+     "group_name": "Role",
+     "id": "i410",
+     "name": "Spirit",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Subject of",
+     "id": "i421",
+     "name": "Wounding",
+     "spoiler": 1
+    },
+    {
+     "group_name": "Personality",
+     "id": "i425",
+     "name": "Strict",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Role",
+     "id": "i429",
+     "name": "Foreigner",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Personality",
+     "id": "i431",
+     "name": "Honorable",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Clothes",
+     "id": "i433",
+     "name": "Maid's Dress",
+     "spoiler": 1
+    },
+    {
+     "group_name": "Clothes",
+     "id": "i456",
+     "name": "Sandals",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Hair",
+     "id": "i5",
+     "name": "Blond",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Role",
+     "id": "i508",
+     "name": "King",
+     "spoiler": 2
+    },
+    {
+     "group_name": "Subject of",
+     "id": "i520",
+     "name": "Teasing",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Subject of (Sexual)",
+     "id": "i528",
+     "name": "Sitting Sex",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Role",
+     "id": "i532",
+     "name": "Precog",
+     "spoiler": 1
+    },
+    {
+     "group_name": "Body",
+     "id": "i54",
+     "name": "Teen",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Clothes",
+     "id": "i541",
+     "name": "Tank Top",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Body",
+     "id": "i55",
+     "name": "Slim",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Clothes",
+     "id": "i552",
+     "name": "Bikini",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Items",
+     "id": "i589",
+     "name": "Stuffed Toy",
+     "spoiler": 1
+    },
+    {
+     "group_name": "Body",
+     "id": "i59",
+     "name": "Pale",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Personality",
+     "id": "i719",
+     "name": "Food Lover",
+     "spoiler": 1
+    },
+    {
+     "group_name": "Items",
+     "id": "i72",
+     "name": "Shinai",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Personality",
+     "id": "i74",
+     "name": "Proactive",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Role",
+     "id": "i756",
+     "name": "British",
+     "spoiler": 2
+    },
+    {
+     "group_name": "Engages in",
+     "id": "i767",
+     "name": "Swimming",
+     "spoiler": 1
+    },
+    {
+     "group_name": "Engages in",
+     "id": "i81",
+     "name": "Soccer",
+     "spoiler": 1
+    },
+    {
+     "group_name": "Personality",
+     "id": "i818",
+     "name": "Loyal",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Subject of",
+     "id": "i819",
+     "name": "Curse",
+     "spoiler": 2
+    },
+    {
+     "group_name": "Engages in",
+     "id": "i82",
+     "name": "Swordsmanship",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Clothes",
+     "id": "i836",
+     "name": "Miko's Dress",
+     "spoiler": 1
+    },
+    {
+     "group_name": "Engages in",
+     "id": "i87",
+     "name": "Fighting",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Clothes",
+     "id": "i895",
+     "name": "Corset",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Eyes",
+     "id": "i918",
+     "name": "Tsurime",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Subject of (Sexual)",
+     "id": "i93",
+     "name": "Missionary",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Clothes",
+     "id": "i950",
+     "name": "Blouse",
+     "spoiler": 0
+    }
+   ],
+   "vns": [
+    {
+     "id": "v11",
+     "role": "primary",
+     "spoiler": 0
+    },
+    {
+     "id": "v50",
+     "role": "primary",
+     "spoiler": 0
+    },
+    {
+     "id": "v666",
+     "role": "appears",
+     "spoiler": 0
+    },
+    {
+     "id": "v14554",
+     "role": "primary",
+     "spoiler": 0
+    }
+   ],
+   "waist": 53,
+   "weight": 42
+  },
+  {
+   "age": null,
+   "aliases": [],
+   "birthday": [
+    2,
+    3
+   ],
+   "blood_type": "o",
+   "bust": 77,
+   "cup": null,
+   "description": "Placeholder character description for tests (c34). See [url=/c34]VNDB[/url].",
+   "height": 159,
+   "hips": 80,
+   "id": "c34",
+   "image": {
+    "dims": [
+     208,
+     300
+    ],
+    "id": "ch37",
+    "sexual": 0,
+    "url": "https://t.vndb.org/ch/37/37.jpg",
+    "violence": 0
+   },
+   "name": "Toosaka Rin",
+   "original": "遠坂 凛",
+   "sex": [
+    "f",
+    "f"
+   ],
+   "traits": [
+    {
+     "group_name": "Engages in (Sexual)",
+     "id": "i100",
+     "name": "Blowjob",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Clothes",
+     "id": "i1002",
+     "name": "Cross Design",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Engages in (Sexual)",
+     "id": "i101",
+     "name": "Cunnilingus",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Items",
+     "id": "i1019",
+     "name": "Wand",
+     "spoiler": 1
+    },
+    {
+     "group_name": "Engages in (Sexual)",
+     "id": "i102",
+     "name": "Sixty-nine",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Engages in (Sexual)",
+     "id": "i104",
+     "name": "Virgin Sex",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Personality",
+     "id": "i1053",
+     "name": "Mischievous",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Clothes",
+     "id": "i1061",
+     "name": "Ribbon Hair Tie",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Hair",
+     "id": "i1095",
+     "name": "Parted in Middle",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Eyes",
+     "id": "i110",
+     "name": "Blue",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Clothes",
+     "id": "i1231",
+     "name": "Fingerless Gloves",
+     "spoiler": 1
+    },
+    {
+     "group_name": "Body",
+     "id": "i1243",
+     "name": "Magic Tattoo",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Clothes",
+     "id": "i1248",
+     "name": "Maid's Headdress",
+     "spoiler": 1
+    },
+    {
+     "group_name": "Personality",
+     "id": "i1307",
+     "name": "Competitive",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Clothes",
+     "id": "i132",
+     "name": "Apron",
+     "spoiler": 1
+    },
+    {
+     "group_name": "Subject of (Sexual)",
+     "id": "i1343",
+     "name": "Sexual Fantasy",
+     "spoiler": 1
+    },
+    {
+     "group_name": "Role",
+     "id": "i1381",
+     "name": "School \"Go Home Club\" Member",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Personality",
+     "id": "i1408",
+     "name": "Watashi",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Clothes",
+     "id": "i142",
+     "name": "Pajamas",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Clothes",
+     "id": "i145",
+     "name": "Earrings",
+     "spoiler": 1
+    },
+    {
+     "group_name": "Clothes",
+     "id": "i1457",
+     "name": "Pleated Skirt",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Clothes",
+     "id": "i146",
+     "name": "Glasses",
+     "spoiler": 1
+    },
+    {
+     "group_name": "Clothes",
+     "id": "i1462",
+     "name": "Puffy Sleeves",
+     "spoiler": 1
+    },
+    {
+     "group_name": "Role",
+     "id": "i1497",
+     "name": "Living Alone",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Clothes",
+     "id": "i155",
+     "name": "Jacket",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Clothes",
+     "id": "i1564",
+     "name": "Haori",
+     "spoiler": 1
+    },
+    {
+     "group_name": "Clothes",
+     "id": "i1573",
+     "name": "Ankle Boots",
+     "spoiler": 1
+    },
+    {
+     "group_name": "Clothes",
+     "id": "i163",
+     "name": "Vest",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Clothes",
+     "id": "i172",
+     "name": "Skirt",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Clothes",
+     "id": "i174",
+     "name": "Miniskirt",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Clothes",
+     "id": "i1749",
+     "name": "Loafers",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Clothes",
+     "id": "i186",
+     "name": "Thigh-high Stockings",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Hair",
+     "id": "i19",
+     "name": "Twin Tails",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Engages in",
+     "id": "i2177",
+     "name": "Polyamory",
+     "spoiler": 2
+    },
+    {
+     "group_name": "Personality",
+     "id": "i218",
+     "name": "Modern Tsundere",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Hair",
+     "id": "i22",
+     "name": "Long",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Personality",
+     "id": "i239",
+     "name": "Pretending",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Personality",
+     "id": "i249",
+     "name": "Reserved",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Hair",
+     "id": "i25",
+     "name": "Curtained",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Role",
+     "id": "i2502",
+     "name": "Temporary Protagonist",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Engages in",
+     "id": "i256",
+     "name": "Planning",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Role",
+     "id": "i294",
+     "name": "Full Sister",
+     "spoiler": 2
+    },
+    {
+     "group_name": "Engages in (Sexual)",
+     "id": "i2967",
+     "name": "Group Sex of One Male and Several Females",
+     "spoiler": 1
+    },
+    {
+     "group_name": "Hair",
+     "id": "i30",
+     "name": "Straight",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Role",
+     "id": "i3119",
+     "name": "Eleventh Grader",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Role",
+     "id": "i313",
+     "name": "Friend",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Engages in (Sexual)",
+     "id": "i3143",
+     "name": "Sex with Protagonist Only",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Body",
+     "id": "i3154",
+     "name": "Medium Breasts",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Role",
+     "id": "i318",
+     "name": "Ward",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Clothes",
+     "id": "i3309",
+     "name": "Sleeveless Turtleneck Dress",
+     "spoiler": 1
+    },
+    {
+     "group_name": "Clothes",
+     "id": "i3473",
+     "name": "Nekomimi Headband",
+     "spoiler": 1
+    },
+    {
+     "group_name": "Engages in",
+     "id": "i3622",
+     "name": "Magic/ESP Combat",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Hair",
+     "id": "i4",
+     "name": "Black",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Engages in (Sexual)",
+     "id": "i403",
+     "name": "Lesbian Sex",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Engages in",
+     "id": "i406",
+     "name": "Teasing",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Subject of",
+     "id": "i421",
+     "name": "Wounding",
+     "spoiler": 2
+    },
+    {
+     "group_name": "Clothes",
+     "id": "i433",
+     "name": "Maid's Dress",
+     "spoiler": 1
+    },
+    {
+     "group_name": "Personality",
+     "id": "i440",
+     "name": "Arrogant",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Role",
+     "id": "i443",
+     "name": "Classmate",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Role",
+     "id": "i444",
+     "name": "Senpai",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Personality",
+     "id": "i515",
+     "name": "Kind",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Body",
+     "id": "i54",
+     "name": "Teen",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Body",
+     "id": "i55",
+     "name": "Slim",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Clothes",
+     "id": "i552",
+     "name": "Bikini",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Clothes",
+     "id": "i560",
+     "name": "Tail",
+     "spoiler": 1
+    },
+    {
+     "group_name": "Body",
+     "id": "i59",
+     "name": "Pale",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Engages in (Sexual)",
+     "id": "i592",
+     "name": "Masturbation",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Engages in",
+     "id": "i619",
+     "name": "Unarmed Fighting",
+     "spoiler": 2
+    },
+    {
+     "group_name": "Clothes",
+     "id": "i62",
+     "name": "School Uniform",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Subject of (Sexual)",
+     "id": "i624",
+     "name": "Rape Attempt",
+     "spoiler": 2
+    },
+    {
+     "group_name": "Clothes",
+     "id": "i64",
+     "name": "Sweater",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Personality",
+     "id": "i692",
+     "name": "Genius",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Items",
+     "id": "i73",
+     "name": "Sword",
+     "spoiler": 2
+    },
+    {
+     "group_name": "Personality",
+     "id": "i74",
+     "name": "Proactive",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Engages in",
+     "id": "i767",
+     "name": "Swimming",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Engages in (Sexual)",
+     "id": "i784",
+     "name": "Handjob",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Clothes",
+     "id": "i789",
+     "name": "Detached Sleeves",
+     "spoiler": 1
+    },
+    {
+     "group_name": "Role",
+     "id": "i79",
+     "name": "Magician",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Personality",
+     "id": "i821",
+     "name": "Serious",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Clothes",
+     "id": "i836",
+     "name": "Miko's Dress",
+     "spoiler": 1
+    },
+    {
+     "group_name": "Role",
+     "id": "i85",
+     "name": "Orphan",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Engages in",
+     "id": "i86",
+     "name": "Cooking",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Personality",
+     "id": "i864",
+     "name": "Confident",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Personality",
+     "id": "i865",
+     "name": "Old-fashioned",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Personality",
+     "id": "i876",
+     "name": "Mature",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Eyes",
+     "id": "i918",
+     "name": "Tsurime",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Subject of (Sexual)",
+     "id": "i93",
+     "name": "Missionary",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Subject of (Sexual)",
+     "id": "i94",
+     "name": "Doggy Style",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Engages in (Sexual)",
+     "id": "i945",
+     "name": "Deepthroat",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Subject of (Sexual)",
+     "id": "i95",
+     "name": "Cowgirl",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Clothes",
+     "id": "i950",
+     "name": "Blouse",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Role",
+     "id": "i959",
+     "name": "Older Sister",
+     "spoiler": 2
+    },
+    {
+     "group_name": "Role",
+     "id": "i975",
+     "name": "Honor Student",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Clothes",
+     "id": "i985",
+     "name": "Towel",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Clothes",
+     "id": "i989",
+     "name": "Turtleneck Sweater",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Clothes",
+     "id": "i998",
+     "name": "Ribbon Tie",
+     "spoiler": 0
+    }
+   ],
+   "vns": [
+    {
+     "id": "v11",
+     "role": "primary",
+     "spoiler": 0
+    },
+    {
+     "id": "v50",
+     "role": "primary",
+     "spoiler": 0
+    },
+    {
+     "id": "v666",
+     "role": "appears",
+     "spoiler": 0
+    },
+    {
+     "id": "v12369",
+     "role": "appears",
+     "spoiler": 1
+    }
+   ],
+   "waist": 57,
+   "weight": 47
+  },
+  {
+   "age": null,
+   "aliases": [
+    "Tohsaka Sakura",
+    "遠坂 桜",
+    "Toosaka Sakura"
+   ],
+   "birthday": [
+    3,
+    2
+   ],
+   "blood_type": "o",
+   "bust": 85,
+   "cup": null,
+   "description": "Placeholder character description for tests (c35). See [url=/c35]VNDB[/url].",
+   "height": 156,
+   "hips": 87,
+   "id": "c35",
+   "image": {
+    "dims": [
+     208,
+     300
+    ],
+    "id": "ch36",
+    "sexual": 0,
+    "url": "https://t.vndb.org/ch/36/36.jpg",
+    "violence": 0
+   },
+   "name": "Matou Sakura",
+   "original": "間桐 桜",
+   "sex": [
+    "f",
+    "f"
+   ],
+   "traits": [
+    {
+     "group_name": "Engages in (Sexual)",
+     "id": "i100",
+     "name": "Blowjob",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Hair",
+     "id": "i1021",
+     "name": "Spiky Bangs",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Clothes",
+     "id": "i1060",
+     "name": "Ribbon Hair Accessory",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Eyes",
+     "id": "i114",
+     "name": "Violet",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Body",
+     "id": "i1243",
+     "name": "Magic Tattoo",
+     "spoiler": 2
+    },
+    {
+     "group_name": "Clothes",
+     "id": "i1248",
+     "name": "Maid's Headdress",
+     "spoiler": 1
+    },
+    {
+     "group_name": "Personality",
+     "id": "i1283",
+     "name": "Envious",
+     "spoiler": 2
+    },
+    {
+     "group_name": "Clothes",
+     "id": "i132",
+     "name": "Apron",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Subject of (Sexual)",
+     "id": "i1343",
+     "name": "Sexual Fantasy",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Clothes",
+     "id": "i140",
+     "name": "Keikogi",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Personality",
+     "id": "i1408",
+     "name": "Watashi",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Clothes",
+     "id": "i145",
+     "name": "Earrings",
+     "spoiler": 1
+    },
+    {
+     "group_name": "Clothes",
+     "id": "i1462",
+     "name": "Puffy Sleeves",
+     "spoiler": 1
+    },
+    {
+     "group_name": "Personality",
+     "id": "i1494",
+     "name": "Closet Pervert",
+     "spoiler": 2
+    },
+    {
+     "group_name": "Engages in (Sexual)",
+     "id": "i1498",
+     "name": "Non-blood-related Incest",
+     "spoiler": 2
+    },
+    {
+     "group_name": "Subject of",
+     "id": "i1524",
+     "name": "Attempted Homicide",
+     "spoiler": 2
+    },
+    {
+     "group_name": "Personality",
+     "id": "i154",
+     "name": "Secretive",
+     "spoiler": 2
+    },
+    {
+     "group_name": "Personality",
+     "id": "i1559",
+     "name": "Sensitive",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Clothes",
+     "id": "i161",
+     "name": "Cardigan",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Clothes",
+     "id": "i163",
+     "name": "Vest",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Subject of (Sexual)",
+     "id": "i1630",
+     "name": "Nipple Sucking",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Engages in (Sexual)",
+     "id": "i1631",
+     "name": "Intercrural Sex",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Clothes",
+     "id": "i165",
+     "name": "Bracer",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Subject of",
+     "id": "i1669",
+     "name": "Sexual Child Abuse",
+     "spoiler": 2
+    },
+    {
+     "group_name": "Clothes",
+     "id": "i168",
+     "name": "Evening Gloves",
+     "spoiler": 1
+    },
+    {
+     "group_name": "Clothes",
+     "id": "i171",
+     "name": "Hakama",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Clothes",
+     "id": "i172",
+     "name": "Skirt",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Clothes",
+     "id": "i1749",
+     "name": "Loafers",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Clothes",
+     "id": "i183",
+     "name": "Knee-high Socks",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Items",
+     "id": "i199",
+     "name": "Bow",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Subject of",
+     "id": "i2073",
+     "name": "Sexual Corruption",
+     "spoiler": 2
+    },
+    {
+     "group_name": "Hair",
+     "id": "i22",
+     "name": "Long",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Personality",
+     "id": "i221",
+     "name": "Yandere",
+     "spoiler": 2
+    },
+    {
+     "group_name": "Personality",
+     "id": "i224",
+     "name": "Deredere",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Personality",
+     "id": "i239",
+     "name": "Pretending",
+     "spoiler": 2
+    },
+    {
+     "group_name": "Personality",
+     "id": "i250",
+     "name": "Shy",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Personality",
+     "id": "i253",
+     "name": "Low Self-esteem",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Subject of",
+     "id": "i268",
+     "name": "Bullying",
+     "spoiler": 1
+    },
+    {
+     "group_name": "Subject of",
+     "id": "i277",
+     "name": "Child Abuse",
+     "spoiler": 2
+    },
+    {
+     "group_name": "Subject of",
+     "id": "i278",
+     "name": "Blackmail",
+     "spoiler": 1
+    },
+    {
+     "group_name": "Role",
+     "id": "i294",
+     "name": "Full Sister",
+     "spoiler": 2
+    },
+    {
+     "group_name": "Engages in (Sexual)",
+     "id": "i2967",
+     "name": "Group Sex of One Male and Several Females",
+     "spoiler": 1
+    },
+    {
+     "group_name": "Engages in",
+     "id": "i2972",
+     "name": "Kyujutsu",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Role",
+     "id": "i2977",
+     "name": "School Kyudo Club Member",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Hair",
+     "id": "i30",
+     "name": "Straight",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Role",
+     "id": "i300",
+     "name": "Granddaughter",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Clothes",
+     "id": "i3064",
+     "name": "Sleeveless Dress",
+     "spoiler": 1
+    },
+    {
+     "group_name": "Role",
+     "id": "i3118",
+     "name": "Tenth Grader",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Role",
+     "id": "i313",
+     "name": "Friend",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Body",
+     "id": "i3155",
+     "name": "Big Breasts",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Hair",
+     "id": "i3355",
+     "name": "Asymmetrical Sidehair",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Subject of (Sexual)",
+     "id": "i3475",
+     "name": "Pre-story Rape",
+     "spoiler": 2
+    },
+    {
+     "group_name": "Subject of (Sexual)",
+     "id": "i3476",
+     "name": "Off-screen Rape",
+     "spoiler": 2
+    },
+    {
+     "group_name": "Role",
+     "id": "i399",
+     "name": "Alter Ego",
+     "spoiler": 2
+    },
+    {
+     "group_name": "Subject of",
+     "id": "i401",
+     "name": "Torture",
+     "spoiler": 2
+    },
+    {
+     "group_name": "Engages in",
+     "id": "i405",
+     "name": "Cleaning",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Role",
+     "id": "i413",
+     "name": "Non-blood-related Sister",
+     "spoiler": 2
+    },
+    {
+     "group_name": "Engages in",
+     "id": "i417",
+     "name": "Manslaughter",
+     "spoiler": 2
+    },
+    {
+     "group_name": "Subject of",
+     "id": "i421",
+     "name": "Wounding",
+     "spoiler": 2
+    },
+    {
+     "group_name": "Clothes",
+     "id": "i433",
+     "name": "Maid's Dress",
+     "spoiler": 1
+    },
+    {
+     "group_name": "Role",
+     "id": "i442",
+     "name": "Schoolmate",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Role",
+     "id": "i445",
+     "name": "Kouhai",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Personality",
+     "id": "i452",
+     "name": "Timid",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Subject of",
+     "id": "i485",
+     "name": "Amputation",
+     "spoiler": 2
+    },
+    {
+     "group_name": "Personality",
+     "id": "i515",
+     "name": "Kind",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Clothes",
+     "id": "i521",
+     "name": "Court Shoes",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Body",
+     "id": "i54",
+     "name": "Teen",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Body",
+     "id": "i55",
+     "name": "Slim",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Clothes",
+     "id": "i552",
+     "name": "Bikini",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Personality",
+     "id": "i556",
+     "name": "Possessive",
+     "spoiler": 2
+    },
+    {
+     "group_name": "Body",
+     "id": "i59",
+     "name": "Pale",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Engages in (Sexual)",
+     "id": "i592",
+     "name": "Masturbation",
+     "spoiler": 1
+    },
+    {
+     "group_name": "Engages in (Sexual)",
+     "id": "i594",
+     "name": "Twin Blowjob",
+     "spoiler": 1
+    },
+    {
+     "group_name": "Clothes",
+     "id": "i62",
+     "name": "School Uniform",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Subject of (Sexual)",
+     "id": "i624",
+     "name": "Rape Attempt",
+     "spoiler": 2
+    },
+    {
+     "group_name": "Personality",
+     "id": "i716",
+     "name": "Smart",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Role",
+     "id": "i739",
+     "name": "Not a Virgin",
+     "spoiler": 2
+    },
+    {
+     "group_name": "Subject of",
+     "id": "i759",
+     "name": "Psychological Trauma",
+     "spoiler": 2
+    },
+    {
+     "group_name": "Personality",
+     "id": "i76",
+     "name": "Hard Worker",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Engages in",
+     "id": "i767",
+     "name": "Swimming",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Role",
+     "id": "i79",
+     "name": "Magician",
+     "spoiler": 1
+    },
+    {
+     "group_name": "Subject of",
+     "id": "i819",
+     "name": "Curse",
+     "spoiler": 2
+    },
+    {
+     "group_name": "Role",
+     "id": "i85",
+     "name": "Orphan",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Engages in",
+     "id": "i86",
+     "name": "Cooking",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Engages in",
+     "id": "i87",
+     "name": "Fighting",
+     "spoiler": 2
+    },
+    {
+     "group_name": "Hair",
+     "id": "i9",
+     "name": "Violet",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Eyes",
+     "id": "i917",
+     "name": "Tareme",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Clothes",
+     "id": "i920",
+     "name": "Pendant Necklace",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Subject of (Sexual)",
+     "id": "i93",
+     "name": "Missionary",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Subject of (Sexual)",
+     "id": "i94",
+     "name": "Doggy Style",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Subject of (Sexual)",
+     "id": "i95",
+     "name": "Cowgirl",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Clothes",
+     "id": "i950",
+     "name": "Blouse",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Role",
+     "id": "i958",
+     "name": "Younger Sister",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Hair",
+     "id": "i969",
+     "name": "V Bangs",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Clothes",
+     "id": "i989",
+     "name": "Turtleneck Sweater",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Clothes",
+     "id": "i998",
+     "name": "Ribbon Tie",
+     "spoiler": 0
+    }
+   ],
+   "vns": [
+    {
+     "id": "v11",
+     "role": "primary",
+     "spoiler": 0
+    },
+    {
+     "id": "v50",
+     "role": "primary",
+     "spoiler": 0
+    }
+   ],
+   "waist": 56,
+   "weight": 46
+  },
+  {
+   "age": null,
+   "aliases": [
+    "Redman",
+    "エミヤ",
+    "Emiya"
+   ],
+   "birthday": null,
+   "blood_type": null,
+   "bust": null,
+   "cup": null,
+   "description": "Placeholder character description for tests (c36). See [url=/c36]VNDB[/url].",
+   "height": 187,
+   "hips": null,
+   "id": "c36",
+   "image": {
+    "dims": [
+     208,
+     300
+    ],
+    "id": "ch38",
+    "sexual": 0,
+    "url": "https://t.vndb.org/ch/38/38.jpg",
+    "violence": 0
+   },
+   "name": "Archer",
+   "original": "アーチャー",
+   "sex": [
+    "m",
+    "m"
+   ],
+   "traits": [
+    {
+     "group_name": "Engages in",
+     "id": "i1009",
+     "name": "Not Sexually Involved",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Hair",
+     "id": "i1021",
+     "name": "Spiky Bangs",
+     "spoiler": 2
+    },
+    {
+     "group_name": "Personality",
+     "id": "i1034",
+     "name": "Mysterious",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Role",
+     "id": "i1058",
+     "name": "Antagonist",
+     "spoiler": 2
+    },
+    {
+     "group_name": "Hair",
+     "id": "i1090",
+     "name": "No Bangs",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Hair",
+     "id": "i11",
+     "name": "White",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Eyes",
+     "id": "i111",
+     "name": "Grey",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Engages in",
+     "id": "i1120",
+     "name": "Betrayal",
+     "spoiler": 2
+    },
+    {
+     "group_name": "Body",
+     "id": "i119",
+     "name": "Young-adult",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Body",
+     "id": "i122",
+     "name": "Muscular",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Clothes",
+     "id": "i1236",
+     "name": "Sokutai",
+     "spoiler": 1
+    },
+    {
+     "group_name": "Personality",
+     "id": "i1252",
+     "name": "Brave",
+     "spoiler": 1
+    },
+    {
+     "group_name": "Items",
+     "id": "i1301",
+     "name": "Dual-Wield Weapon",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Personality",
+     "id": "i1303",
+     "name": "Pragmatic",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Personality",
+     "id": "i1338",
+     "name": "Sharp-tongued",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Clothes",
+     "id": "i136",
+     "name": "Trench Coat",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Body",
+     "id": "i1434",
+     "name": "Tanned",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Personality",
+     "id": "i1509",
+     "name": "Blunt",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Role",
+     "id": "i1517",
+     "name": "Psychometrist",
+     "spoiler": 1
+    },
+    {
+     "group_name": "Personality",
+     "id": "i1525",
+     "name": "Cruel",
+     "spoiler": 1
+    },
+    {
+     "group_name": "Personality",
+     "id": "i1569",
+     "name": "Misanthrope",
+     "spoiler": 2
+    },
+    {
+     "group_name": "Hair",
+     "id": "i1572",
+     "name": "Slicked Back",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Clothes",
+     "id": "i1573",
+     "name": "Ankle Boots",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Engages in",
+     "id": "i1616",
+     "name": "Suicide Attempt",
+     "spoiler": 2
+    },
+    {
+     "group_name": "Clothes",
+     "id": "i165",
+     "name": "Bracer",
+     "spoiler": 1
+    },
+    {
+     "group_name": "Clothes",
+     "id": "i189",
+     "name": "Plate Armor",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Items",
+     "id": "i199",
+     "name": "Bow",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Hair",
+     "id": "i2072",
+     "name": "Widow's Peak",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Items",
+     "id": "i209",
+     "name": "Longsword",
+     "spoiler": 1
+    },
+    {
+     "group_name": "Personality",
+     "id": "i227",
+     "name": "Ore",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Role",
+     "id": "i2283",
+     "name": "Antihero",
+     "spoiler": 1
+    },
+    {
+     "group_name": "Role",
+     "id": "i2343",
+     "name": "Blacksmith",
+     "spoiler": 1
+    },
+    {
+     "group_name": "Engages in",
+     "id": "i2379",
+     "name": "Invisibility",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Personality",
+     "id": "i239",
+     "name": "Pretending",
+     "spoiler": 2
+    },
+    {
+     "group_name": "Personality",
+     "id": "i245",
+     "name": "Cynic",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Engages in",
+     "id": "i256",
+     "name": "Planning",
+     "spoiler": 2
+    },
+    {
+     "group_name": "Items",
+     "id": "i2565",
+     "name": "Named Weapon",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Clothes",
+     "id": "i2573",
+     "name": "Turtleneck Tank Top",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Hair",
+     "id": "i29",
+     "name": "Short",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Hair",
+     "id": "i30",
+     "name": "Straight",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Personality",
+     "id": "i3034",
+     "name": "Unlucky",
+     "spoiler": 1
+    },
+    {
+     "group_name": "Role",
+     "id": "i3142",
+     "name": "Superstrength",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Role",
+     "id": "i316",
+     "name": "Rival",
+     "spoiler": 1
+    },
+    {
+     "group_name": "Subject of",
+     "id": "i3160",
+     "name": "Death in Battle",
+     "spoiler": 2
+    },
+    {
+     "group_name": "Engages in",
+     "id": "i3261",
+     "name": "Summoning",
+     "spoiler": 1
+    },
+    {
+     "group_name": "Body",
+     "id": "i3347",
+     "name": "Tall",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Clothes",
+     "id": "i3414",
+     "name": "Formal Shirt",
+     "spoiler": 1
+    },
+    {
+     "group_name": "Role",
+     "id": "i343",
+     "name": "Superhero",
+     "spoiler": 1
+    },
+    {
+     "group_name": "Personality",
+     "id": "i3460",
+     "name": "Nihilist",
+     "spoiler": 2
+    },
+    {
+     "group_name": "Role",
+     "id": "i382",
+     "name": "Bodyguard",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Role",
+     "id": "i383",
+     "name": "Assassin",
+     "spoiler": 2
+    },
+    {
+     "group_name": "Subject of",
+     "id": "i3852",
+     "name": "Completely Unavoidable Death",
+     "spoiler": 2
+    },
+    {
+     "group_name": "Engages in",
+     "id": "i405",
+     "name": "Cleaning",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Engages in",
+     "id": "i407",
+     "name": "Sarcasm",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Role",
+     "id": "i410",
+     "name": "Spirit",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Subject of",
+     "id": "i421",
+     "name": "Wounding",
+     "spoiler": 1
+    },
+    {
+     "group_name": "Engages in",
+     "id": "i437",
+     "name": "Archery",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Personality",
+     "id": "i441",
+     "name": "Altruistic",
+     "spoiler": 1
+    },
+    {
+     "group_name": "Subject of",
+     "id": "i485",
+     "name": "Amputation",
+     "spoiler": 2
+    },
+    {
+     "group_name": "Role",
+     "id": "i503",
+     "name": "Superhuman",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Role",
+     "id": "i532",
+     "name": "Precog",
+     "spoiler": 1
+    },
+    {
+     "group_name": "Items",
+     "id": "i600",
+     "name": "Hand Fan",
+     "spoiler": 1
+    },
+    {
+     "group_name": "Items",
+     "id": "i602",
+     "name": "Greatsword",
+     "spoiler": 1
+    },
+    {
+     "group_name": "Engages in",
+     "id": "i621",
+     "name": "Fishing",
+     "spoiler": 1
+    },
+    {
+     "group_name": "Engages in",
+     "id": "i637",
+     "name": "Kidnapping",
+     "spoiler": 2
+    },
+    {
+     "group_name": "Clothes",
+     "id": "i66",
+     "name": "Trousers",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Engages in",
+     "id": "i685",
+     "name": "Self-sacrifice",
+     "spoiler": 2
+    },
+    {
+     "group_name": "Items",
+     "id": "i70",
+     "name": "Dao",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Engages in",
+     "id": "i711",
+     "name": "Dimensional Travel",
+     "spoiler": 2
+    },
+    {
+     "group_name": "Personality",
+     "id": "i76",
+     "name": "Hard Worker",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Items",
+     "id": "i763",
+     "name": "Rapier",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Role",
+     "id": "i776",
+     "name": "Secret Identity",
+     "spoiler": 2
+    },
+    {
+     "group_name": "Role",
+     "id": "i79",
+     "name": "Magician",
+     "spoiler": 2
+    },
+    {
+     "group_name": "Engages in",
+     "id": "i82",
+     "name": "Swordsmanship",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Subject of",
+     "id": "i845",
+     "name": "Fake Death",
+     "spoiler": 2
+    },
+    {
+     "group_name": "Engages in",
+     "id": "i87",
+     "name": "Fighting",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Eyes",
+     "id": "i922",
+     "name": "Hosome",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Items",
+     "id": "i935",
+     "name": "Shield",
+     "spoiler": 2
+    },
+    {
+     "group_name": "Personality",
+     "id": "i983",
+     "name": "Sly",
+     "spoiler": 2
+    }
+   ],
+   "vns": [
+    {
+     "id": "v11",
+     "role": "primary",
+     "spoiler": 0
+    },
+    {
+     "id": "v50",
+     "role": "primary",
+     "spoiler": 1
+    },
+    {
+     "id": "v12369",
+     "role": "appears",
+     "spoiler": 1
+    }
+   ],
+   "waist": null,
+   "weight": 78
+  },
+  {
+   "age": null,
+   "aliases": [
+    "Ilya",
+    "Iriya",
+    "イリヤ",
+    "Illya"
+   ],
+   "birthday": [
+    11,
+    20
+   ],
+   "blood_type": null,
+   "bust": 61,
+   "cup": null,
+   "description": "Placeholder character description for tests (c37). See [url=/c37]VNDB[/url].",
+   "height": 133,
+   "hips": 62,
+   "id": "c37",
+   "image": {
+    "dims": [
+     208,
+     300
+    ],
+    "id": "ch39",
+    "sexual": 0,
+    "url": "https://t.vndb.org/ch/39/39.jpg",
+    "violence": 0
+   },
+   "name": "Illyasviel von Einzbern",
+   "original": "イリヤスフィール・フォン・アインツベルン",
+   "sex": [
+    "f",
+    "f"
+   ],
+   "traits": [
+    {
+     "group_name": "Engages in",
+     "id": "i1009",
+     "name": "Not Sexually Involved",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Hair",
+     "id": "i1021",
+     "name": "Spiky Bangs",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Personality",
+     "id": "i1053",
+     "name": "Mischievous",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Hair",
+     "id": "i1091",
+     "name": "Parted to Side",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Personality",
+     "id": "i1093",
+     "name": "Optimist",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Hair",
+     "id": "i11",
+     "name": "White",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Eyes",
+     "id": "i115",
+     "name": "Red",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Body",
+     "id": "i118",
+     "name": "Kid",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Personality",
+     "id": "i1214",
+     "name": "Third Person",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Body",
+     "id": "i1243",
+     "name": "Magic Tattoo",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Role",
+     "id": "i1274",
+     "name": "Lonely",
+     "spoiler": 1
+    },
+    {
+     "group_name": "Personality",
+     "id": "i1303",
+     "name": "Pragmatic",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Clothes",
+     "id": "i136",
+     "name": "Trench Coat",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Clothes",
+     "id": "i137",
+     "name": "Dress",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Personality",
+     "id": "i1408",
+     "name": "Watashi",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Clothes",
+     "id": "i142",
+     "name": "Pajamas",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Clothes",
+     "id": "i1457",
+     "name": "Pleated Skirt",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Clothes",
+     "id": "i148",
+     "name": "Ushanka",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Personality",
+     "id": "i1525",
+     "name": "Cruel",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Clothes",
+     "id": "i156",
+     "name": "Scarf",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Clothes",
+     "id": "i160",
+     "name": "Shirt",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Clothes",
+     "id": "i162",
+     "name": "T-shirt",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Hair",
+     "id": "i1682",
+     "name": "Sidehair",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Clothes",
+     "id": "i1749",
+     "name": "Loafers",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Clothes",
+     "id": "i178",
+     "name": "Sport Bloomers",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Clothes",
+     "id": "i179",
+     "name": "Boots",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Clothes",
+     "id": "i180",
+     "name": "Thigh-high Boots",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Clothes",
+     "id": "i183",
+     "name": "Knee-high Socks",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Personality",
+     "id": "i219",
+     "name": "Mayadere",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Hair",
+     "id": "i22",
+     "name": "Long",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Personality",
+     "id": "i229",
+     "name": "Airhead",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Personality",
+     "id": "i239",
+     "name": "Pretending",
+     "spoiler": 1
+    },
+    {
+     "group_name": "Personality",
+     "id": "i241",
+     "name": "Spoiled",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Personality",
+     "id": "i2443",
+     "name": "Cheerful",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Engages in",
+     "id": "i2496",
+     "name": "Breaking the Fourth Wall",
+     "spoiler": 1
+    },
+    {
+     "group_name": "Hair",
+     "id": "i25",
+     "name": "Curtained",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Personality",
+     "id": "i251",
+     "name": "Friendly",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Engages in",
+     "id": "i266",
+     "name": "Hypnotism",
+     "spoiler": 2
+    },
+    {
+     "group_name": "Engages in",
+     "id": "i2671",
+     "name": "Avoidable Murder",
+     "spoiler": 2
+    },
+    {
+     "group_name": "Subject of",
+     "id": "i277",
+     "name": "Child Abuse",
+     "spoiler": 2
+    },
+    {
+     "group_name": "Role",
+     "id": "i290",
+     "name": "Daughter",
+     "spoiler": 2
+    },
+    {
+     "group_name": "Hair",
+     "id": "i30",
+     "name": "Straight",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Body",
+     "id": "i3153",
+     "name": "Small Breasts",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Role",
+     "id": "i3206",
+     "name": "Imouto Act",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Body",
+     "id": "i3348",
+     "name": "Short",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Subject of",
+     "id": "i3794",
+     "name": "Platonic Route Only",
+     "spoiler": 1
+    },
+    {
+     "group_name": "Role",
+     "id": "i398",
+     "name": "Noble",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Subject of",
+     "id": "i401",
+     "name": "Torture",
+     "spoiler": 2
+    },
+    {
+     "group_name": "Engages in",
+     "id": "i406",
+     "name": "Teasing",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Role",
+     "id": "i409",
+     "name": "Homunculus",
+     "spoiler": 2
+    },
+    {
+     "group_name": "Role",
+     "id": "i413",
+     "name": "Non-blood-related Sister",
+     "spoiler": 2
+    },
+    {
+     "group_name": "Personality",
+     "id": "i440",
+     "name": "Arrogant",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Role",
+     "id": "i471",
+     "name": "Wealthy",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Body",
+     "id": "i55",
+     "name": "Slim",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Clothes",
+     "id": "i552",
+     "name": "Bikini",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Body",
+     "id": "i59",
+     "name": "Pale",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Engages in",
+     "id": "i637",
+     "name": "Kidnapping",
+     "spoiler": 1
+    },
+    {
+     "group_name": "Engages in",
+     "id": "i685",
+     "name": "Self-sacrifice",
+     "spoiler": 2
+    },
+    {
+     "group_name": "Personality",
+     "id": "i716",
+     "name": "Smart",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Body",
+     "id": "i731",
+     "name": "Younger Appearance",
+     "spoiler": 2
+    },
+    {
+     "group_name": "Role",
+     "id": "i77",
+     "name": "Master",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Role",
+     "id": "i79",
+     "name": "Magician",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Engages in",
+     "id": "i799",
+     "name": "Shopping",
+     "spoiler": 2
+    },
+    {
+     "group_name": "Engages in",
+     "id": "i87",
+     "name": "Fighting",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Personality",
+     "id": "i891",
+     "name": "Immature",
+     "spoiler": 2
+    },
+    {
+     "group_name": "Eyes",
+     "id": "i917",
+     "name": "Tareme",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Role",
+     "id": "i928",
+     "name": "Half-orphan",
+     "spoiler": 2
+    },
+    {
+     "group_name": "Role",
+     "id": "i959",
+     "name": "Older Sister",
+     "spoiler": 2
+    },
+    {
+     "group_name": "Clothes",
+     "id": "i962",
+     "name": "Cravat",
+     "spoiler": 0
+    }
+   ],
+   "vns": [
+    {
+     "id": "v11",
+     "role": "primary",
+     "spoiler": 0
+    },
+    {
+     "id": "v50",
+     "role": "primary",
+     "spoiler": 0
+    }
+   ],
+   "waist": 47,
+   "weight": 34
+  },
+  {
+   "age": null,
+   "aliases": [
+    "クー・フーリン",
+    "Cu Chulainn"
+   ],
+   "birthday": null,
+   "blood_type": null,
+   "bust": null,
+   "cup": null,
+   "description": "Placeholder character description for tests (c38). See [url=/c38]VNDB[/url].",
+   "height": 185,
+   "hips": null,
+   "id": "c38",
+   "image": {
+    "dims": [
+     208,
+     300
+    ],
+    "id": "ch40",
+    "sexual": 0,
+    "url": "https://t.vndb.org/ch/40/40.jpg",
+    "violence": 0
+   },
+   "name": "Lancer",
+   "original": "ランサー",
+   "sex": [
+    "m",
+    "m"
+   ],
+   "traits": [
+    {
+     "group_name": "Clothes",
+     "id": "i1005",
+     "name": "Pendant Earrings",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Engages in",
+     "id": "i1009",
+     "name": "Not Sexually Involved",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Clothes",
+     "id": "i1082",
+     "name": "Latex",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Eyes",
+     "id": "i115",
+     "name": "Red",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Body",
+     "id": "i119",
+     "name": "Young-adult",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Body",
+     "id": "i122",
+     "name": "Muscular",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Clothes",
+     "id": "i132",
+     "name": "Apron",
+     "spoiler": 1
+    },
+    {
+     "group_name": "Clothes",
+     "id": "i133",
+     "name": "Catsuit",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Clothes",
+     "id": "i1546",
+     "name": "Spaulders",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Clothes",
+     "id": "i157",
+     "name": "Necktie",
+     "spoiler": 1
+    },
+    {
+     "group_name": "Clothes",
+     "id": "i162",
+     "name": "T-shirt",
+     "spoiler": 1
+    },
+    {
+     "group_name": "Clothes",
+     "id": "i163",
+     "name": "Vest",
+     "spoiler": 1
+    },
+    {
+     "group_name": "Hair",
+     "id": "i18",
+     "name": "Ponytail",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Clothes",
+     "id": "i189",
+     "name": "Plate Armor",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Items",
+     "id": "i205",
+     "name": "Spear",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Hair",
+     "id": "i2072",
+     "name": "Widow's Peak",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Clothes",
+     "id": "i2110",
+     "name": "Aloha Shirt",
+     "spoiler": 1
+    },
+    {
+     "group_name": "Hair",
+     "id": "i22",
+     "name": "Long",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Personality",
+     "id": "i227",
+     "name": "Ore",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Personality",
+     "id": "i242",
+     "name": "Selfish",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Personality",
+     "id": "i246",
+     "name": "Carefree",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Items",
+     "id": "i2565",
+     "name": "Named Weapon",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Role",
+     "id": "i2799",
+     "name": "Demigod",
+     "spoiler": 1
+    },
+    {
+     "group_name": "Subject of",
+     "id": "i2935",
+     "name": "Manipulation",
+     "spoiler": 1
+    },
+    {
+     "group_name": "Hair",
+     "id": "i30",
+     "name": "Straight",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Personality",
+     "id": "i3034",
+     "name": "Unlucky",
+     "spoiler": 1
+    },
+    {
+     "group_name": "Clothes",
+     "id": "i3052",
+     "name": "Sabaton",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Role",
+     "id": "i3142",
+     "name": "Superstrength",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Role",
+     "id": "i315",
+     "name": "Comrade",
+     "spoiler": 2
+    },
+    {
+     "group_name": "Subject of",
+     "id": "i3160",
+     "name": "Death in Battle",
+     "spoiler": 2
+    },
+    {
+     "group_name": "Clothes",
+     "id": "i3414",
+     "name": "Formal Shirt",
+     "spoiler": 1
+    },
+    {
+     "group_name": "Role",
+     "id": "i3422",
+     "name": "Superspeed",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Role",
+     "id": "i343",
+     "name": "Superhero",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Clothes",
+     "id": "i3463",
+     "name": "Leather Trousers",
+     "spoiler": 1
+    },
+    {
+     "group_name": "Role",
+     "id": "i384",
+     "name": "Knight",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Subject of",
+     "id": "i3852",
+     "name": "Completely Unavoidable Death",
+     "spoiler": 2
+    },
+    {
+     "group_name": "Role",
+     "id": "i395",
+     "name": "Based on a Fictional Character",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Engages in",
+     "id": "i407",
+     "name": "Sarcasm",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Role",
+     "id": "i410",
+     "name": "Spirit",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Subject of",
+     "id": "i421",
+     "name": "Wounding",
+     "spoiler": 2
+    },
+    {
+     "group_name": "Role",
+     "id": "i429",
+     "name": "Foreigner",
+     "spoiler": 1
+    },
+    {
+     "group_name": "Personality",
+     "id": "i431",
+     "name": "Honorable",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Body",
+     "id": "i59",
+     "name": "Pale",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Engages in",
+     "id": "i621",
+     "name": "Fishing",
+     "spoiler": 1
+    },
+    {
+     "group_name": "Hair",
+     "id": "i7",
+     "name": "Blue",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Engages in",
+     "id": "i755",
+     "name": "Flirting",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Role",
+     "id": "i79",
+     "name": "Magician",
+     "spoiler": 1
+    },
+    {
+     "group_name": "Role",
+     "id": "i80",
+     "name": "Warrior",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Role",
+     "id": "i832",
+     "name": "Irish",
+     "spoiler": 2
+    },
+    {
+     "group_name": "Engages in",
+     "id": "i87",
+     "name": "Fighting",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Eyes",
+     "id": "i922",
+     "name": "Hosome",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Role",
+     "id": "i994",
+     "name": "Part-time Worker",
+     "spoiler": 1
+    }
+   ],
+   "vns": [
+    {
+     "id": "v11",
+     "role": "side",
+     "spoiler": 0
+    },
+    {
+     "id": "v50",
+     "role": "primary",
+     "spoiler": 1
+    }
+   ],
+   "waist": null,
+   "weight": 70
+  },
+  {
+   "age": null,
+   "aliases": [
+    "メドゥーサ",
+    "Medusa"
+   ],
+   "birthday": null,
+   "blood_type": null,
+   "bust": 88,
+   "cup": null,
+   "description": "Placeholder character description for tests (c39). See [url=/c39]VNDB[/url].",
+   "height": 172,
+   "hips": 84,
+   "id": "c39",
+   "image": {
+    "dims": [
+     208,
+     300
+    ],
+    "id": "ch41",
+    "sexual": 0,
+    "url": "https://t.vndb.org/ch/41/41.jpg",
+    "violence": 0
+   },
+   "name": "Rider",
+   "original": "ライダー",
+   "sex": [
+    "f",
+    "f"
+   ],
+   "traits": [
+    {
+     "group_name": "Role",
+     "id": "i1076",
+     "name": "Greek",
+     "spoiler": 2
+    },
+    {
+     "group_name": "Hair",
+     "id": "i1090",
+     "name": "No Bangs",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Hair",
+     "id": "i1095",
+     "name": "Parted in Middle",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Eyes",
+     "id": "i111",
+     "name": "Grey",
+     "spoiler": 2
+    },
+    {
+     "group_name": "Eyes",
+     "id": "i116",
+     "name": "Hidden",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Body",
+     "id": "i119",
+     "name": "Young-adult",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Hair",
+     "id": "i1198",
+     "name": "Ankle Length",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Body",
+     "id": "i130",
+     "name": "Tattoo",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Personality",
+     "id": "i1379",
+     "name": "Taciturn",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Personality",
+     "id": "i1408",
+     "name": "Watashi",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Clothes",
+     "id": "i150",
+     "name": "Mask",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Clothes",
+     "id": "i165",
+     "name": "Bracer",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Hair",
+     "id": "i1682",
+     "name": "Sidehair",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Role",
+     "id": "i1792",
+     "name": "Medusa",
+     "spoiler": 2
+    },
+    {
+     "group_name": "Role",
+     "id": "i1794",
+     "name": "Monster Girl",
+     "spoiler": 2
+    },
+    {
+     "group_name": "Clothes",
+     "id": "i180",
+     "name": "Thigh-high Boots",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Items",
+     "id": "i200",
+     "name": "Chain Weapon",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Hair",
+     "id": "i25",
+     "name": "Curtained",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Hair",
+     "id": "i30",
+     "name": "Straight",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Clothes",
+     "id": "i3070",
+     "name": "Strapless Mini-dress",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Role",
+     "id": "i3142",
+     "name": "Superstrength",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Body",
+     "id": "i3155",
+     "name": "Big Breasts",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Engages in",
+     "id": "i3261",
+     "name": "Summoning",
+     "spoiler": 2
+    },
+    {
+     "group_name": "Role",
+     "id": "i3422",
+     "name": "Superspeed",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Role",
+     "id": "i382",
+     "name": "Bodyguard",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Subject of",
+     "id": "i3937",
+     "name": "Unavoidable Death",
+     "spoiler": 2
+    },
+    {
+     "group_name": "Role",
+     "id": "i395",
+     "name": "Based on a Fictional Character",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Role",
+     "id": "i410",
+     "name": "Spirit",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Engages in",
+     "id": "i411",
+     "name": "Riding",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Clothes",
+     "id": "i490",
+     "name": "Collar",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Body",
+     "id": "i55",
+     "name": "Slim",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Body",
+     "id": "i59",
+     "name": "Pale",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Personality",
+     "id": "i725",
+     "name": "Protective",
+     "spoiler": 2
+    },
+    {
+     "group_name": "Clothes",
+     "id": "i749",
+     "name": "Blindfold",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Clothes",
+     "id": "i789",
+     "name": "Detached Sleeves",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Personality",
+     "id": "i818",
+     "name": "Loyal",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Personality",
+     "id": "i821",
+     "name": "Serious",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Engages in",
+     "id": "i87",
+     "name": "Fighting",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Hair",
+     "id": "i9",
+     "name": "Violet",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Eyes",
+     "id": "i924",
+     "name": "Slit Pupils",
+     "spoiler": 2
+    }
+   ],
+   "vns": [
+    {
+     "id": "v11",
+     "role": "side",
+     "spoiler": 0
+    }
+   ],
+   "waist": 56,
+   "weight": 57
+  },
+  {
+   "age": null,
+   "aliases": [
+    "ヘラクレス",
+    "Heracles"
+   ],
+   "birthday": null,
+   "blood_type": null,
+   "bust": null,
+   "cup": null,
+   "description": "Placeholder character description for tests (c40). See [url=/c40]VNDB[/url].",
+   "height": 253,
+   "hips": null,
+   "id": "c40",
+   "image": {
+    "dims": [
+     208,
+     300
+    ],
+    "id": "ch42",
+    "sexual": 0,
+    "url": "https://t.vndb.org/ch/42/42.jpg",
+    "violence": 0
+   },
+   "name": "Berserker",
+   "original": "バーサーカー",
+   "sex": [
+    "m",
+    "m"
+   ],
+   "traits": [
+    {
+     "group_name": "Engages in",
+     "id": "i1009",
+     "name": "Not Sexually Involved",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Role",
+     "id": "i1076",
+     "name": "Greek",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Eyes",
+     "id": "i108",
+     "name": "Amber",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Hair",
+     "id": "i1090",
+     "name": "No Bangs",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Eyes",
+     "id": "i115",
+     "name": "Red",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Body",
+     "id": "i120",
+     "name": "Adult",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Body",
+     "id": "i122",
+     "name": "Muscular",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Body",
+     "id": "i124",
+     "name": "Giant",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Clothes",
+     "id": "i1257",
+     "name": "Barefoot",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Hair",
+     "id": "i1285",
+     "name": "Shaggy",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Body",
+     "id": "i129",
+     "name": "Unnatural Skin Tone",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Eyes",
+     "id": "i1450",
+     "name": "Unnatural Sclera",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Eyes",
+     "id": "i1566",
+     "name": "Sanpaku Eyes",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Clothes",
+     "id": "i165",
+     "name": "Bracer",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Clothes",
+     "id": "i1728",
+     "name": "Greave",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Clothes",
+     "id": "i173",
+     "name": "Half-Skirt",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Clothes",
+     "id": "i189",
+     "name": "Plate Armor",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Clothes",
+     "id": "i192",
+     "name": "Half-naked",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Items",
+     "id": "i198",
+     "name": "Axe",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Hair",
+     "id": "i2072",
+     "name": "Widow's Peak",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Hair",
+     "id": "i22",
+     "name": "Long",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Clothes",
+     "id": "i2204",
+     "name": "Tassets",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Hair",
+     "id": "i24",
+     "name": "Wavy",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Subject of",
+     "id": "i274",
+     "name": "Insanity",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Role",
+     "id": "i2799",
+     "name": "Demigod",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Personality",
+     "id": "i2916",
+     "name": "Primitive",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Role",
+     "id": "i3142",
+     "name": "Superstrength",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Subject of",
+     "id": "i3160",
+     "name": "Death in Battle",
+     "spoiler": 2
+    },
+    {
+     "group_name": "Role",
+     "id": "i382",
+     "name": "Bodyguard",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Role",
+     "id": "i395",
+     "name": "Based on a Fictional Character",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Hair",
+     "id": "i4",
+     "name": "Black",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Role",
+     "id": "i410",
+     "name": "Spirit",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Subject of",
+     "id": "i415",
+     "name": "Death",
+     "spoiler": 2
+    },
+    {
+     "group_name": "Subject of",
+     "id": "i439",
+     "name": "Blindness",
+     "spoiler": 2
+    },
+    {
+     "group_name": "Clothes",
+     "id": "i449",
+     "name": "Belt",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Subject of",
+     "id": "i485",
+     "name": "Amputation",
+     "spoiler": 2
+    },
+    {
+     "group_name": "Role",
+     "id": "i503",
+     "name": "Superhuman",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Role",
+     "id": "i532",
+     "name": "Precog",
+     "spoiler": 1
+    },
+    {
+     "group_name": "Subject of",
+     "id": "i641",
+     "name": "Resurrection",
+     "spoiler": 1
+    },
+    {
+     "group_name": "Personality",
+     "id": "i725",
+     "name": "Protective",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Role",
+     "id": "i80",
+     "name": "Warrior",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Personality",
+     "id": "i818",
+     "name": "Loyal",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Subject of",
+     "id": "i819",
+     "name": "Curse",
+     "spoiler": 2
+    },
+    {
+     "group_name": "Engages in",
+     "id": "i82",
+     "name": "Swordsmanship",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Engages in",
+     "id": "i87",
+     "name": "Fighting",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Eyes",
+     "id": "i922",
+     "name": "Hosome",
+     "spoiler": 0
+    }
+   ],
+   "vns": [
+    {
+     "id": "v11",
+     "role": "side",
+     "spoiler": 0
+    },
+    {
+     "id": "v50",
+     "role": "side",
+     "spoiler": 1
+    }
+   ],
+   "waist": null,
+   "weight": 311
+  },
+  {
+   "age": null,
+   "aliases": [],
+   "birthday": null,
+   "blood_type": null,
+   "bust": null,
+   "cup": null,
+   "description": "Placeholder character description for tests (c41). See [url=/c41]VNDB[/url].",
+   "height": 167,
+   "hips": null,
+   "id": "c41",
+   "image": {
+    "dims": [
+     208,
+     300
+    ],
+    "id": "ch43",
+    "sexual": 0,
+    "url": "https://t.vndb.org/ch/43/43.jpg",
+    "violence": 0
+   },
+   "name": "Matou Shinji",
+   "original": "間桐 慎二",
+   "sex": [
+    "m",
+    "m"
+   ],
+   "traits": [
+    {
+     "group_name": "Hair",
+     "id": "i1021",
+     "name": "Spiky Bangs",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Personality",
+     "id": "i1045",
+     "name": "Sister Complex",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Hair",
+     "id": "i1095",
+     "name": "Parted in Middle",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Eyes",
+     "id": "i110",
+     "name": "Blue",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Personality",
+     "id": "i1158",
+     "name": "Coward",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Engages in (Sexual)",
+     "id": "i1498",
+     "name": "Non-blood-related Incest",
+     "spoiler": 2
+    },
+    {
+     "group_name": "Clothes",
+     "id": "i155",
+     "name": "Jacket",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Clothes",
+     "id": "i175",
+     "name": "Jeans",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Items",
+     "id": "i202",
+     "name": "Pocket Knife",
+     "spoiler": 1
+    },
+    {
+     "group_name": "Personality",
+     "id": "i226",
+     "name": "Boku",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Hair",
+     "id": "i24",
+     "name": "Wavy",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Personality",
+     "id": "i243",
+     "name": "Narcissist",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Personality",
+     "id": "i244",
+     "name": "Grandiose",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Hair",
+     "id": "i25",
+     "name": "Curtained",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Subject of",
+     "id": "i252",
+     "name": "Neuroticism",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Engages in",
+     "id": "i258",
+     "name": "Bullying",
+     "spoiler": 1
+    },
+    {
+     "group_name": "Engages in (Sexual)",
+     "id": "i260",
+     "name": "Rape",
+     "spoiler": 2
+    },
+    {
+     "group_name": "Engages in (Sexual)",
+     "id": "i2864",
+     "name": "Sex with Others Only",
+     "spoiler": 2
+    },
+    {
+     "group_name": "Hair",
+     "id": "i29",
+     "name": "Short",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Role",
+     "id": "i291",
+     "name": "Full Brother",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Role",
+     "id": "i2977",
+     "name": "School Kyudo Club Member",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Role",
+     "id": "i299",
+     "name": "Grandson",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Clothes",
+     "id": "i3089",
+     "name": "Gakuran",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Role",
+     "id": "i3119",
+     "name": "Eleventh Grader",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Role",
+     "id": "i313",
+     "name": "Friend",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Role",
+     "id": "i3357",
+     "name": "Student Club Vice President",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Engages in (Sexual)",
+     "id": "i3787",
+     "name": "Off-screen Sex Only",
+     "spoiler": 2
+    },
+    {
+     "group_name": "Subject of",
+     "id": "i3937",
+     "name": "Unavoidable Death",
+     "spoiler": 2
+    },
+    {
+     "group_name": "Role",
+     "id": "i412",
+     "name": "Non-blood-related Brother",
+     "spoiler": 2
+    },
+    {
+     "group_name": "Engages in",
+     "id": "i414",
+     "name": "Blackmail",
+     "spoiler": 1
+    },
+    {
+     "group_name": "Personality",
+     "id": "i440",
+     "name": "Arrogant",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Role",
+     "id": "i443",
+     "name": "Classmate",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Clothes",
+     "id": "i449",
+     "name": "Belt",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Personality",
+     "id": "i469",
+     "name": "Short-tempered",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Body",
+     "id": "i54",
+     "name": "Teen",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Engages in (Sexual)",
+     "id": "i543",
+     "name": "Rape Attempt",
+     "spoiler": 2
+    },
+    {
+     "group_name": "Body",
+     "id": "i55",
+     "name": "Slim",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Body",
+     "id": "i59",
+     "name": "Pale",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Engages in",
+     "id": "i621",
+     "name": "Fishing",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Clothes",
+     "id": "i66",
+     "name": "Trousers",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Clothes",
+     "id": "i68",
+     "name": "Dress Shoes",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Hair",
+     "id": "i7",
+     "name": "Blue",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Role",
+     "id": "i777",
+     "name": "Popular",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Role",
+     "id": "i84",
+     "name": "Villain",
+     "spoiler": 1
+    },
+    {
+     "group_name": "Engages in",
+     "id": "i87",
+     "name": "Fighting",
+     "spoiler": 1
+    },
+    {
+     "group_name": "Eyes",
+     "id": "i922",
+     "name": "Hosome",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Role",
+     "id": "i961",
+     "name": "Older Brother",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Personality",
+     "id": "i983",
+     "name": "Sly",
+     "spoiler": 0
+    }
+   ],
+   "vns": [
+    {
+     "id": "v11",
+     "role": "side",
+     "spoiler": 0
+    },
+    {
+     "id": "v50",
+     "role": "side",
+     "spoiler": 1
+    }
+   ],
+   "waist": null,
+   "weight": 57
+  },
+  {
+   "age": null,
+   "aliases": [],
+   "birthday": [
+    12,
+    28
+   ],
+   "blood_type": "b",
+   "bust": null,
+   "cup": null,
+   "description": "Placeholder character description for tests (c42). See [url=/c42]VNDB[/url].",
+   "height": 193,
+   "hips": null,
+   "id": "c42",
+   "image": {
+    "dims": [
+     208,
+     300
+    ],
+    "id": "ch44",
+    "sexual": 0,
+    "url": "https://t.vndb.org/ch/44/44.jpg",
+    "violence": 0
+   },
+   "name": "Kotomine Kirei",
+   "original": "言峰 綺礼",
+   "sex": [
+    "m",
+    "m"
+   ],
+   "traits": [
+    {
+     "group_name": "Engages in",
+     "id": "i1009",
+     "name": "Not Sexually Involved",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Role",
+     "id": "i1033",
+     "name": "Exorcist",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Role",
+     "id": "i1058",
+     "name": "Antagonist",
+     "spoiler": 2
+    },
+    {
+     "group_name": "Hair",
+     "id": "i1095",
+     "name": "Parted in Middle",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Body",
+     "id": "i120",
+     "name": "Adult",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Body",
+     "id": "i122",
+     "name": "Muscular",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Body",
+     "id": "i1243",
+     "name": "Magic Tattoo",
+     "spoiler": 2
+    },
+    {
+     "group_name": "Personality",
+     "id": "i1249",
+     "name": "Talkative",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Clothes",
+     "id": "i136",
+     "name": "Trench Coat",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Personality",
+     "id": "i1408",
+     "name": "Watashi",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Personality",
+     "id": "i1509",
+     "name": "Blunt",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Clothes",
+     "id": "i159",
+     "name": "Cross Necklace",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Clothes",
+     "id": "i162",
+     "name": "T-shirt",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Clothes",
+     "id": "i196",
+     "name": "Collarino",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Items",
+     "id": "i203",
+     "name": "Throwing Knife",
+     "spoiler": 2
+    },
+    {
+     "group_name": "Personality",
+     "id": "i239",
+     "name": "Pretending",
+     "spoiler": 2
+    },
+    {
+     "group_name": "Personality",
+     "id": "i245",
+     "name": "Cynic",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Hair",
+     "id": "i25",
+     "name": "Curtained",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Engages in",
+     "id": "i256",
+     "name": "Planning",
+     "spoiler": 1
+    },
+    {
+     "group_name": "Hair",
+     "id": "i27",
+     "name": "Mullet",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Eyes",
+     "id": "i2773",
+     "name": "Permanent Blank Eyes",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Role",
+     "id": "i288",
+     "name": "Father",
+     "spoiler": 2
+    },
+    {
+     "group_name": "Hair",
+     "id": "i29",
+     "name": "Short",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Engages in",
+     "id": "i2934",
+     "name": "Manipulation",
+     "spoiler": 1
+    },
+    {
+     "group_name": "Hair",
+     "id": "i30",
+     "name": "Straight",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Role",
+     "id": "i3142",
+     "name": "Superstrength",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Subject of",
+     "id": "i3160",
+     "name": "Death in Battle",
+     "spoiler": 2
+    },
+    {
+     "group_name": "Role",
+     "id": "i317",
+     "name": "Legal Guardian",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Role",
+     "id": "i330",
+     "name": "Priest",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Body",
+     "id": "i3347",
+     "name": "Tall",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Role",
+     "id": "i358",
+     "name": "Teacher",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Engages in",
+     "id": "i385",
+     "name": "Martial Arts",
+     "spoiler": 1
+    },
+    {
+     "group_name": "Subject of",
+     "id": "i3937",
+     "name": "Unavoidable Death",
+     "spoiler": 2
+    },
+    {
+     "group_name": "Engages in",
+     "id": "i407",
+     "name": "Sarcasm",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Personality",
+     "id": "i4148",
+     "name": "Apathetic",
+     "spoiler": 1
+    },
+    {
+     "group_name": "Engages in",
+     "id": "i418",
+     "name": "Murder",
+     "spoiler": 2
+    },
+    {
+     "group_name": "Personality",
+     "id": "i468",
+     "name": "Cold-hearted",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Role",
+     "id": "i503",
+     "name": "Superhuman",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Eyes",
+     "id": "i53",
+     "name": "Brown",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Body",
+     "id": "i59",
+     "name": "Pale",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Hair",
+     "id": "i6",
+     "name": "Brown",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Engages in",
+     "id": "i619",
+     "name": "Unarmed Fighting",
+     "spoiler": 2
+    },
+    {
+     "group_name": "Engages in",
+     "id": "i637",
+     "name": "Kidnapping",
+     "spoiler": 2
+    },
+    {
+     "group_name": "Subject of",
+     "id": "i641",
+     "name": "Resurrection",
+     "spoiler": 2
+    },
+    {
+     "group_name": "Clothes",
+     "id": "i66",
+     "name": "Trousers",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Clothes",
+     "id": "i68",
+     "name": "Dress Shoes",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Role",
+     "id": "i79",
+     "name": "Magician",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Subject of",
+     "id": "i798",
+     "name": "Homicide",
+     "spoiler": 2
+    },
+    {
+     "group_name": "Subject of",
+     "id": "i819",
+     "name": "Curse",
+     "spoiler": 2
+    },
+    {
+     "group_name": "Role",
+     "id": "i84",
+     "name": "Villain",
+     "spoiler": 2
+    },
+    {
+     "group_name": "Engages in",
+     "id": "i87",
+     "name": "Fighting",
+     "spoiler": 2
+    },
+    {
+     "group_name": "Eyes",
+     "id": "i922",
+     "name": "Hosome",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Items",
+     "id": "i993",
+     "name": "Cross",
+     "spoiler": 0
+    }
+   ],
+   "vns": [
+    {
+     "id": "v11",
+     "role": "primary",
+     "spoiler": 0
+    },
+    {
+     "id": "v50",
+     "role": "appears",
+     "spoiler": 2
+    }
+   ],
+   "waist": null,
+   "weight": 82
+  },
+  {
+   "age": null,
+   "aliases": [
+    "タイガー",
+    "Tiger",
+    "藤ねえ",
+    "Fuji-nee"
+   ],
+   "birthday": null,
+   "blood_type": null,
+   "bust": null,
+   "cup": null,
+   "description": "Placeholder character description for tests (c43). See [url=/c43]VNDB[/url].",
+   "height": 165,
+   "hips": null,
+   "id": "c43",
+   "image": {
+    "dims": [
+     208,
+     300
+    ],
+    "id": "ch45",
+    "sexual": 0,
+    "url": "https://t.vndb.org/ch/45/45.jpg",
+    "violence": 0
+   },
+   "name": "Fujimura Taiga",
+   "original": "藤村 大河",
+   "sex": [
+    "f",
+    "f"
+   ],
+   "traits": [
+    {
+     "group_name": "Engages in",
+     "id": "i1009",
+     "name": "Not Sexually Involved",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Hair",
+     "id": "i1021",
+     "name": "Spiky Bangs",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Personality",
+     "id": "i107",
+     "name": "Hotblooded",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Personality",
+     "id": "i1093",
+     "name": "Optimist",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Role",
+     "id": "i1111",
+     "name": "Student Club Advisor",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Body",
+     "id": "i119",
+     "name": "Young-adult",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Clothes",
+     "id": "i140",
+     "name": "Keikogi",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Personality",
+     "id": "i1408",
+     "name": "Watashi",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Clothes",
+     "id": "i145",
+     "name": "Earrings",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Role",
+     "id": "i1603",
+     "name": "Butt Monkey",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Clothes",
+     "id": "i171",
+     "name": "Hakama",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Personality",
+     "id": "i229",
+     "name": "Airhead",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Engages in",
+     "id": "i2364",
+     "name": "Tiger Cosplay",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Role",
+     "id": "i2372",
+     "name": "Homeroom Teacher",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Engages in",
+     "id": "i2496",
+     "name": "Breaking the Fourth Wall",
+     "spoiler": 1
+    },
+    {
+     "group_name": "Personality",
+     "id": "i251",
+     "name": "Friendly",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Hair",
+     "id": "i29",
+     "name": "Short",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Hair",
+     "id": "i30",
+     "name": "Straight",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Clothes",
+     "id": "i3064",
+     "name": "Sleeveless Dress",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Body",
+     "id": "i3154",
+     "name": "Medium Breasts",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Role",
+     "id": "i317",
+     "name": "Legal Guardian",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Subject of",
+     "id": "i3794",
+     "name": "Platonic Route Only",
+     "spoiler": 1
+    },
+    {
+     "group_name": "Engages in",
+     "id": "i405",
+     "name": "Cleaning",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Personality",
+     "id": "i515",
+     "name": "Kind",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Clothes",
+     "id": "i521",
+     "name": "Court Shoes",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Eyes",
+     "id": "i53",
+     "name": "Brown",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Body",
+     "id": "i55",
+     "name": "Slim",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Engages in",
+     "id": "i579",
+     "name": "Kendo",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Body",
+     "id": "i59",
+     "name": "Pale",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Hair",
+     "id": "i6",
+     "name": "Brown",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Personality",
+     "id": "i604",
+     "name": "Funny",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Clothes",
+     "id": "i64",
+     "name": "Sweater",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Subject of",
+     "id": "i667",
+     "name": "Kidnapping",
+     "spoiler": 1
+    },
+    {
+     "group_name": "Personality",
+     "id": "i719",
+     "name": "Food Lover",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Items",
+     "id": "i72",
+     "name": "Shinai",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Personality",
+     "id": "i821",
+     "name": "Serious",
+     "spoiler": 1
+    },
+    {
+     "group_name": "Engages in",
+     "id": "i86",
+     "name": "Cooking",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Personality",
+     "id": "i891",
+     "name": "Immature",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Subject of",
+     "id": "i90",
+     "name": "Assault",
+     "spoiler": 2
+    },
+    {
+     "group_name": "Eyes",
+     "id": "i917",
+     "name": "Tareme",
+     "spoiler": 0
+    }
+   ],
+   "vns": [
+    {
+     "id": "v11",
+     "role": "side",
+     "spoiler": 0
+    },
+    {
+     "id": "v50",
+     "role": "side",
+     "spoiler": 0
+    }
+   ],
+   "waist": null,
+   "weight": 53
+  },
+  {
+   "age": null,
+   "aliases": [],
+   "birthday": null,
+   "blood_type": null,
+   "bust": null,
+   "cup": null,
+   "description": "Placeholder character description for tests (c44). See [url=/c44]VNDB[/url].",
+   "height": 180,
+   "hips": null,
+   "id": "c44",
+   "image": {
+    "dims": [
+     208,
+     300
+    ],
+    "id": "ch46",
+    "sexual": 0,
+    "url": "https://t.vndb.org/ch/46/46.jpg",
+    "violence": 0
+   },
+   "name": "Kuzuki Souichirou",
+   "original": "葛木 宗一郎",
+   "sex": [
+    "m",
+    "m"
+   ],
+   "traits": [
+    {
+     "group_name": "Eyes",
+     "id": "i111",
+     "name": "Grey",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Body",
+     "id": "i120",
+     "name": "Adult",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Personality",
+     "id": "i1408",
+     "name": "Watashi",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Clothes",
+     "id": "i143",
+     "name": "Suit",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Clothes",
+     "id": "i146",
+     "name": "Glasses",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Personality",
+     "id": "i1509",
+     "name": "Blunt",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Clothes",
+     "id": "i155",
+     "name": "Jacket",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Clothes",
+     "id": "i157",
+     "name": "Necktie",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Personality",
+     "id": "i235",
+     "name": "Stoic",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Role",
+     "id": "i2372",
+     "name": "Homeroom Teacher",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Eyes",
+     "id": "i2773",
+     "name": "Permanent Blank Eyes",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Hair",
+     "id": "i29",
+     "name": "Short",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Role",
+     "id": "i2941",
+     "name": "Student Council Advisor",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Hair",
+     "id": "i30",
+     "name": "Straight",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Body",
+     "id": "i3347",
+     "name": "Tall",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Clothes",
+     "id": "i3414",
+     "name": "Formal Shirt",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Role",
+     "id": "i358",
+     "name": "Teacher",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Hair",
+     "id": "i4",
+     "name": "Black",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Personality",
+     "id": "i425",
+     "name": "Strict",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Personality",
+     "id": "i468",
+     "name": "Cold-hearted",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Body",
+     "id": "i55",
+     "name": "Slim",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Body",
+     "id": "i59",
+     "name": "Pale",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Clothes",
+     "id": "i66",
+     "name": "Trousers",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Clothes",
+     "id": "i68",
+     "name": "Dress Shoes",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Personality",
+     "id": "i76",
+     "name": "Hard Worker",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Eyes",
+     "id": "i922",
+     "name": "Hosome",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Hair",
+     "id": "i969",
+     "name": "V Bangs",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Engages in",
+     "id": "i385",
+     "name": "Martial Arts",
+     "spoiler": 1
+    },
+    {
+     "group_name": "Engages in",
+     "id": "i619",
+     "name": "Unarmed Fighting",
+     "spoiler": 1
+    },
+    {
+     "group_name": "Role",
+     "id": "i281",
+     "name": "Husband",
+     "spoiler": 2
+    },
+    {
+     "group_name": "Engages in (Sexual)",
+     "id": "i2864",
+     "name": "Sex with Others Only",
+     "spoiler": 2
+    },
+    {
+     "group_name": "Engages in (Sexual)",
+     "id": "i3787",
+     "name": "Off-screen Sex Only",
+     "spoiler": 2
+    },
+    {
+     "group_name": "Role",
+     "id": "i383",
+     "name": "Assassin",
+     "spoiler": 2
+    },
+    {
+     "group_name": "Subject of",
+     "id": "i415",
+     "name": "Death",
+     "spoiler": 2
+    }
+   ],
+   "vns": [
+    {
+     "id": "v11",
+     "role": "side",
+     "spoiler": 0
+    },
+    {
+     "id": "v50",
+     "role": "side",
+     "spoiler": 0
+    }
+   ],
+   "waist": null,
+   "weight": 70
+  },
+  {
+   "age": null,
+   "aliases": [
+    "メデイア",
+    "Medea"
+   ],
+   "birthday": null,
+   "blood_type": null,
+   "bust": 82,
+   "cup": null,
+   "description": "Placeholder character description for tests (c45). See [url=/c45]VNDB[/url].",
+   "height": 163,
+   "hips": 84,
+   "id": "c45",
+   "image": {
+    "dims": [
+     208,
+     300
+    ],
+    "id": "ch47",
+    "sexual": 0,
+    "url": "https://t.vndb.org/ch/47/47.jpg",
+    "violence": 0
+   },
+   "name": "Caster",
+   "original": "キャスター",
+   "sex": [
+    "f",
+    "f"
+   ],
+   "traits": [
+    {
+     "group_name": "Hair",
+     "id": "i1021",
+     "name": "Spiky Bangs",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Role",
+     "id": "i1076",
+     "name": "Greek",
+     "spoiler": 2
+    },
+    {
+     "group_name": "Hair",
+     "id": "i1095",
+     "name": "Parted in Middle",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Eyes",
+     "id": "i110",
+     "name": "Blue",
+     "spoiler": 1
+    },
+    {
+     "group_name": "Eyes",
+     "id": "i116",
+     "name": "Hidden",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Body",
+     "id": "i119",
+     "name": "Young-adult",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Personality",
+     "id": "i1284",
+     "name": "Jealous",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Engages in",
+     "id": "i1297",
+     "name": "Fratricide",
+     "spoiler": 2
+    },
+    {
+     "group_name": "Clothes",
+     "id": "i137",
+     "name": "Dress",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Clothes",
+     "id": "i139",
+     "name": "Robe",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Personality",
+     "id": "i1408",
+     "name": "Watashi",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Clothes",
+     "id": "i1462",
+     "name": "Puffy Sleeves",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Clothes",
+     "id": "i149",
+     "name": "Hood",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Clothes",
+     "id": "i155",
+     "name": "Jacket",
+     "spoiler": 1
+    },
+    {
+     "group_name": "Clothes",
+     "id": "i1568",
+     "name": "Choker",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Clothes",
+     "id": "i160",
+     "name": "Shirt",
+     "spoiler": 1
+    },
+    {
+     "group_name": "Clothes",
+     "id": "i166",
+     "name": "Cloak",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Hair",
+     "id": "i1682",
+     "name": "Sidehair",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Clothes",
+     "id": "i169",
+     "name": "Gloves",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Clothes",
+     "id": "i172",
+     "name": "Skirt",
+     "spoiler": 1
+    },
+    {
+     "group_name": "Items",
+     "id": "i204",
+     "name": "Dagger",
+     "spoiler": 1
+    },
+    {
+     "group_name": "Hair",
+     "id": "i22",
+     "name": "Long",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Personality",
+     "id": "i224",
+     "name": "Deredere",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Subject of",
+     "id": "i2274",
+     "name": "Betrayal",
+     "spoiler": 2
+    },
+    {
+     "group_name": "Hair",
+     "id": "i2401",
+     "name": "Tiny Braid",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Personality",
+     "id": "i2430",
+     "name": "Ara Ara",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Personality",
+     "id": "i244",
+     "name": "Grandiose",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Hair",
+     "id": "i25",
+     "name": "Curtained",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Engages in",
+     "id": "i256",
+     "name": "Planning",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Engages in",
+     "id": "i266",
+     "name": "Hypnotism",
+     "spoiler": 1
+    },
+    {
+     "group_name": "Role",
+     "id": "i283",
+     "name": "Wife",
+     "spoiler": 2
+    },
+    {
+     "group_name": "Engages in (Sexual)",
+     "id": "i2864",
+     "name": "Sex with Others Only",
+     "spoiler": 2
+    },
+    {
+     "group_name": "Subject of",
+     "id": "i2935",
+     "name": "Manipulation",
+     "spoiler": 2
+    },
+    {
+     "group_name": "Hair",
+     "id": "i30",
+     "name": "Straight",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Body",
+     "id": "i3154",
+     "name": "Medium Breasts",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Engages in",
+     "id": "i3622",
+     "name": "Magic/ESP Combat",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Engages in (Sexual)",
+     "id": "i3787",
+     "name": "Off-screen Sex Only",
+     "spoiler": 2
+    },
+    {
+     "group_name": "Role",
+     "id": "i395",
+     "name": "Based on a Fictional Character",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Role",
+     "id": "i410",
+     "name": "Spirit",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Subject of",
+     "id": "i415",
+     "name": "Death",
+     "spoiler": 2
+    },
+    {
+     "group_name": "Engages in",
+     "id": "i418",
+     "name": "Murder",
+     "spoiler": 1
+    },
+    {
+     "group_name": "Engages in",
+     "id": "i427",
+     "name": "Torture",
+     "spoiler": 1
+    },
+    {
+     "group_name": "Clothes",
+     "id": "i521",
+     "name": "Court Shoes",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Body",
+     "id": "i55",
+     "name": "Slim",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Personality",
+     "id": "i556",
+     "name": "Possessive",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Body",
+     "id": "i59",
+     "name": "Pale",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Hair",
+     "id": "i7",
+     "name": "Blue",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Role",
+     "id": "i79",
+     "name": "Magician",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Personality",
+     "id": "i818",
+     "name": "Loyal",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Role",
+     "id": "i84",
+     "name": "Villain",
+     "spoiler": 1
+    },
+    {
+     "group_name": "Body",
+     "id": "i857",
+     "name": "Pointed Ears",
+     "spoiler": 1
+    }
+   ],
+   "vns": [
+    {
+     "id": "v11",
+     "role": "side",
+     "spoiler": 0
+    },
+    {
+     "id": "v50",
+     "role": "side",
+     "spoiler": 0
+    }
+   ],
+   "waist": 57,
+   "weight": 51
+  },
+  {
+   "age": null,
+   "aliases": [
+    "Kuroi Kage"
+   ],
+   "birthday": null,
+   "blood_type": null,
+   "bust": null,
+   "cup": null,
+   "description": "Placeholder character description for tests (c46). See [url=/c46]VNDB[/url].",
+   "height": null,
+   "hips": null,
+   "id": "c46",
+   "image": {
+    "dims": [
+     208,
+     300
+    ],
+    "id": "ch49",
+    "sexual": 0,
+    "url": "https://t.vndb.org/ch/49/49.jpg",
+    "violence": 0
+   },
+   "name": "The Shadow",
+   "original": "黒い影",
+   "sex": null,
+   "traits": [
+    {
+     "group_name": "Body",
+     "id": "i55",
+     "name": "Slim",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Role",
+     "id": "i79",
+     "name": "Magician",
+     "spoiler": 1
+    },
+    {
+     "group_name": "Role",
+     "id": "i84",
+     "name": "Villain",
+     "spoiler": 1
+    },
+    {
+     "group_name": "Body",
+     "id": "i128",
+     "name": "Dark",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Role",
+     "id": "i714",
+     "name": "Non-human",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Role",
+     "id": "i893",
+     "name": "No Name",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Engages in",
+     "id": "i1119",
+     "name": "Mass Murder",
+     "spoiler": 1
+    },
+    {
+     "group_name": "Body",
+     "id": "i1957",
+     "name": "Intangible",
+     "spoiler": 1
+    }
+   ],
+   "vns": [
+    {
+     "id": "v11",
+     "role": "appears",
+     "spoiler": 2
+    }
+   ],
+   "waist": null,
+   "weight": null
+  },
+  {
+   "age": null,
+   "aliases": [
+    "アーチャー",
+    "Archer"
+   ],
+   "birthday": null,
+   "blood_type": null,
+   "bust": null,
+   "cup": null,
+   "description": "Placeholder character description for tests (c47). See [url=/c47]VNDB[/url].",
+   "height": 182,
+   "hips": null,
+   "id": "c47",
+   "image": {
+    "dims": [
+     208,
+     300
+    ],
+    "id": "ch50",
+    "sexual": 0,
+    "url": "https://t.vndb.org/ch/50/50.jpg",
+    "violence": 0
+   },
+   "name": "Gilgamesh",
+   "original": "ギルガメッシュ",
+   "sex": [
+    "m",
+    "m"
+   ],
+   "traits": [
+    {
+     "group_name": "Clothes",
+     "id": "i1005",
+     "name": "Pendant Earrings",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Engages in",
+     "id": "i1009",
+     "name": "Not Sexually Involved",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Hair",
+     "id": "i1021",
+     "name": "Spiky Bangs",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Hair",
+     "id": "i1090",
+     "name": "No Bangs",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Personality",
+     "id": "i1093",
+     "name": "Optimist",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Eyes",
+     "id": "i115",
+     "name": "Red",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Body",
+     "id": "i119",
+     "name": "Young-adult",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Clothes",
+     "id": "i1292",
+     "name": "Crop Top",
+     "spoiler": 1
+    },
+    {
+     "group_name": "Body",
+     "id": "i130",
+     "name": "Tattoo",
+     "spoiler": 2
+    },
+    {
+     "group_name": "Personality",
+     "id": "i1302",
+     "name": "Insightful",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Personality",
+     "id": "i1338",
+     "name": "Sharp-tongued",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Engages in",
+     "id": "i1468",
+     "name": "Attempted Murder",
+     "spoiler": 2
+    },
+    {
+     "group_name": "Personality",
+     "id": "i1509",
+     "name": "Blunt",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Items",
+     "id": "i1520",
+     "name": "Halberd",
+     "spoiler": 1
+    },
+    {
+     "group_name": "Personality",
+     "id": "i1525",
+     "name": "Cruel",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Clothes",
+     "id": "i1546",
+     "name": "Spaulders",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Clothes",
+     "id": "i155",
+     "name": "Jacket",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Personality",
+     "id": "i1569",
+     "name": "Misanthrope",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Hair",
+     "id": "i1572",
+     "name": "Slicked Back",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Clothes",
+     "id": "i160",
+     "name": "Shirt",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Clothes",
+     "id": "i170",
+     "name": "Gauntlet",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Clothes",
+     "id": "i1728",
+     "name": "Greave",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Clothes",
+     "id": "i173",
+     "name": "Half-Skirt",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Personality",
+     "id": "i1756",
+     "name": "Charismatic",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Clothes",
+     "id": "i1820",
+     "name": "Fur Coat",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Clothes",
+     "id": "i189",
+     "name": "Plate Armor",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Items",
+     "id": "i198",
+     "name": "Axe",
+     "spoiler": 1
+    },
+    {
+     "group_name": "Items",
+     "id": "i200",
+     "name": "Chain Weapon",
+     "spoiler": 1
+    },
+    {
+     "group_name": "Items",
+     "id": "i204",
+     "name": "Dagger",
+     "spoiler": 1
+    },
+    {
+     "group_name": "Items",
+     "id": "i205",
+     "name": "Spear",
+     "spoiler": 1
+    },
+    {
+     "group_name": "Hair",
+     "id": "i2072",
+     "name": "Widow's Peak",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Items",
+     "id": "i209",
+     "name": "Longsword",
+     "spoiler": 1
+    },
+    {
+     "group_name": "Clothes",
+     "id": "i2204",
+     "name": "Tassets",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Personality",
+     "id": "i227",
+     "name": "Ore",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Clothes",
+     "id": "i2282",
+     "name": "Breastplate",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Engages in",
+     "id": "i2379",
+     "name": "Invisibility",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Personality",
+     "id": "i241",
+     "name": "Spoiled",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Personality",
+     "id": "i244",
+     "name": "Grandiose",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Items",
+     "id": "i2565",
+     "name": "Named Weapon",
+     "spoiler": 1
+    },
+    {
+     "group_name": "Subject of",
+     "id": "i2665",
+     "name": "Devouring",
+     "spoiler": 2
+    },
+    {
+     "group_name": "Engages in",
+     "id": "i2671",
+     "name": "Avoidable Murder",
+     "spoiler": 2
+    },
+    {
+     "group_name": "Personality",
+     "id": "i2682",
+     "name": "Incorruptible",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Role",
+     "id": "i2799",
+     "name": "Demigod",
+     "spoiler": 1
+    },
+    {
+     "group_name": "Hair",
+     "id": "i29",
+     "name": "Short",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Hair",
+     "id": "i30",
+     "name": "Straight",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Clothes",
+     "id": "i3052",
+     "name": "Sabaton",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Personality",
+     "id": "i3054",
+     "name": "Obsessive",
+     "spoiler": 1
+    },
+    {
+     "group_name": "Role",
+     "id": "i3142",
+     "name": "Superstrength",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Engages in",
+     "id": "i3159",
+     "name": "Killing in Battle",
+     "spoiler": 2
+    },
+    {
+     "group_name": "Subject of",
+     "id": "i3160",
+     "name": "Death in Battle",
+     "spoiler": 2
+    },
+    {
+     "group_name": "Engages in",
+     "id": "i3261",
+     "name": "Summoning",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Body",
+     "id": "i3347",
+     "name": "Tall",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Role",
+     "id": "i343",
+     "name": "Superhero",
+     "spoiler": 1
+    },
+    {
+     "group_name": "Role",
+     "id": "i395",
+     "name": "Based on a Fictional Character",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Role",
+     "id": "i410",
+     "name": "Spirit",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Subject of",
+     "id": "i415",
+     "name": "Death",
+     "spoiler": 2
+    },
+    {
+     "group_name": "Role",
+     "id": "i429",
+     "name": "Foreigner",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Personality",
+     "id": "i431",
+     "name": "Honorable",
+     "spoiler": 1
+    },
+    {
+     "group_name": "Personality",
+     "id": "i440",
+     "name": "Arrogant",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Clothes",
+     "id": "i449",
+     "name": "Belt",
+     "spoiler": 1
+    },
+    {
+     "group_name": "Personality",
+     "id": "i468",
+     "name": "Cold-hearted",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Role",
+     "id": "i471",
+     "name": "Wealthy",
+     "spoiler": 1
+    },
+    {
+     "group_name": "Subject of",
+     "id": "i485",
+     "name": "Amputation",
+     "spoiler": 2
+    },
+    {
+     "group_name": "Hair",
+     "id": "i5",
+     "name": "Blond",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Role",
+     "id": "i503",
+     "name": "Superhuman",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Role",
+     "id": "i508",
+     "name": "King",
+     "spoiler": 1
+    },
+    {
+     "group_name": "Role",
+     "id": "i532",
+     "name": "Precog",
+     "spoiler": 1
+    },
+    {
+     "group_name": "Body",
+     "id": "i55",
+     "name": "Slim",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Personality",
+     "id": "i575",
+     "name": "Stubborn",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Body",
+     "id": "i59",
+     "name": "Pale",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Engages in",
+     "id": "i621",
+     "name": "Fishing",
+     "spoiler": 1
+    },
+    {
+     "group_name": "Clothes",
+     "id": "i66",
+     "name": "Trousers",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Clothes",
+     "id": "i68",
+     "name": "Dress Shoes",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Clothes",
+     "id": "i701",
+     "name": "Ring",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Personality",
+     "id": "i716",
+     "name": "Smart",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Items",
+     "id": "i73",
+     "name": "Sword",
+     "spoiler": 1
+    },
+    {
+     "group_name": "Personality",
+     "id": "i74",
+     "name": "Proactive",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Role",
+     "id": "i79",
+     "name": "Magician",
+     "spoiler": 1
+    },
+    {
+     "group_name": "Subject of",
+     "id": "i819",
+     "name": "Curse",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Engages in",
+     "id": "i82",
+     "name": "Swordsmanship",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Role",
+     "id": "i84",
+     "name": "Villain",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Engages in",
+     "id": "i87",
+     "name": "Fighting",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Eyes",
+     "id": "i922",
+     "name": "Hosome",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Eyes",
+     "id": "i924",
+     "name": "Slit Pupils",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Personality",
+     "id": "i981",
+     "name": "Overconfident",
+     "spoiler": 1
+    }
+   ],
+   "vns": [
+    {
+     "id": "v11",
+     "role": "side",
+     "spoiler": 1
+    },
+    {
+     "id": "v50",
+     "role": "side",
+     "spoiler": 0
+    }
+   ],
+   "waist": null,
+   "weight": 68
+  },
+  {
+   "age": null,
+   "aliases": [],
+   "birthday": null,
+   "blood_type": null,
+   "bust": null,
+   "cup": null,
+   "description": "Placeholder character description for tests (c48). See [url=/c48]VNDB[/url].",
+   "height": 170,
+   "hips": null,
+   "id": "c48",
+   "image": {
+    "dims": [
+     208,
+     300
+    ],
+    "id": "ch51",
+    "sexual": 0,
+    "url": "https://t.vndb.org/ch/51/51.jpg",
+    "violence": 0
+   },
+   "name": "Ryuudou Issei",
+   "original": "柳洞 一成",
+   "sex": [
+    "m",
+    "m"
+   ],
+   "traits": [
+    {
+     "group_name": "Hair",
+     "id": "i7",
+     "name": "Blue",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Hair",
+     "id": "i25",
+     "name": "Curtained",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Hair",
+     "id": "i29",
+     "name": "Short",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Hair",
+     "id": "i30",
+     "name": "Straight",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Body",
+     "id": "i54",
+     "name": "Teen",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Body",
+     "id": "i55",
+     "name": "Slim",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Body",
+     "id": "i59",
+     "name": "Pale",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Clothes",
+     "id": "i64",
+     "name": "Sweater",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Clothes",
+     "id": "i66",
+     "name": "Trousers",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Clothes",
+     "id": "i68",
+     "name": "Dress Shoes",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Personality",
+     "id": "i76",
+     "name": "Hard Worker",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Eyes",
+     "id": "i110",
+     "name": "Blue",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Clothes",
+     "id": "i146",
+     "name": "Glasses",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Clothes",
+     "id": "i155",
+     "name": "Jacket",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Clothes",
+     "id": "i175",
+     "name": "Jeans",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Personality",
+     "id": "i227",
+     "name": "Ore",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Personality",
+     "id": "i249",
+     "name": "Reserved",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Subject of",
+     "id": "i270",
+     "name": "Hypnotism",
+     "spoiler": 2
+    },
+    {
+     "group_name": "Role",
+     "id": "i291",
+     "name": "Full Brother",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Role",
+     "id": "i313",
+     "name": "Friend",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Role",
+     "id": "i328",
+     "name": "Student Council President",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Personality",
+     "id": "i425",
+     "name": "Strict",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Role",
+     "id": "i443",
+     "name": "Classmate",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Eyes",
+     "id": "i922",
+     "name": "Hosome",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Role",
+     "id": "i960",
+     "name": "Younger Brother",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Engages in",
+     "id": "i1009",
+     "name": "Not Sexually Involved",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Hair",
+     "id": "i1091",
+     "name": "Parted to Side",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Engages in",
+     "id": "i2056",
+     "name": "Shogi",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Clothes",
+     "id": "i3089",
+     "name": "Gakuran",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Role",
+     "id": "i3119",
+     "name": "Eleventh Grader",
+     "spoiler": 0
+    }
+   ],
+   "vns": [
+    {
+     "id": "v11",
+     "role": "appears",
+     "spoiler": 0
+    },
+    {
+     "id": "v50",
+     "role": "side",
+     "spoiler": 0
+    }
+   ],
+   "waist": null,
+   "weight": 58
+  },
+  {
+   "age": null,
+   "aliases": [
+    "佐々木 小次郎",
+    "Sasaki Kojirou"
+   ],
+   "birthday": null,
+   "blood_type": null,
+   "bust": null,
+   "cup": null,
+   "description": "Placeholder character description for tests (c49). See [url=/c49]VNDB[/url].",
+   "height": 176,
+   "hips": null,
+   "id": "c49",
+   "image": {
+    "dims": [
+     208,
+     300
+    ],
+    "id": "ch52",
+    "sexual": 0,
+    "url": "https://t.vndb.org/ch/52/52.jpg",
+    "violence": 0
+   },
+   "name": "Assassin",
+   "original": "アサシン",
+   "sex": [
+    "m",
+    "m"
+   ],
+   "traits": [
+    {
+     "group_name": "Engages in",
+     "id": "i1009",
+     "name": "Not Sexually Involved",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Clothes",
+     "id": "i1061",
+     "name": "Ribbon Hair Tie",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Hair",
+     "id": "i1090",
+     "name": "No Bangs",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Hair",
+     "id": "i1095",
+     "name": "Parted in Middle",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Eyes",
+     "id": "i110",
+     "name": "Blue",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Body",
+     "id": "i119",
+     "name": "Young-adult",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Personality",
+     "id": "i1408",
+     "name": "Watashi",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Clothes",
+     "id": "i141",
+     "name": "Kimono",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Clothes",
+     "id": "i165",
+     "name": "Bracer",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Clothes",
+     "id": "i1672",
+     "name": "Zouri",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Hair",
+     "id": "i1682",
+     "name": "Sidehair",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Clothes",
+     "id": "i171",
+     "name": "Hakama",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Hair",
+     "id": "i18",
+     "name": "Ponytail",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Clothes",
+     "id": "i1925",
+     "name": "Tabi",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Items",
+     "id": "i208",
+     "name": "No-dachi",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Hair",
+     "id": "i23",
+     "name": "Waist Length+",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Hair",
+     "id": "i25",
+     "name": "Curtained",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Items",
+     "id": "i2565",
+     "name": "Named Weapon",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Personality",
+     "id": "i2798",
+     "name": "Archaic Dialect",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Hair",
+     "id": "i30",
+     "name": "Straight",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Subject of",
+     "id": "i3160",
+     "name": "Death in Battle",
+     "spoiler": 2
+    },
+    {
+     "group_name": "Clothes",
+     "id": "i3233",
+     "name": "Jinbaori",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Role",
+     "id": "i386",
+     "name": "Samurai",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Role",
+     "id": "i394",
+     "name": "Based on a Real Person",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Role",
+     "id": "i410",
+     "name": "Spirit",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Subject of",
+     "id": "i415",
+     "name": "Death",
+     "spoiler": 2
+    },
+    {
+     "group_name": "Personality",
+     "id": "i431",
+     "name": "Honorable",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Personality",
+     "id": "i432",
+     "name": "Relaxed",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Body",
+     "id": "i55",
+     "name": "Slim",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Body",
+     "id": "i59",
+     "name": "Pale",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Hair",
+     "id": "i7",
+     "name": "Blue",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Personality",
+     "id": "i76",
+     "name": "Hard Worker",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Engages in",
+     "id": "i82",
+     "name": "Swordsmanship",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Engages in",
+     "id": "i87",
+     "name": "Fighting",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Eyes",
+     "id": "i922",
+     "name": "Hosome",
+     "spoiler": 0
+    }
+   ],
+   "vns": [
+    {
+     "id": "v11",
+     "role": "side",
+     "spoiler": 0
+    },
+    {
+     "id": "v50",
+     "role": "side",
+     "spoiler": 0
+    }
+   ],
+   "waist": null,
+   "weight": 63
+  },
+  {
+   "age": null,
+   "aliases": [],
+   "birthday": null,
+   "blood_type": null,
+   "bust": null,
+   "cup": null,
+   "description": "Placeholder character description for tests (c50). See [url=/c50]VNDB[/url].",
+   "height": 215,
+   "hips": null,
+   "id": "c50",
+   "image": {
+    "dims": [
+     208,
+     300
+    ],
+    "id": "ch53",
+    "sexual": 0,
+    "url": "https://t.vndb.org/ch/53/53.jpg",
+    "violence": 0
+   },
+   "name": "True Assassin",
+   "original": "真アサシン",
+   "sex": [
+    "m",
+    "m"
+   ],
+   "traits": [
+    {
+     "group_name": "Hair",
+     "id": "i15",
+     "name": "Bald",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Engages in",
+     "id": "i87",
+     "name": "Fighting",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Eyes",
+     "id": "i116",
+     "name": "Hidden",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Body",
+     "id": "i121",
+     "name": "Old",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Body",
+     "id": "i122",
+     "name": "Muscular",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Body",
+     "id": "i129",
+     "name": "Unnatural Skin Tone",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Clothes",
+     "id": "i150",
+     "name": "Mask",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Clothes",
+     "id": "i166",
+     "name": "Cloak",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Clothes",
+     "id": "i192",
+     "name": "Half-naked",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Clothes",
+     "id": "i193",
+     "name": "Bandages",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Items",
+     "id": "i203",
+     "name": "Throwing Knife",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Role",
+     "id": "i383",
+     "name": "Assassin",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Role",
+     "id": "i394",
+     "name": "Based on a Real Person",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Role",
+     "id": "i410",
+     "name": "Spirit",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Subject of",
+     "id": "i415",
+     "name": "Death",
+     "spoiler": 2
+    },
+    {
+     "group_name": "Personality",
+     "id": "i466",
+     "name": "Cautious",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Personality",
+     "id": "i818",
+     "name": "Loyal",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Personality",
+     "id": "i1408",
+     "name": "Watashi",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Clothes",
+     "id": "i1411",
+     "name": "Rags",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Engages in",
+     "id": "i3159",
+     "name": "Killing in Battle",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Body",
+     "id": "i3347",
+     "name": "Tall",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Role",
+     "id": "i3422",
+     "name": "Superspeed",
+     "spoiler": 0
+    }
+   ],
+   "vns": [
+    {
+     "id": "v11",
+     "role": "side",
+     "spoiler": 2
+    }
+   ],
+   "waist": null,
+   "weight": 62
+  },
+  {
+   "age": null,
+   "aliases": [],
+   "birthday": null,
+   "blood_type": null,
+   "bust": null,
+   "cup": null,
+   "description": "Placeholder character description for tests (c51). See [url=/c51]VNDB[/url].",
+   "height": 145,
+   "hips": null,
+   "id": "c51",
+   "image": {
+    "dims": [
+     208,
+     300
+    ],
+    "id": "ch54",
+    "sexual": 0,
+    "url": "https://t.vndb.org/ch/54/54.jpg",
+    "violence": 0
+   },
+   "name": "Matou Zouken",
+   "original": "間桐 臓硯",
+   "sex": [
+    "m",
+    "m"
+   ],
+   "traits": [
+    {
+     "group_name": "Hair",
+     "id": "i15",
+     "name": "Bald",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Body",
+     "id": "i59",
+     "name": "Pale",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Role",
+     "id": "i79",
+     "name": "Magician",
+     "spoiler": 2
+    },
+    {
+     "group_name": "Role",
+     "id": "i84",
+     "name": "Villain",
+     "spoiler": 2
+    },
+    {
+     "group_name": "Eyes",
+     "id": "i117",
+     "name": "White",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Body",
+     "id": "i121",
+     "name": "Old",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Clothes",
+     "id": "i141",
+     "name": "Kimono",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Clothes",
+     "id": "i171",
+     "name": "Hakama",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Items",
+     "id": "i210",
+     "name": "Walking Stick",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Personality",
+     "id": "i244",
+     "name": "Grandiose",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Engages in",
+     "id": "i256",
+     "name": "Planning",
+     "spoiler": 2
+    },
+    {
+     "group_name": "Role",
+     "id": "i297",
+     "name": "Grandfather",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Subject of",
+     "id": "i415",
+     "name": "Death",
+     "spoiler": 2
+    },
+    {
+     "group_name": "Personality",
+     "id": "i425",
+     "name": "Strict",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Engages in",
+     "id": "i434",
+     "name": "Child Abuse",
+     "spoiler": 2
+    },
+    {
+     "group_name": "Eyes",
+     "id": "i922",
+     "name": "Hosome",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Hair",
+     "id": "i1025",
+     "name": "No Eyebrows",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Personality",
+     "id": "i1190",
+     "name": "Washi",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Body",
+     "id": "i1413",
+     "name": "Wrinkles",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Eyes",
+     "id": "i1450",
+     "name": "Unnatural Sclera",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Personality",
+     "id": "i1504",
+     "name": "Ambitious",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Personality",
+     "id": "i1525",
+     "name": "Cruel",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Eyes",
+     "id": "i1534",
+     "name": "Shadowed",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Eyes",
+     "id": "i1566",
+     "name": "Sanpaku Eyes",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Clothes",
+     "id": "i1672",
+     "name": "Zouri",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Body",
+     "id": "i1748",
+     "name": "Underweight",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Clothes",
+     "id": "i1925",
+     "name": "Tabi",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Body",
+     "id": "i3348",
+     "name": "Short",
+     "spoiler": 0
+    }
+   ],
+   "vns": [
+    {
+     "id": "v11",
+     "role": "side",
+     "spoiler": 1
+    },
+    {
+     "id": "v50",
+     "role": "appears",
+     "spoiler": 0
+    }
+   ],
+   "waist": null,
+   "weight": 43
+  },
+  {
+   "age": null,
+   "aliases": [],
+   "birthday": null,
+   "blood_type": null,
+   "bust": 83,
+   "cup": null,
+   "description": "Placeholder character description for tests (c52). See [url=/c52]VNDB[/url].",
+   "height": 162,
+   "hips": 83,
+   "id": "c52",
+   "image": {
+    "dims": [
+     208,
+     300
+    ],
+    "id": "ch55",
+    "sexual": 0,
+    "url": "https://t.vndb.org/ch/55/55.jpg",
+    "violence": 0
+   },
+   "name": "Mitsuzuri Ayako",
+   "original": "美綴 綾子",
+   "sex": [
+    "f",
+    "f"
+   ],
+   "traits": [
+    {
+     "group_name": "Hair",
+     "id": "i6",
+     "name": "Brown",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Hair",
+     "id": "i20",
+     "name": "Bob Cut",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Hair",
+     "id": "i25",
+     "name": "Curtained",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Hair",
+     "id": "i26",
+     "name": "Shoulder-length",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Hair",
+     "id": "i30",
+     "name": "Straight",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Eyes",
+     "id": "i53",
+     "name": "Brown",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Body",
+     "id": "i54",
+     "name": "Teen",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Body",
+     "id": "i55",
+     "name": "Slim",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Body",
+     "id": "i59",
+     "name": "Pale",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Clothes",
+     "id": "i62",
+     "name": "School Uniform",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Personality",
+     "id": "i76",
+     "name": "Hard Worker",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Subject of",
+     "id": "i90",
+     "name": "Assault",
+     "spoiler": 1
+    },
+    {
+     "group_name": "Clothes",
+     "id": "i140",
+     "name": "Keikogi",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Clothes",
+     "id": "i163",
+     "name": "Vest",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Clothes",
+     "id": "i171",
+     "name": "Hakama",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Clothes",
+     "id": "i172",
+     "name": "Skirt",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Clothes",
+     "id": "i175",
+     "name": "Jeans",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Clothes",
+     "id": "i183",
+     "name": "Knee-high Socks",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Personality",
+     "id": "i251",
+     "name": "Friendly",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Role",
+     "id": "i294",
+     "name": "Full Sister",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Role",
+     "id": "i313",
+     "name": "Friend",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Role",
+     "id": "i443",
+     "name": "Classmate",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Role",
+     "id": "i444",
+     "name": "Senpai",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Clothes",
+     "id": "i451",
+     "name": "Hoodie",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Eyes",
+     "id": "i922",
+     "name": "Hosome",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Clothes",
+     "id": "i950",
+     "name": "Blouse",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Role",
+     "id": "i959",
+     "name": "Older Sister",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Clothes",
+     "id": "i998",
+     "name": "Ribbon Tie",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Engages in",
+     "id": "i1009",
+     "name": "Not Sexually Involved",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Hair",
+     "id": "i1021",
+     "name": "Spiky Bangs",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Personality",
+     "id": "i1057",
+     "name": "Atashi",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Hair",
+     "id": "i1095",
+     "name": "Parted in Middle",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Clothes",
+     "id": "i1749",
+     "name": "Loafers",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Engages in",
+     "id": "i2972",
+     "name": "Kyujutsu",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Role",
+     "id": "i2976",
+     "name": "School Kyudo Club President",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Role",
+     "id": "i3119",
+     "name": "Eleventh Grader",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Body",
+     "id": "i3154",
+     "name": "Medium Breasts",
+     "spoiler": 0
+    }
+   ],
+   "vns": [
+    {
+     "id": "v11",
+     "role": "appears",
+     "spoiler": 0
+    },
+    {
+     "id": "v50",
+     "role": "side",
+     "spoiler": 0
+    }
+   ],
+   "waist": 58,
+   "weight": 50
+  },
+  {
+   "age": null,
+   "aliases": [
+    "Kuro Sakura"
+   ],
+   "birthday": [
+    3,
+    2
+   ],
+   "blood_type": "o",
+   "bust": 85,
+   "cup": null,
+   "description": "Placeholder character description for tests (c53). See [url=/c53]VNDB[/url].",
+   "height": 156,
+   "hips": 87,
+   "id": "c53",
+   "image": {
+    "dims": [
+     208,
+     300
+    ],
+    "id": "ch56",
+    "sexual": 0,
+    "url": "https://t.vndb.org/ch/56/56.jpg",
+    "violence": 0
+   },
+   "name": "Dark Sakura",
+   "original": "黒 桜",
+   "sex": [
+    "f",
+    "f"
+   ],
+   "traits": [
+    {
+     "group_name": "Hair",
+     "id": "i11",
+     "name": "White",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Hair",
+     "id": "i22",
+     "name": "Long",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Hair",
+     "id": "i30",
+     "name": "Straight",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Body",
+     "id": "i54",
+     "name": "Teen",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Body",
+     "id": "i55",
+     "name": "Slim",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Body",
+     "id": "i59",
+     "name": "Pale",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Role",
+     "id": "i79",
+     "name": "Magician",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Role",
+     "id": "i84",
+     "name": "Villain",
+     "spoiler": 1
+    },
+    {
+     "group_name": "Engages in",
+     "id": "i87",
+     "name": "Fighting",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Eyes",
+     "id": "i115",
+     "name": "Red",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Body",
+     "id": "i130",
+     "name": "Tattoo",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Personality",
+     "id": "i222",
+     "name": "Yangire",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Personality",
+     "id": "i244",
+     "name": "Grandiose",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Subject of",
+     "id": "i252",
+     "name": "Neuroticism",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Role",
+     "id": "i294",
+     "name": "Full Sister",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Role",
+     "id": "i399",
+     "name": "Alter Ego",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Role",
+     "id": "i413",
+     "name": "Non-blood-related Sister",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Engages in",
+     "id": "i419",
+     "name": "Justifiable Homicide",
+     "spoiler": 2
+    },
+    {
+     "group_name": "Subject of",
+     "id": "i430",
+     "name": "Psychosis",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Engages in",
+     "id": "i612",
+     "name": "Revenge",
+     "spoiler": 1
+    },
+    {
+     "group_name": "Personality",
+     "id": "i775",
+     "name": "Vindictive",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Role",
+     "id": "i958",
+     "name": "Younger Sister",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Hair",
+     "id": "i969",
+     "name": "V Bangs",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Clothes",
+     "id": "i991",
+     "name": "Turtleneck Dress",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Hair",
+     "id": "i1021",
+     "name": "Spiky Bangs",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Clothes",
+     "id": "i1060",
+     "name": "Ribbon Hair Accessory",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Clothes",
+     "id": "i1257",
+     "name": "Barefoot",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Personality",
+     "id": "i1408",
+     "name": "Watashi",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Personality",
+     "id": "i1525",
+     "name": "Cruel",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Eyes",
+     "id": "i2773",
+     "name": "Permanent Blank Eyes",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Body",
+     "id": "i3155",
+     "name": "Big Breasts",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Hair",
+     "id": "i3355",
+     "name": "Asymmetrical Sidehair",
+     "spoiler": 0
+    }
+   ],
+   "vns": [
+    {
+     "id": "v11",
+     "role": "side",
+     "spoiler": 2
+    },
+    {
+     "id": "v50",
+     "role": "appears",
+     "spoiler": 1
+    }
+   ],
+   "waist": 56,
+   "weight": 46
+  },
+  {
+   "age": null,
+   "aliases": [
+    "Dark Saber"
+   ],
+   "birthday": null,
+   "blood_type": null,
+   "bust": 73,
+   "cup": null,
+   "description": "Placeholder character description for tests (c54). See [url=/c54]VNDB[/url].",
+   "height": 154,
+   "hips": 76,
+   "id": "c54",
+   "image": {
+    "dims": [
+     208,
+     300
+    ],
+    "id": "ch57",
+    "sexual": 0,
+    "url": "https://t.vndb.org/ch/57/57.jpg",
+    "violence": 0
+   },
+   "name": "Saber Alter",
+   "original": "セイバー・オルタナティブ",
+   "sex": [
+    "f",
+    "f"
+   ],
+   "traits": [
+    {
+     "group_name": "Hair",
+     "id": "i5",
+     "name": "Blond",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Hair",
+     "id": "i16",
+     "name": "Bun",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Hair",
+     "id": "i17",
+     "name": "Odango",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Hair",
+     "id": "i30",
+     "name": "Straight",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Body",
+     "id": "i54",
+     "name": "Teen",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Body",
+     "id": "i55",
+     "name": "Slim",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Body",
+     "id": "i59",
+     "name": "Pale",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Engages in",
+     "id": "i82",
+     "name": "Swordsmanship",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Role",
+     "id": "i84",
+     "name": "Villain",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Engages in",
+     "id": "i87",
+     "name": "Fighting",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Eyes",
+     "id": "i108",
+     "name": "Amber",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Body",
+     "id": "i130",
+     "name": "Tattoo",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Clothes",
+     "id": "i137",
+     "name": "Dress",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Clothes",
+     "id": "i150",
+     "name": "Mask",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Clothes",
+     "id": "i170",
+     "name": "Gauntlet",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Clothes",
+     "id": "i179",
+     "name": "Boots",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Clothes",
+     "id": "i189",
+     "name": "Plate Armor",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Items",
+     "id": "i209",
+     "name": "Longsword",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Personality",
+     "id": "i235",
+     "name": "Stoic",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Role",
+     "id": "i336",
+     "name": "Monarch",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Role",
+     "id": "i382",
+     "name": "Bodyguard",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Role",
+     "id": "i384",
+     "name": "Knight",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Role",
+     "id": "i395",
+     "name": "Based on a Fictional Character",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Subject of",
+     "id": "i415",
+     "name": "Death",
+     "spoiler": 2
+    },
+    {
+     "group_name": "Personality",
+     "id": "i425",
+     "name": "Strict",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Personality",
+     "id": "i431",
+     "name": "Honorable",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Personality",
+     "id": "i468",
+     "name": "Cold-hearted",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Subject of",
+     "id": "i819",
+     "name": "Curse",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Personality",
+     "id": "i979",
+     "name": "Pessimist",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Items",
+     "id": "i2565",
+     "name": "Named Weapon",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Role",
+     "id": "i3142",
+     "name": "Superstrength",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Role",
+     "id": "i3422",
+     "name": "Superspeed",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Engages in",
+     "id": "i3556",
+     "name": "Evil Form",
+     "spoiler": 0
+    }
+   ],
+   "vns": [
+    {
+     "id": "v11",
+     "role": "side",
+     "spoiler": 2
+    },
+    {
+     "id": "v50",
+     "role": "appears",
+     "spoiler": 2
+    }
+   ],
+   "waist": 53,
+   "weight": 42
+  },
+  {
+   "age": null,
+   "aliases": [],
+   "birthday": null,
+   "blood_type": null,
+   "bust": null,
+   "cup": null,
+   "description": "Placeholder character description for tests (c55). See [url=/c55]VNDB[/url].",
+   "height": 253,
+   "hips": null,
+   "id": "c55",
+   "image": {
+    "dims": [
+     208,
+     300
+    ],
+    "id": "ch58",
+    "sexual": 0,
+    "url": "https://t.vndb.org/ch/58/58.jpg",
+    "violence": 0
+   },
+   "name": "Dark Berserker",
+   "original": null,
+   "sex": [
+    "m",
+    "m"
+   ],
+   "traits": [
+    {
+     "group_name": "Hair",
+     "id": "i4",
+     "name": "Black",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Hair",
+     "id": "i22",
+     "name": "Long",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Hair",
+     "id": "i24",
+     "name": "Wavy",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Role",
+     "id": "i80",
+     "name": "Warrior",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Engages in",
+     "id": "i87",
+     "name": "Fighting",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Eyes",
+     "id": "i115",
+     "name": "Red",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Body",
+     "id": "i120",
+     "name": "Adult",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Body",
+     "id": "i122",
+     "name": "Muscular",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Body",
+     "id": "i124",
+     "name": "Giant",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Body",
+     "id": "i129",
+     "name": "Unnatural Skin Tone",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Body",
+     "id": "i130",
+     "name": "Tattoo",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Clothes",
+     "id": "i165",
+     "name": "Bracer",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Clothes",
+     "id": "i173",
+     "name": "Half-Skirt",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Clothes",
+     "id": "i189",
+     "name": "Plate Armor",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Clothes",
+     "id": "i192",
+     "name": "Half-naked",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Items",
+     "id": "i198",
+     "name": "Axe",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Subject of",
+     "id": "i274",
+     "name": "Insanity",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Role",
+     "id": "i395",
+     "name": "Based on a Fictional Character",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Role",
+     "id": "i410",
+     "name": "Spirit",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Subject of",
+     "id": "i415",
+     "name": "Death",
+     "spoiler": 2
+    },
+    {
+     "group_name": "Subject of",
+     "id": "i439",
+     "name": "Blindness",
+     "spoiler": 0
+    }
+   ],
+   "vns": [
+    {
+     "id": "v11",
+     "role": "appears",
+     "spoiler": 2
+    }
+   ],
+   "waist": null,
+   "weight": 311
+  },
+  {
+   "age": null,
+   "aliases": [
+    "ネコ",
+    "Neko"
+   ],
+   "birthday": null,
+   "blood_type": null,
+   "bust": null,
+   "cup": null,
+   "description": "Placeholder character description for tests (c41594). See [url=/c41594]VNDB[/url].",
+   "height": 171,
+   "hips": null,
+   "id": "c41594",
+   "image": {
+    "dims": [
+     208,
+     300
+    ],
+    "id": "ch49967",
+    "sexual": 0,
+    "url": "https://t.vndb.org/ch/67/49967.jpg",
+    "violence": 0
+   },
+   "name": "Hotaruzuka Otoko",
+   "original": "蛍塚 音子",
+   "sex": [
+    "f",
+    "f"
+   ],
+   "traits": [
+    {
+     "group_name": "Engages in",
+     "id": "i1009",
+     "name": "Not Sexually Involved",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Hair",
+     "id": "i1021",
+     "name": "Spiky Bangs",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Personality",
+     "id": "i1057",
+     "name": "Atashi",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Hair",
+     "id": "i1095",
+     "name": "Parted in Middle",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Body",
+     "id": "i119",
+     "name": "Young-adult",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Clothes",
+     "id": "i132",
+     "name": "Apron",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Clothes",
+     "id": "i1926",
+     "name": "Geta",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Hair",
+     "id": "i23",
+     "name": "Waist Length+",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Hair",
+     "id": "i25",
+     "name": "Curtained",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Engages in",
+     "id": "i262",
+     "name": "Drinking",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Engages in",
+     "id": "i264",
+     "name": "Smoking",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Hair",
+     "id": "i30",
+     "name": "Straight",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Body",
+     "id": "i3154",
+     "name": "Medium Breasts",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Hair",
+     "id": "i426",
+     "name": "Braid",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Role",
+     "id": "i446",
+     "name": "Coworker",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Body",
+     "id": "i55",
+     "name": "Slim",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Body",
+     "id": "i59",
+     "name": "Pale",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Hair",
+     "id": "i6",
+     "name": "Brown",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Personality",
+     "id": "i604",
+     "name": "Funny",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Clothes",
+     "id": "i66",
+     "name": "Trousers",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Personality",
+     "id": "i74",
+     "name": "Proactive",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Personality",
+     "id": "i891",
+     "name": "Immature",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Eyes",
+     "id": "i923",
+     "name": "Itome",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Clothes",
+     "id": "i950",
+     "name": "Blouse",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Body",
+     "id": "i964",
+     "name": "Fang",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Role",
+     "id": "i995",
+     "name": "Shop Clerk",
+     "spoiler": 0
+    }
+   ],
+   "vns": [
+    {
+     "id": "v11",
+     "role": "appears",
+     "spoiler": 0
+    },
+    {
+     "id": "v50",
+     "role": "side",
+     "spoiler": 0
+    }
+   ],
+   "waist": null,
+   "weight": 56
+  },
+  {
+   "age": null,
+   "aliases": [],
+   "birthday": null,
+   "blood_type": null,
+   "bust": 75,
+   "cup": null,
+   "description": "Placeholder character description for tests (c41602). See [url=/c41602]VNDB[/url].",
+   "height": 163,
+   "hips": 79,
+   "id": "c41602",
+   "image": {
+    "dims": [
+     208,
+     300
+    ],
+    "id": "ch49975",
+    "sexual": 0,
+    "url": "https://t.vndb.org/ch/75/49975.jpg",
+    "violence": 0
+   },
+   "name": "Sella",
+   "original": "セラ",
+   "sex": [
+    "f",
+    "f"
+   ],
+   "traits": [
+    {
+     "group_name": "Hair",
+     "id": "i11",
+     "name": "White",
+     "spoiler": 1
+    },
+    {
+     "group_name": "Hair",
+     "id": "i18",
+     "name": "Ponytail",
+     "spoiler": 1
+    },
+    {
+     "group_name": "Hair",
+     "id": "i22",
+     "name": "Long",
+     "spoiler": 1
+    },
+    {
+     "group_name": "Hair",
+     "id": "i30",
+     "name": "Straight",
+     "spoiler": 1
+    },
+    {
+     "group_name": "Body",
+     "id": "i55",
+     "name": "Slim",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Body",
+     "id": "i59",
+     "name": "Pale",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Role",
+     "id": "i79",
+     "name": "Magician",
+     "spoiler": 1
+    },
+    {
+     "group_name": "Eyes",
+     "id": "i115",
+     "name": "Red",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Body",
+     "id": "i119",
+     "name": "Young-adult",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Clothes",
+     "id": "i147",
+     "name": "Hat",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Clothes",
+     "id": "i179",
+     "name": "Boots",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Engages in",
+     "id": "i258",
+     "name": "Bullying",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Role",
+     "id": "i355",
+     "name": "Maid",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Role",
+     "id": "i409",
+     "name": "Homunculus",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Personality",
+     "id": "i425",
+     "name": "Strict",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Clothes",
+     "id": "i433",
+     "name": "Maid's Dress",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Subject of",
+     "id": "i520",
+     "name": "Teasing",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Clothes",
+     "id": "i554",
+     "name": "One Piece Swimsuit",
+     "spoiler": 1
+    },
+    {
+     "group_name": "Personality",
+     "id": "i575",
+     "name": "Stubborn",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Engages in",
+     "id": "i601",
+     "name": "Gardening",
+     "spoiler": 1
+    },
+    {
+     "group_name": "Personality",
+     "id": "i725",
+     "name": "Protective",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Personality",
+     "id": "i736",
+     "name": "Antisocial",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Engages in",
+     "id": "i767",
+     "name": "Swimming",
+     "spoiler": 1
+    },
+    {
+     "group_name": "Personality",
+     "id": "i775",
+     "name": "Vindictive",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Personality",
+     "id": "i780",
+     "name": "Nature Lover",
+     "spoiler": 1
+    },
+    {
+     "group_name": "Personality",
+     "id": "i818",
+     "name": "Loyal",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Personality",
+     "id": "i863",
+     "name": "Sweets Lover",
+     "spoiler": 1
+    },
+    {
+     "group_name": "Personality",
+     "id": "i865",
+     "name": "Old-fashioned",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Eyes",
+     "id": "i922",
+     "name": "Hosome",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Engages in",
+     "id": "i1009",
+     "name": "Not Sexually Involved",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Role",
+     "id": "i1030",
+     "name": "Tutor",
+     "spoiler": 1
+    },
+    {
+     "group_name": "Personality",
+     "id": "i1053",
+     "name": "Mischievous",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Hair",
+     "id": "i1091",
+     "name": "Parted to Side",
+     "spoiler": 1
+    },
+    {
+     "group_name": "Personality",
+     "id": "i1408",
+     "name": "Watashi",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Clothes",
+     "id": "i1462",
+     "name": "Puffy Sleeves",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Personality",
+     "id": "i1569",
+     "name": "Misanthrope",
+     "spoiler": 1
+    },
+    {
+     "group_name": "Body",
+     "id": "i1608",
+     "name": "Older Appearance",
+     "spoiler": 1
+    },
+    {
+     "group_name": "Body",
+     "id": "i3153",
+     "name": "Small Breasts",
+     "spoiler": 1
+    }
+   ],
+   "vns": [
+    {
+     "id": "v11",
+     "role": "appears",
+     "spoiler": 0
+    },
+    {
+     "id": "v50",
+     "role": "side",
+     "spoiler": 0
+    }
+   ],
+   "waist": 58,
+   "weight": 49
+  },
+  {
+   "age": null,
+   "aliases": [
+    "リズ",
+    "Liz"
+   ],
+   "birthday": null,
+   "blood_type": null,
+   "bust": 92,
+   "cup": null,
+   "description": "Placeholder character description for tests (c41603). See [url=/c41603]VNDB[/url].",
+   "height": 163,
+   "hips": 84,
+   "id": "c41603",
+   "image": {
+    "dims": [
+     208,
+     300
+    ],
+    "id": "ch49976",
+    "sexual": 0,
+    "url": "https://t.vndb.org/ch/76/49976.jpg",
+    "violence": 0
+   },
+   "name": "Leysritt",
+   "original": "リーゼリット",
+   "sex": [
+    "f",
+    "f"
+   ],
+   "traits": [
+    {
+     "group_name": "Engages in",
+     "id": "i1009",
+     "name": "Not Sexually Involved",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Hair",
+     "id": "i1092",
+     "name": "Short Bangs",
+     "spoiler": 1
+    },
+    {
+     "group_name": "Hair",
+     "id": "i11",
+     "name": "White",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Eyes",
+     "id": "i115",
+     "name": "Red",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Body",
+     "id": "i119",
+     "name": "Young-adult",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Personality",
+     "id": "i1408",
+     "name": "Watashi",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Clothes",
+     "id": "i1462",
+     "name": "Puffy Sleeves",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Clothes",
+     "id": "i147",
+     "name": "Hat",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Personality",
+     "id": "i1509",
+     "name": "Blunt",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Items",
+     "id": "i1520",
+     "name": "Halberd",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Body",
+     "id": "i1608",
+     "name": "Older Appearance",
+     "spoiler": 1
+    },
+    {
+     "group_name": "Hair",
+     "id": "i1682",
+     "name": "Sidehair",
+     "spoiler": 1
+    },
+    {
+     "group_name": "Clothes",
+     "id": "i179",
+     "name": "Boots",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Personality",
+     "id": "i235",
+     "name": "Stoic",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Hair",
+     "id": "i24",
+     "name": "Wavy",
+     "spoiler": 1
+    },
+    {
+     "group_name": "Personality",
+     "id": "i251",
+     "name": "Friendly",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Eyes",
+     "id": "i2773",
+     "name": "Permanent Blank Eyes",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Hair",
+     "id": "i29",
+     "name": "Short",
+     "spoiler": 1
+    },
+    {
+     "group_name": "Body",
+     "id": "i3155",
+     "name": "Big Breasts",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Role",
+     "id": "i355",
+     "name": "Maid",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Role",
+     "id": "i382",
+     "name": "Bodyguard",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Role",
+     "id": "i399",
+     "name": "Alter Ego",
+     "spoiler": 1
+    },
+    {
+     "group_name": "Engages in",
+     "id": "i406",
+     "name": "Teasing",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Role",
+     "id": "i409",
+     "name": "Homunculus",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Clothes",
+     "id": "i433",
+     "name": "Maid's Dress",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Body",
+     "id": "i55",
+     "name": "Slim",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Clothes",
+     "id": "i552",
+     "name": "Bikini",
+     "spoiler": 1
+    },
+    {
+     "group_name": "Body",
+     "id": "i59",
+     "name": "Pale",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Personality",
+     "id": "i725",
+     "name": "Protective",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Engages in",
+     "id": "i767",
+     "name": "Swimming",
+     "spoiler": 1
+    },
+    {
+     "group_name": "Personality",
+     "id": "i818",
+     "name": "Loyal",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Eyes",
+     "id": "i918",
+     "name": "Tsurime",
+     "spoiler": 0
+    }
+   ],
+   "vns": [
+    {
+     "id": "v11",
+     "role": "appears",
+     "spoiler": 0
+    },
+    {
+     "id": "v50",
+     "role": "side",
+     "spoiler": 0
+    }
+   ],
+   "waist": 58,
+   "weight": 52
+  },
+  {
+   "age": null,
+   "aliases": [
+    "由紀っち",
+    "Yukicchi"
+   ],
+   "birthday": null,
+   "blood_type": null,
+   "bust": 75,
+   "cup": null,
+   "description": "Placeholder character description for tests (c41605). See [url=/c41605]VNDB[/url].",
+   "height": 155,
+   "hips": 78,
+   "id": "c41605",
+   "image": {
+    "dims": [
+     208,
+     300
+    ],
+    "id": "ch49978",
+    "sexual": 0,
+    "url": "https://t.vndb.org/ch/78/49978.jpg",
+    "violence": 0
+   },
+   "name": "Saegusa Yukika",
+   "original": "三枝 由紀香",
+   "sex": [
+    "f",
+    "f"
+   ],
+   "traits": [
+    {
+     "group_name": "Engages in",
+     "id": "i1009",
+     "name": "Not Sexually Involved",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Hair",
+     "id": "i1021",
+     "name": "Spiky Bangs",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Clothes",
+     "id": "i1233",
+     "name": "Capri Pants",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Role",
+     "id": "i1371",
+     "name": "School Athletic Club Member",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Personality",
+     "id": "i1408",
+     "name": "Watashi",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Clothes",
+     "id": "i163",
+     "name": "Vest",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Clothes",
+     "id": "i172",
+     "name": "Skirt",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Clothes",
+     "id": "i1749",
+     "name": "Loafers",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Clothes",
+     "id": "i183",
+     "name": "Knee-high Socks",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Personality",
+     "id": "i250",
+     "name": "Shy",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Hair",
+     "id": "i26",
+     "name": "Shoulder-length",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Role",
+     "id": "i294",
+     "name": "Full Sister",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Hair",
+     "id": "i30",
+     "name": "Straight",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Role",
+     "id": "i3119",
+     "name": "Eleventh Grader",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Role",
+     "id": "i313",
+     "name": "Friend",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Body",
+     "id": "i3154",
+     "name": "Medium Breasts",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Role",
+     "id": "i443",
+     "name": "Classmate",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Role",
+     "id": "i472",
+     "name": "Poor",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Personality",
+     "id": "i515",
+     "name": "Kind",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Eyes",
+     "id": "i53",
+     "name": "Brown",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Body",
+     "id": "i54",
+     "name": "Teen",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Body",
+     "id": "i55",
+     "name": "Slim",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Body",
+     "id": "i59",
+     "name": "Pale",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Hair",
+     "id": "i6",
+     "name": "Brown",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Clothes",
+     "id": "i62",
+     "name": "School Uniform",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Clothes",
+     "id": "i64",
+     "name": "Sweater",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Role",
+     "id": "i777",
+     "name": "Popular",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Eyes",
+     "id": "i917",
+     "name": "Tareme",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Clothes",
+     "id": "i933",
+     "name": "Sports Uniform",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Clothes",
+     "id": "i950",
+     "name": "Blouse",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Role",
+     "id": "i959",
+     "name": "Older Sister",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Clothes",
+     "id": "i998",
+     "name": "Ribbon Tie",
+     "spoiler": 0
+    }
+   ],
+   "vns": [
+    {
+     "id": "v11",
+     "role": "appears",
+     "spoiler": 0
+    },
+    {
+     "id": "v50",
+     "role": "side",
+     "spoiler": 0
+    }
+   ],
+   "waist": 57,
+   "weight": 39
+  },
+  {
+   "age": null,
+   "aliases": [
+    "マキジ",
+    "Maki",
+    "穂群の黒豹",
+    "Black Panther of Homurahara"
+   ],
+   "birthday": null,
+   "blood_type": null,
+   "bust": 72,
+   "cup": null,
+   "description": "Placeholder character description for tests (c41606). See [url=/c41606]VNDB[/url].",
+   "height": 163,
+   "hips": 78,
+   "id": "c41606",
+   "image": {
+    "dims": [
+     208,
+     300
+    ],
+    "id": "ch49979",
+    "sexual": 0,
+    "url": "https://t.vndb.org/ch/79/49979.jpg",
+    "violence": 0
+   },
+   "name": "Makidera Kaede",
+   "original": "蒔寺 楓",
+   "sex": [
+    "f",
+    "f"
+   ],
+   "traits": [
+    {
+     "group_name": "Engages in",
+     "id": "i1009",
+     "name": "Not Sexually Involved",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Hair",
+     "id": "i1021",
+     "name": "Spiky Bangs",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Eyes",
+     "id": "i109",
+     "name": "Black",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Hair",
+     "id": "i1091",
+     "name": "Parted to Side",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Personality",
+     "id": "i1249",
+     "name": "Talkative",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Body",
+     "id": "i127",
+     "name": "Olive",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Personality",
+     "id": "i1307",
+     "name": "Competitive",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Role",
+     "id": "i1371",
+     "name": "School Athletic Club Member",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Personality",
+     "id": "i1408",
+     "name": "Watashi",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Clothes",
+     "id": "i155",
+     "name": "Jacket",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Clothes",
+     "id": "i163",
+     "name": "Vest",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Personality",
+     "id": "i1667",
+     "name": "Loud",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Clothes",
+     "id": "i172",
+     "name": "Skirt",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Clothes",
+     "id": "i176",
+     "name": "Shorts",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Clothes",
+     "id": "i181",
+     "name": "Sports Shoes",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Personality",
+     "id": "i229",
+     "name": "Airhead",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Hair",
+     "id": "i29",
+     "name": "Short",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Hair",
+     "id": "i30",
+     "name": "Straight",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Role",
+     "id": "i3119",
+     "name": "Eleventh Grader",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Role",
+     "id": "i313",
+     "name": "Friend",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Body",
+     "id": "i3153",
+     "name": "Small Breasts",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Hair",
+     "id": "i4",
+     "name": "Black",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Role",
+     "id": "i443",
+     "name": "Classmate",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Personality",
+     "id": "i469",
+     "name": "Short-tempered",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Body",
+     "id": "i54",
+     "name": "Teen",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Body",
+     "id": "i55",
+     "name": "Slim",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Personality",
+     "id": "i604",
+     "name": "Funny",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Clothes",
+     "id": "i62",
+     "name": "School Uniform",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Personality",
+     "id": "i724",
+     "name": "Energetic",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Eyes",
+     "id": "i918",
+     "name": "Tsurime",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Clothes",
+     "id": "i933",
+     "name": "Sports Uniform",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Clothes",
+     "id": "i950",
+     "name": "Blouse",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Body",
+     "id": "i964",
+     "name": "Fang",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Clothes",
+     "id": "i998",
+     "name": "Ribbon Tie",
+     "spoiler": 0
+    }
+   ],
+   "vns": [
+    {
+     "id": "v11",
+     "role": "appears",
+     "spoiler": 0
+    },
+    {
+     "id": "v50",
+     "role": "side",
+     "spoiler": 0
+    }
+   ],
+   "waist": 56,
+   "weight": 49
+  },
+  {
+   "age": null,
+   "aliases": [],
+   "birthday": null,
+   "blood_type": null,
+   "bust": 84,
+   "cup": null,
+   "description": "Placeholder character description for tests (c41607). See [url=/c41607]VNDB[/url].",
+   "height": 157,
+   "hips": 85,
+   "id": "c41607",
+   "image": {
+    "dims": [
+     208,
+     300
+    ],
+    "id": "ch49980",
+    "sexual": 0,
+    "url": "https://t.vndb.org/ch/80/49980.jpg",
+    "violence": 0
+   },
+   "name": "Himuro Kane",
+   "original": "氷室 鐘",
+   "sex": [
+    "f",
+    "f"
+   ],
+   "traits": [
+    {
+     "group_name": "Engages in",
+     "id": "i1009",
+     "name": "Not Sexually Involved",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Hair",
+     "id": "i1092",
+     "name": "Short Bangs",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Eyes",
+     "id": "i113",
+     "name": "Hazel",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Personality",
+     "id": "i1159",
+     "name": "Curious",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Role",
+     "id": "i1371",
+     "name": "School Athletic Club Member",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Personality",
+     "id": "i1379",
+     "name": "Taciturn",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Personality",
+     "id": "i1408",
+     "name": "Watashi",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Clothes",
+     "id": "i146",
+     "name": "Glasses",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Personality",
+     "id": "i1509",
+     "name": "Blunt",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Clothes",
+     "id": "i157",
+     "name": "Necktie",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Clothes",
+     "id": "i163",
+     "name": "Vest",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Hair",
+     "id": "i1682",
+     "name": "Sidehair",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Clothes",
+     "id": "i172",
+     "name": "Skirt",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Clothes",
+     "id": "i1749",
+     "name": "Loafers",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Clothes",
+     "id": "i184",
+     "name": "Pantyhose",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Hair",
+     "id": "i22",
+     "name": "Long",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Personality",
+     "id": "i249",
+     "name": "Reserved",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Role",
+     "id": "i2502",
+     "name": "Temporary Protagonist",
+     "spoiler": 1
+    },
+    {
+     "group_name": "Eyes",
+     "id": "i2773",
+     "name": "Permanent Blank Eyes",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Hair",
+     "id": "i30",
+     "name": "Straight",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Role",
+     "id": "i3119",
+     "name": "Eleventh Grader",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Role",
+     "id": "i313",
+     "name": "Friend",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Body",
+     "id": "i3154",
+     "name": "Medium Breasts",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Role",
+     "id": "i443",
+     "name": "Classmate",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Body",
+     "id": "i54",
+     "name": "Teen",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Body",
+     "id": "i55",
+     "name": "Slim",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Body",
+     "id": "i59",
+     "name": "Pale",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Clothes",
+     "id": "i62",
+     "name": "School Uniform",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Personality",
+     "id": "i663",
+     "name": "Strange",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Personality",
+     "id": "i716",
+     "name": "Smart",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Eyes",
+     "id": "i918",
+     "name": "Tsurime",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Clothes",
+     "id": "i933",
+     "name": "Sports Uniform",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Clothes",
+     "id": "i950",
+     "name": "Blouse",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Hair",
+     "id": "i956",
+     "name": "Grey",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Hair",
+     "id": "i968",
+     "name": "Blunt Bangs",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Clothes",
+     "id": "i998",
+     "name": "Ribbon Tie",
+     "spoiler": 0
+    }
+   ],
+   "vns": [
+    {
+     "id": "v11",
+     "role": "appears",
+     "spoiler": 0
+    },
+    {
+     "id": "v50",
+     "role": "side",
+     "spoiler": 0
+    }
+   ],
+   "waist": 56,
+   "weight": 48
+  },
+  {
+   "age": 34,
+   "aliases": [
+    "魔術師殺し",
+    "Magus Killer"
+   ],
+   "birthday": [
+    11,
+    11
+   ],
+   "blood_type": "ab",
+   "bust": null,
+   "cup": null,
+   "description": "Placeholder character description for tests (c96619). See [url=/c96619]VNDB[/url].",
+   "height": 175,
+   "hips": null,
+   "id": "c96619",
+   "image": {
+    "dims": [
+     256,
+     144
+    ],
+    "id": "ch116717",
+    "sexual": 0,
+    "url": "https://t.vndb.org/ch/17/116717.jpg",
+    "violence": 0
+   },
+   "name": "Emiya Kiritsugu",
+   "original": "衛宮 切嗣",
+   "sex": [
+    "m",
+    "m"
+   ],
+   "traits": [
+    {
+     "group_name": "Hair",
+     "id": "i1021",
+     "name": "Spiky Bangs",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Eyes",
+     "id": "i109",
+     "name": "Black",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Subject of",
+     "id": "i1167",
+     "name": "Weakness",
+     "spoiler": 1
+    },
+    {
+     "group_name": "Body",
+     "id": "i120",
+     "name": "Adult",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Hair",
+     "id": "i1285",
+     "name": "Shaggy",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Personality",
+     "id": "i1303",
+     "name": "Pragmatic",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Clothes",
+     "id": "i134",
+     "name": "Coat",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Personality",
+     "id": "i1495",
+     "name": "Idealist",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Subject of",
+     "id": "i1500",
+     "name": "Grief",
+     "spoiler": 2
+    },
+    {
+     "group_name": "Personality",
+     "id": "i1525",
+     "name": "Cruel",
+     "spoiler": 2
+    },
+    {
+     "group_name": "Clothes",
+     "id": "i163",
+     "name": "Vest",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Engages in",
+     "id": "i1675",
+     "name": "Blessing",
+     "spoiler": 2
+    },
+    {
+     "group_name": "Personality",
+     "id": "i226",
+     "name": "Boku",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Role",
+     "id": "i2283",
+     "name": "Antihero",
+     "spoiler": 1
+    },
+    {
+     "group_name": "Eyes",
+     "id": "i2773",
+     "name": "Permanent Blank Eyes",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Role",
+     "id": "i288",
+     "name": "Father",
+     "spoiler": 2
+    },
+    {
+     "group_name": "Hair",
+     "id": "i29",
+     "name": "Short",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Role",
+     "id": "i2975",
+     "name": "Present in Flashbacks Only",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Subject of",
+     "id": "i3149",
+     "name": "Pre-Story Death",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Role",
+     "id": "i316",
+     "name": "Rival",
+     "spoiler": 2
+    },
+    {
+     "group_name": "Role",
+     "id": "i3362",
+     "name": "Retired",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Clothes",
+     "id": "i3378",
+     "name": "Loose Necktie",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Clothes",
+     "id": "i3414",
+     "name": "Formal Shirt",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Role",
+     "id": "i383",
+     "name": "Assassin",
+     "spoiler": 1
+    },
+    {
+     "group_name": "Hair",
+     "id": "i4",
+     "name": "Black",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Personality",
+     "id": "i441",
+     "name": "Altruistic",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Personality",
+     "id": "i468",
+     "name": "Cold-hearted",
+     "spoiler": 1
+    },
+    {
+     "group_name": "Personality",
+     "id": "i515",
+     "name": "Kind",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Body",
+     "id": "i55",
+     "name": "Slim",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Body",
+     "id": "i59",
+     "name": "Pale",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Clothes",
+     "id": "i66",
+     "name": "Trousers",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Role",
+     "id": "i679",
+     "name": "Non-blood-related Father",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Role",
+     "id": "i79",
+     "name": "Magician",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Subject of",
+     "id": "i819",
+     "name": "Curse",
+     "spoiler": 1
+    },
+    {
+     "group_name": "Hair",
+     "id": "i901",
+     "name": "Stubble",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Eyes",
+     "id": "i922",
+     "name": "Hosome",
+     "spoiler": 0
+    },
+    {
+     "group_name": "Personality",
+     "id": "i983",
+     "name": "Sly",
+     "spoiler": 2
+    },
+    {
+     "group_name": "Hair",
+     "id": "i997",
+     "name": "Spiky",
+     "spoiler": 0
+    }
+   ],
+   "vns": [
+    {
+     "id": "v11",
+     "role": "appears",
+     "spoiler": 0
+    },
+    {
+     "id": "v14554",
+     "role": "primary",
+     "spoiler": 0
+    }
+   ],
+   "waist": null,
+   "weight": 67
+  }
+ ]
+}

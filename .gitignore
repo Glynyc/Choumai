@@ -1,0 +1,13 @@
+node_modules/
+dist/
+target/
+src-tauri/target/
+dev-data/
+.npm-cache/
+.cargo-home/
+.claude/settings.local.json
+__pycache__/
+
+# Public export staging (npm run export:public) and personal patterns its leak scan uses
+.public-staging/
+.private-patterns

@@ -1,0 +1,12 @@
+{
+  "labels": [
+    { "id": 1, "private": false, "label": "Playing" },
+    { "id": 2, "private": false, "label": "Finished" },
+    { "id": 3, "private": false, "label": "Stalled" },
+    { "id": 4, "private": false, "label": "Dropped" },
+    { "id": 5, "private": false, "label": "Wishlist" },
+    { "id": 6, "private": false, "label": "Blacklist" },
+    { "id": 7, "private": false, "label": "Voted" },
+    { "id": 10, "private": true, "label": "Comfy" }
+  ]
+}

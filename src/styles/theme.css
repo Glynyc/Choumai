@@ -1,0 +1,218 @@
+:root {
+  --bg: #1b2333;
+  --bg-deep: #141a27;
+  --surface: #232d40;
+  --surface-2: #2b3750;
+  --text: #d7dce5;
+  --text-strong: #f1f4f8;
+  --muted: #8a96ab;
+  --accent: #6f8bb3;
+  --accent-strong: #8fb0db;
+  --border: rgba(255, 255, 255, 0.08);
+  --border-strong: rgba(255, 255, 255, 0.16);
+  --glass: rgba(27, 35, 51, 0.55);
+  --glass-strong: rgba(20, 26, 39, 0.72);
+  --glow: 0 10px 30px rgba(111, 139, 179, 0.28);
+  --radius: 10px;
+  --radius-lg: 16px;
+  --font: "Inter", "Noto Sans", "Noto Sans CJK JP", system-ui, sans-serif;
+  color-scheme: dark;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  height: 100%;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font);
+  font-size: 14px;
+  -webkit-font-smoothing: antialiased;
+}
+
+#app {
+  height: 100%;
+}
+
+button,
+input,
+select {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent-strong);
+  outline-offset: 2px;
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.12);
+  border-radius: 10px;
+  border: 2px solid transparent;
+  background-clip: padding-box;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+/* Shared control look */
+.ctl {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 34px;
+  padding: 0 12px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  transition: background 0.15s, border-color 0.15s;
+}
+.ctl:hover {
+  background: var(--surface-2);
+  border-color: var(--border-strong);
+}
+.ctl.active {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--text-strong);
+}
+.icon-btn {
+  display: inline-grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 8px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--muted);
+}
+.icon-btn:hover {
+  color: var(--text-strong);
+  background: rgba(255, 255, 255, 0.06);
+}
+
+/* Buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: 34px;
+  padding: 0 14px;
+  border-radius: 8px;
+  border: 1px solid var(--border-strong);
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--text);
+  font-weight: 600;
+  white-space: nowrap;
+  transition: background 0.15s, border-color 0.15s, filter 0.15s;
+}
+.btn:hover:not(:disabled) {
+  background: rgba(255, 255, 255, 0.11);
+}
+.btn:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+.btn.primary {
+  border-color: transparent;
+  background: var(--accent);
+  color: var(--text-strong);
+}
+.btn.primary:hover:not(:disabled) {
+  filter: brightness(1.1);
+  background: var(--accent);
+}
+.btn.danger {
+  background: #b5534f;
+  border-color: transparent;
+  color: #fff;
+}
+/* Stays red on hover, also as a primary (ConfirmDialog's destructive button). */
+.btn.danger:hover:not(:disabled) {
+  background: #b5534f;
+  filter: brightness(1.12);
+}
+.btn.danger-ghost {
+  color: #ff9e9a;
+}
+.btn.small {
+  height: 28px;
+  padding: 0 10px;
+  font-size: 12px;
+}
+
+/* Form fields */
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 14px;
+}
+.field > span {
+  color: var(--muted);
+  font-size: 12px;
+}
+.field input,
+.field textarea,
+.field select,
+.input {
+  width: 100%;
+  min-height: 36px;
+  padding: 8px 10px;
+  border-radius: 8px;
+  border: 1px solid var(--border-strong);
+  background: rgba(10, 14, 22, 0.45);
+  color: var(--text);
+  outline: none;
+}
+.field textarea {
+  resize: vertical;
+  min-height: 90px;
+  line-height: 1.5;
+}
+.field input:focus,
+.field textarea:focus,
+.field select:focus,
+.input:focus {
+  border-color: var(--accent);
+}
+.field .row {
+  display: flex;
+  gap: 8px;
+}
+.field .row input {
+  flex: 1;
+}
+.hint {
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.5;
+}
+.error-box {
+  margin: 0 0 12px;
+  padding: 10px 12px;
+  border-radius: 8px;
+  background: rgba(220, 80, 80, 0.15);
+  color: #ffb4b4;
+}
+.mono {
+  font-family: ui-monospace, "JetBrains Mono", "Noto Sans Mono", monospace;
+  font-size: 12px;
+}

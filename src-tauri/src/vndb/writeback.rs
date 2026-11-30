@@ -1,0 +1,423 @@
+//! VNDB write-back (Phase 3c). Off by default; needs the `listwrite` permission.
+//!
+//! Every write is **planned** first: a local edit (already saved) becomes exact requests
+//! (`PATCH /ulist/<vid>`, `PATCH`/`DELETE /rlist/<rid>`) with a readable summary. The
+//! frontend shows them in a confirmation dialog; only the IDs of planned writes can be
+//! sent, each exactly once, so nothing reaches VNDB that the user didn't see and confirm.
+//! Failed writes go to `vndb_outbox` (Retry plans them again, which asks again; Discard).
+//! Local data is never rolled back.
+
+use std::collections::{BTreeSet, HashMap};
+use std::sync::Mutex;
+
+use rusqlite::{params, Connection, OptionalExtension};
+use serde::{Deserialize, Serialize};
+use serde_json::{json, Map, Value};
+
+use super::client::{Client, Method, Transport};
+use super::sync::status_name;
+use crate::db::{games, labels::VOTED_VNDB_ID};
+use crate::error::{AppError, AppResult};
+use crate::secrets::Token;
+
+/// A local edit that may be written back.
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+#[serde(tag = "kind", rename_all = "camelCase", rename_all_fields = "camelCase")]
+pub enum Change {
+    Vote { game_id: i64, vote: Option<i64> },
+    Started { game_id: i64, date: Option<String> },
+    Finished { game_id: i64, date: Option<String> },
+    /// Local label names added / removed; only VNDB-linked labels are sent ("Voted" never).
+    Labels { game_id: i64, added: Vec<String>, removed: Vec<String> },
+    /// rlist status (0–4), or None = remove the release from my list.
+    Release { release_id: String, status: Option<i64> },
+}
+
+#[derive(Debug, Clone, PartialEq, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct PlannedWrite {
+    /// One-time ID: `send` accepts only these.
+    pub id: String,
+    /// "PATCH" | "DELETE"
+    pub method: String,
+    pub path: String,
+    /// The exact JSON body (null for DELETE).
+    pub body: Value,
+    /// What changes, in words, one line per field.
+    pub summary: Vec<String>,
+    /// Set when this is a retry of an outbox entry.
+    pub outbox_id: Option<i64>,
+}
+
+fn method_of(m: &str) -> AppResult<Method> {
+    match m {
+        "PATCH" => Ok(Method::Patch),
+        "DELETE" => Ok(Method::Delete),
+        _ => Err(AppError::msg(format!("Unsupported write method {m}"))),
+    }
+}
+
+fn score(v: Option<i64>) -> String {
+    match v {
+        None => "no score".into(),
+        Some(v) if v % 10 == 0 => format!("{}", v / 10),
+        Some(v) => format!("{:.1}", v as f64 / 10.0),
+    }
+}
+
+/// (vn, title, body, summary lines)
+type UlistDraft = (String, String, Map<String, Value>, Vec<String>);
+
+/// Builds the requests for these edits. Several edits of one VN become one PATCH.
+/// Games without a VNDB ID and edits with nothing to send are left out.
+pub fn plan(c: &Connection, changes: &[Change]) -> AppResult<Vec<PlannedWrite>> {
+    // vn → (title, body, summary lines), in first-seen order.
+    let mut ulist: Vec<UlistDraft> = vec![];
+    let mut out: Vec<PlannedWrite> = vec![];
+    fn entry(ulist: &mut Vec<UlistDraft>, vn: String, title: String) -> usize {
+        match ulist.iter().position(|(v, ..)| *v == vn) {
+            Some(i) => i,
+            None => {
+                ulist.push((vn, title, Map::new(), vec![]));
+                ulist.len() - 1
+            }
+        }
+    }
+    let game = |id: i64| -> AppResult<Option<(String, String)>> {
+        Ok(c.query_row("SELECT vndb_id, title FROM games WHERE id = ?1", [id], |r| Ok((r.get::<_, Option<String>>(0)?, r.get(1)?)))
+            .optional()?
+            .and_then(|(v, t)| v.map(|v| (v, t))))
+    };
+
+    for ch in changes {
+        match ch {
+            Change::Vote { game_id, vote } => {
+                let vote = games::valid_vote(*vote)?;
+                let Some((vn, title)) = game(*game_id)? else { continue };
+                let i = entry(&mut ulist, vn, title);
+                ulist[i].2.insert("vote".into(), json!(vote));
+                ulist[i].3.push(format!("My score: {}", score(vote)));
+            }
+            Change::Started { game_id, date } | Change::Finished { game_id, date } => {
+                let date = games::clean_date(date.as_deref())?;
+                let Some((vn, title)) = game(*game_id)? else { continue };
+                let (key, label) = if matches!(ch, Change::Started { .. }) { ("started", "Started") } else { ("finished", "Finished") };
+                let i = entry(&mut ulist, vn, title);
+                ulist[i].2.insert(key.into(), json!(date));
+                ulist[i].3.push(format!("{label}: {}", date.as_deref().unwrap_or("cleared")));
+            }
+            Change::Labels { game_id, added, removed } => {
+                let Some((vn, title)) = game(*game_id)? else { continue };
+                let map = |names: &[String]| -> AppResult<Vec<(i64, String)>> {
+                    let mut v = vec![];
+                    for n in names {
+                        let id: Option<Option<i64>> =
+                            c.query_row("SELECT vndb_label_id FROM labels WHERE name = ?1", [n], |r| r.get(0)).optional()?;
+                        if let Some(Some(id)) = id.filter(|i| *i != Some(VOTED_VNDB_ID)) {
+                            v.push((id, n.clone()));
+                        }
+                    }
+                    Ok(v)
+                };
+                let (set, unset) = (map(added)?, map(removed)?);
+                if set.is_empty() && unset.is_empty() {
+                    continue;
+                }
+                let i = entry(&mut ulist, vn, title);
+                let ids = |v: &[(i64, String)]| v.iter().map(|(i, _)| *i).collect::<BTreeSet<_>>();
+                if !set.is_empty() {
+                    ulist[i].2.insert("labels_set".into(), json!(ids(&set)));
+                    ulist[i].3.push(format!("Add labels: {}", set.iter().map(|(_, n)| n.as_str()).collect::<Vec<_>>().join(", ")));
+                }
+                if !unset.is_empty() {
+                    ulist[i].2.insert("labels_unset".into(), json!(ids(&unset)));
+                    ulist[i].3.push(format!("Remove labels: {}", unset.iter().map(|(_, n)| n.as_str()).collect::<Vec<_>>().join(", ")));
+                }
+            }
+            Change::Release { release_id, status } => {
+                if !release_id.starts_with('r') || !release_id[1..].chars().all(|c| c.is_ascii_digit()) || release_id.len() < 2 {
+                    return Err(AppError::msg(format!("Not a VNDB release ID: {release_id}")));
+                }
+                if status.is_some_and(|s| !(0..=4).contains(&s)) {
+                    return Err(AppError::msg("Invalid release status"));
+                }
+                let title: String = c
+                    .query_row("SELECT title FROM vndb_releases WHERE id = ?1", [release_id], |r| r.get(0))
+                    .unwrap_or_else(|_| release_id.clone());
+                let (method, body, line) = match status {
+                    Some(s) => ("PATCH", json!({ "status": s }), format!("“{title}”: {}", status_name(Some(*s)).unwrap_or_default())),
+                    None => ("DELETE", Value::Null, format!("“{title}”: remove from my list")),
+                };
+                out.push(PlannedWrite {
+                    id: String::new(),
+                    method: method.into(),
+                    path: format!("/rlist/{release_id}"),
+                    body,
+                    summary: vec![line],
+                    outbox_id: None,
+                });
+            }
+        }
+    }
+    let mut all: Vec<PlannedWrite> = ulist
+        .into_iter()
+        .filter(|(_, _, body, _)| !body.is_empty())
+        .map(|(vn, title, body, mut summary)| {
+            summary.insert(0, format!("“{title}” ({vn})"));
+            PlannedWrite { id: String::new(), method: "PATCH".into(), path: format!("/ulist/{vn}"), body: Value::Object(body), summary, outbox_id: None }
+        })
+        .collect();
+    all.extend(out);
+    Ok(all)
+}
+
+/// Planned writes waiting for the user's confirmation. `take` hands each out once.
+#[derive(Default)]
+pub struct Pending(Mutex<HashMap<String, PlannedWrite>>);
+
+impl Pending {
+    pub fn register(&self, mut writes: Vec<PlannedWrite>) -> Vec<PlannedWrite> {
+        let mut map = self.0.lock().unwrap_or_else(|e| e.into_inner());
+        for w in &mut writes {
+            w.id = uuid::Uuid::new_v4().to_string();
+            map.insert(w.id.clone(), w.clone());
+        }
+        writes
+    }
+
+    /// The confirmed writes; unknown or already-sent IDs are an error (nothing is sent).
+    pub fn take(&self, ids: &[String]) -> AppResult<Vec<PlannedWrite>> {
+        let mut map = self.0.lock().unwrap_or_else(|e| e.into_inner());
+        if let Some(bad) = ids.iter().find(|id| !map.contains_key(*id)) {
+            return Err(AppError::msg(format!("That change was already sent or cancelled ({bad}). Nothing was written.")));
+        }
+        Ok(ids.iter().filter_map(|id| map.remove(id)).collect())
+    }
+
+    /// The dialog was cancelled: forget these.
+    pub fn drop_ids(&self, ids: &[String]) {
+        let mut map = self.0.lock().unwrap_or_else(|e| e.into_inner());
+        for id in ids {
+            map.remove(id);
+        }
+    }
+}
+
+#[derive(Debug, Clone, PartialEq, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct SendResult {
+    pub id: String,
+    pub ok: bool,
+    pub error: Option<String>,
+    /// Where the failed write went.
+    pub outbox_id: Option<i64>,
+}
+
+/// After a successful write, the local entry matches VNDB.
+fn mark_synced(c: &Connection, path: &str, now: &str) -> AppResult<()> {
+    if let Some(vn) = path.strip_prefix("/ulist/") {
+        c.execute("UPDATE games SET vndb_synced_at = ?2 WHERE vndb_id = ?1", params![vn, now])?;
+    } else if let Some(rid) = path.strip_prefix("/rlist/") {
+        c.execute("UPDATE release_ownership SET vndb_synced_at = ?2 WHERE release_id = ?1", params![rid, now])?;
+    }
+    Ok(())
+}
+
+pub fn record_failure(c: &Connection, w: &PlannedWrite, error: &str, now: &str) -> AppResult<i64> {
+    let description = w.summary.join("\n");
+    let body = w.body.to_string();
+    match w.outbox_id {
+        Some(id) if c.execute("UPDATE vndb_outbox SET last_error = ?2 WHERE id = ?1", params![id, error])? > 0 => Ok(id),
+        _ => {
+            c.execute(
+                "INSERT INTO vndb_outbox (method, path, body_json, description, created_at, last_error) VALUES (?1, ?2, ?3, ?4, ?5, ?6)",
+                params![w.method, w.path, body, description, now, error],
+            )?;
+            Ok(c.last_insert_rowid())
+        }
+    }
+}
+
+/// Sends confirmed writes one by one. A failure doesn't stop the others; it goes to the outbox.
+pub async fn send<T: Transport>(
+    client: &Client<T>,
+    db: &crate::db::Db,
+    token: &Token,
+    writes: Vec<PlannedWrite>,
+    now: &str,
+) -> AppResult<Vec<SendResult>> {
+    let mut out = vec![];
+    for w in writes {
+        let body = (!w.body.is_null()).then_some(&w.body);
+        let res = client.request_auth(method_of(&w.method)?, &w.path, body, token).await;
+        match res {
+            Ok(_) => {
+                db.with(|c| {
+                    mark_synced(c, &w.path, now)?;
+                    if let Some(id) = w.outbox_id {
+                        c.execute("DELETE FROM vndb_outbox WHERE id = ?1", [id])?;
+                    }
+                    Ok(())
+                })?;
+                out.push(SendResult { id: w.id, ok: true, error: None, outbox_id: None });
+            }
+            Err(AppError::Cancelled) => return Err(AppError::Cancelled),
+            Err(e) => {
+                let msg = e.to_string();
+                let oid = db.with(|c| record_failure(c, &w, &msg, now))?;
+                out.push(SendResult { id: w.id, ok: false, error: Some(msg), outbox_id: Some(oid) });
+            }
+        }
+    }
+    Ok(out)
+}
+
+#[derive(Debug, Clone, PartialEq, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct OutboxItem {
+    pub id: i64,
+    pub method: String,
+    pub path: String,
+    pub body: Value,
+    pub summary: Vec<String>,
+    pub created_at: String,
+    pub last_error: Option<String>,
+}
+
+pub fn outbox(c: &Connection) -> AppResult<Vec<OutboxItem>> {
+    let mut stmt = c.prepare("SELECT id, method, path, body_json, description, created_at, last_error FROM vndb_outbox ORDER BY id")?;
+    let rows = stmt.query_map([], |r| {
+        let body: String = r.get(3)?;
+        let desc: String = r.get(4)?;
+        Ok(OutboxItem {
+            id: r.get(0)?,
+            method: r.get(1)?,
+            path: r.get(2)?,
+            body: serde_json::from_str(&body).unwrap_or(Value::Null),
+            summary: desc.lines().map(String::from).collect(),
+            created_at: r.get(5)?,
+            last_error: r.get(6)?,
+        })
+    })?;
+    Ok(rows.collect::<Result<_, _>>()?)
+}
+
+/// An outbox entry as a write to confirm again.
+pub fn plan_retry(c: &Connection, id: i64) -> AppResult<PlannedWrite> {
+    let item = outbox(c)?.into_iter().find(|o| o.id == id).ok_or_else(|| AppError::msg("That outbox entry no longer exists"))?;
+    method_of(&item.method)?;
+    Ok(PlannedWrite { id: String::new(), method: item.method, path: item.path, body: item.body, summary: item.summary, outbox_id: Some(item.id) })
+}
+
+pub fn discard(c: &Connection, id: i64) -> AppResult<()> {
+    c.execute("DELETE FROM vndb_outbox WHERE id = ?1", [id])?;
+    Ok(())
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use crate::db::Db;
+    use crate::vndb::client::tests::Fake;
+    use crate::vndb::client::Response;
+
+    fn setup(c: &Connection) -> i64 {
+        let g = games::create(c, "Lanterns", None).unwrap();
+        c.execute("UPDATE games SET vndb_id = 'v17' WHERE id = ?1", [g]).unwrap();
+        for (name, id) in [("Playing", Some(1)), ("Finished", Some(2)), ("Voted", Some(7)), ("Comfy", Some(10)), ("Local only", None)] {
+            c.execute("INSERT INTO labels (name, vndb_label_id) VALUES (?1, ?2)", params![name, id]).unwrap();
+        }
+        c.execute("INSERT INTO vndb_releases (id, title, raw_json, fetched_at) VALUES ('r5', 'Lanterns EN', '{}', 'x')", []).unwrap();
+        g
+    }
+
+    fn s(v: &[&str]) -> Vec<String> {
+        v.iter().map(|x| x.to_string()).collect()
+    }
+
+    #[test]
+    fn plans_exact_patch_bodies() {
+        let db = Db::open_in_memory();
+        db.with(|c| {
+            let g = setup(c);
+            let unmatched = games::create(c, "Local", None)?;
+            let p = plan(
+                c,
+                &[
+                    Change::Vote { game_id: g, vote: Some(75) },
+                    Change::Labels { game_id: g, added: s(&["Finished", "Voted", "Local only"]), removed: s(&["Playing", "Comfy"]) },
+                    Change::Finished { game_id: g, date: Some("2025-04-10".into()) },
+                    Change::Started { game_id: g, date: None },
+                    Change::Vote { game_id: unmatched, vote: Some(80) },
+                    Change::Release { release_id: "r5".into(), status: Some(2) },
+                    Change::Release { release_id: "r6".into(), status: None },
+                ],
+            )?;
+            assert_eq!(p.len(), 3, "one PATCH per VN, one per release; the unmatched game is skipped");
+            assert_eq!((p[0].method.as_str(), p[0].path.as_str()), ("PATCH", "/ulist/v17"));
+            assert_eq!(
+                p[0].body,
+                json!({ "vote": 75, "labels_set": [2], "labels_unset": [1, 10], "finished": "2025-04-10", "started": null }),
+                "Voted and local-only labels are never sent"
+            );
+            assert_eq!(p[0].summary[0], "“Lanterns” (v17)");
+            assert!(p[0].summary.contains(&"My score: 7.5".to_string()));
+            assert!(p[0].summary.contains(&"Started: cleared".to_string()));
+            assert_eq!((p[1].method.as_str(), p[1].path.as_str(), &p[1].body), ("PATCH", "/rlist/r5", &json!({ "status": 2 })));
+            assert_eq!(p[1].summary, ["“Lanterns EN”: Obtained"]);
+            assert_eq!((p[2].method.as_str(), p[2].path.as_str(), &p[2].body), ("DELETE", "/rlist/r6", &Value::Null));
+
+            assert!(plan(c, &[Change::Labels { game_id: g, added: s(&["Voted"]), removed: vec![] }])?.is_empty(), "nothing to send");
+            assert!(plan(c, &[Change::Vote { game_id: g, vote: Some(5) }]).is_err());
+            assert!(plan(c, &[Change::Release { release_id: "v1".into(), status: Some(2) }]).is_err());
+            Ok(())
+        })
+        .unwrap();
+    }
+
+    #[test]
+    fn only_confirmed_planned_writes_can_be_sent_once() {
+        let pending = Pending::default();
+        let w = PlannedWrite { id: String::new(), method: "PATCH".into(), path: "/ulist/v1".into(), body: json!({"vote": 80}), summary: vec![], outbox_id: None };
+        let reg = pending.register(vec![w.clone(), w]);
+        assert!(pending.take(&["made-up".into()]).is_err(), "an ID that wasn't planned sends nothing");
+        let ids = vec![reg[0].id.clone()];
+        assert_eq!(pending.take(&ids).unwrap().len(), 1);
+        assert!(pending.take(&ids).is_err(), "a write can't be sent twice");
+        pending.drop_ids(&[reg[1].id.clone()]);
+        assert!(pending.take(&[reg[1].id.clone()]).is_err(), "cancelled writes are gone");
+    }
+
+    #[tokio::test(start_paused = true)]
+    async fn failed_writes_go_to_the_outbox_and_successes_mark_synced() {
+        let db = Db::open_in_memory();
+        let g = db.with(|c| Ok(setup(c))).unwrap();
+        let token = Token::parse("abcd-efghi-jklmn-opqr-stuvw-xyz12-3456").unwrap();
+        let writes = db.with(|c| plan(c, &[Change::Vote { game_id: g, vote: Some(90) }, Change::Release { release_id: "r5".into(), status: Some(1) }])).unwrap();
+        let client = Client::new(Fake::new(vec![
+            Response { status: 204, retry_after: None, body: String::new() },
+            Response { status: 400, retry_after: None, body: "Invalid release".into() },
+        ]));
+        let res = send(&client, &db, &token, writes, "2025-07-01T00:00:00Z").await.unwrap();
+        assert!(res[0].ok && !res[1].ok);
+        assert_eq!(client.transport_authed(), [true, true], "writes are authenticated");
+        let reqs = client.transport_requests();
+        assert_eq!((reqs[0].0.as_str(), &reqs[0].1), ("/ulist/v17", &json!({ "vote": 90 })));
+        let synced: Option<String> = db.with(|c| Ok(c.query_row("SELECT vndb_synced_at FROM games WHERE id = ?1", [g], |r| r.get(0))?)).unwrap();
+        assert_eq!(synced.as_deref(), Some("2025-07-01T00:00:00Z"));
+
+        let ob = db.with(|c| outbox(c)).unwrap();
+        assert_eq!(ob.len(), 1);
+        assert_eq!((ob[0].path.as_str(), &ob[0].body), ("/rlist/r5", &json!({ "status": 1 })));
+        assert!(ob[0].last_error.as_deref().unwrap().contains("Invalid release"));
+
+        // Retry plans it again (to confirm again); success removes it from the outbox.
+        let retry = db.with(|c| plan_retry(c, ob[0].id)).unwrap();
+        assert_eq!(retry.outbox_id, Some(ob[0].id));
+        let client = Client::new(Fake::new(vec![Response { status: 204, retry_after: None, body: String::new() }]));
+        let res = send(&client, &db, &token, vec![retry], "2025-07-02T00:00:00Z").await.unwrap();
+        assert!(res[0].ok);
+        assert!(db.with(|c| outbox(c)).unwrap().is_empty());
+        db.with(|c| discard(c, 999)).unwrap();
+    }
+}

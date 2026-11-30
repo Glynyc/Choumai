@@ -1,0 +1,45 @@
+import { mount } from "svelte";
+import "./styles/theme.css";
+import App from "./App.svelte";
+
+// Dev only: the Tauri window has no reload shortcut of its own. F5 / Ctrl+R / Ctrl+Shift+R
+// reload the page (the dev server sends no-store, so a reload always refetches everything).
+if (import.meta.env.DEV) {
+  window.addEventListener(
+    "keydown",
+    (e) => {
+      if (e.key === "F5" || ((e.ctrlKey || e.metaKey) && !e.altKey && e.key.toLowerCase() === "r")) {
+        e.preventDefault();
+        location.reload();
+      }
+    },
+    { capture: true },
+  );
+}
+
+async function start() {
+  // Dev only: `?mock` swaps the Rust backend for demo data so the UI runs in a
+  // plain browser (see src/dev/mock-backend.ts). Stripped from production builds.
+  if (import.meta.env.DEV && new URLSearchParams(location.search).has("mock")) {
+    const { installMockBackend } = await import("./dev/mock-backend");
+    installMockBackend();
+    const check = await import("./dev/layout-check");
+    // Called by scripts/grid_probe.py (check:grid, scenario "modal").
+    (window as unknown as Record<string, unknown>).__choumaiCheckModal =
+      check.checkModalLayout;
+    const params = new URLSearchParams(location.search);
+    // `&hold=<ms>` (and `&layoutcheck`): a slow image (dev server only, see vite.config.ts) keeps
+    // the load event pending so `firefox --headless --screenshot` captures async UI too.
+    const hold = params.has("layoutcheck") ? 2500 : Number(params.get("hold")) || 0;
+    if (hold) {
+      const img = new Image();
+      img.src = `/__dev/hold?ms=${hold}`;
+      img.hidden = true;
+      document.body.append(img);
+    }
+    if (params.has("layoutcheck")) setTimeout(() => check.showModalLayoutCheck(), 0);
+  }
+  mount(App, { target: document.getElementById("app")! });
+}
+
+start();

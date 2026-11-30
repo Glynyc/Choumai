@@ -1,0 +1,186 @@
+{
+ "more": false,
+ "results": [
+  {
+   "aliases": [
+    {
+     "aid": 1,
+     "ismain": true,
+     "latin": "Urobuchi Gen",
+     "name": "虚淵 玄"
+    }
+   ],
+   "description": "Placeholder staff description for tests (s1). See [url=/s1]VNDB[/url].",
+   "extlinks": [
+    {
+     "label": "Wikipedia (en)",
+     "name": "enwiki",
+     "url": "https://en.wikipedia.org/wiki/Gen_Urobuchi"
+    },
+    {
+     "label": "Wikipedia (ja)",
+     "name": "jawiki",
+     "url": "https://ja.wikipedia.org/wiki/虚淵玄"
+    },
+    {
+     "label": "Wikidata",
+     "name": "wikidata",
+     "url": "https://www.wikidata.org/wiki/Q50038"
+    },
+    {
+     "label": "Xitter",
+     "name": "twitter",
+     "url": "https://x.com/Butch_Gen"
+    },
+    {
+     "label": "AniDB",
+     "name": "anidb",
+     "url": "https://anidb.net/cr2442"
+    },
+    {
+     "label": "MusicBrainz",
+     "name": "musicbrainz_artist",
+     "url": "https://musicbrainz.org/artist/714d006c-a1a8-4816-a13a-72470295cc5e"
+    },
+    {
+     "label": "VGMdb",
+     "name": "vgmdb_artist",
+     "url": "https://vgmdb.net/artist/24341"
+    },
+    {
+     "label": "ErogameScape",
+     "name": "egs_creator",
+     "url": "https://erogamescape.dyndns.org/~ap2/ero/toukei_kaiseki/creater.php?creater=452"
+    }
+   ],
+   "gender": "m",
+   "id": "s1",
+   "lang": "ja",
+   "name": "Urobuchi Gen",
+   "original": "虚淵 玄"
+  },
+  {
+   "aliases": [
+    {
+     "aid": 2,
+     "ismain": false,
+     "latin": "Nasu Kinoko",
+     "name": "奈須 きのこ"
+    },
+    {
+     "aid": 58480,
+     "ismain": true,
+     "latin": "Nasu Kunihiro",
+     "name": "奈須 國広"
+    },
+    {
+     "aid": 58481,
+     "ismain": false,
+     "latin": "Nasu Kunihiro",
+     "name": "那須 邦宏"
+    }
+   ],
+   "description": "Placeholder staff description for tests (s2). See [url=/s2]VNDB[/url].",
+   "extlinks": [],
+   "gender": "m",
+   "id": "s2",
+   "lang": "ja",
+   "name": "Nasu Kinoko",
+   "original": "奈須 きのこ"
+  },
+  {
+   "aliases": [
+    {
+     "aid": 2,
+     "ismain": false,
+     "latin": "Nasu Kinoko",
+     "name": "奈須 きのこ"
+    },
+    {
+     "aid": 58480,
+     "ismain": true,
+     "latin": "Nasu Kunihiro",
+     "name": "奈須 國広"
+    },
+    {
+     "aid": 58481,
+     "ismain": false,
+     "latin": "Nasu Kunihiro",
+     "name": "那須 邦宏"
+    }
+   ],
+   "description": "Placeholder staff description for tests (s2). See [url=/s2]VNDB[/url].",
+   "extlinks": [],
+   "gender": "m",
+   "id": "s2",
+   "lang": "ja",
+   "name": "Nasu Kunihiro",
+   "original": "奈須 國広"
+  },
+  {
+   "aliases": [
+    {
+     "aid": 2,
+     "ismain": false,
+     "latin": "Nasu Kinoko",
+     "name": "奈須 きのこ"
+    },
+    {
+     "aid": 58480,
+     "ismain": true,
+     "latin": "Nasu Kunihiro",
+     "name": "奈須 國広"
+    },
+    {
+     "aid": 58481,
+     "ismain": false,
+     "latin": "Nasu Kunihiro",
+     "name": "那須 邦宏"
+    }
+   ],
+   "description": "Placeholder staff description for tests (s2). See [url=/s2]VNDB[/url].",
+   "extlinks": [
+    {
+     "label": "Wikipedia (en)",
+     "name": "enwiki",
+     "url": "https://en.wikipedia.org/wiki/Kinoko_Nasu"
+    },
+    {
+     "label": "Wikipedia (ja)",
+     "name": "jawiki",
+     "url": "https://ja.wikipedia.org/wiki/奈須きのこ"
+    },
+    {
+     "label": "Wikidata",
+     "name": "wikidata",
+     "url": "https://www.wikidata.org/wiki/Q1072659"
+    },
+    {
+     "label": "AniDB",
+     "name": "anidb",
+     "url": "https://anidb.net/cr2174"
+    },
+    {
+     "label": "VGMdb",
+     "name": "vgmdb_artist",
+     "url": "https://vgmdb.net/artist/17109"
+    },
+    {
+     "label": "MobyGames",
+     "name": "mobygames",
+     "url": "https://www.mobygames.com/person/828290"
+    },
+    {
+     "label": "ErogameScape",
+     "name": "egs_creator",
+     "url": "https://erogamescape.dyndns.org/~ap2/ero/toukei_kaiseki/creater.php?creater=466"
+    }
+   ],
+   "gender": "m",
+   "id": "s2",
+   "lang": "ja",
+   "name": "Nasu Kunihiro",
+   "original": "那須 邦宏"
+  }
+ ]
+}

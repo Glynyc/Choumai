@@ -1,0 +1,5275 @@
+{
+ "more": false,
+ "results": [
+  {
+   "alttitle": null,
+   "description": "Placeholder description for tests (v11). The real text is on [url=/v11]VNDB[/url].\nSecond paragraph with [spoiler]a spoiler[/spoiler].",
+   "developers": [
+    {
+     "id": "p6",
+     "name": "TYPE-MOON",
+     "original": null
+    }
+   ],
+   "extlinks": [
+    {
+     "label": "Wikipedia (en)",
+     "name": "enwiki",
+     "url": "https://en.wikipedia.org/wiki/Fate/Stay_Night"
+    },
+    {
+     "label": "Wikipedia (ja)",
+     "name": "jawiki",
+     "url": "https://ja.wikipedia.org/wiki/Fate/stay_night"
+    },
+    {
+     "label": "Wikidata",
+     "name": "wikidata",
+     "url": "https://www.wikidata.org/wiki/Q857823"
+    },
+    {
+     "label": "MobyGames",
+     "name": "mobygames_game",
+     "url": "https://www.mobygames.com/game/54234/"
+    },
+    {
+     "label": "GameFAQs",
+     "name": "gamefaqs_game",
+     "url": "https://gamefaqs.gamespot.com/-/921327-"
+    },
+    {
+     "label": "GameFAQs",
+     "name": "gamefaqs_game",
+     "url": "https://gamefaqs.gamespot.com/-/268032-"
+    },
+    {
+     "label": "GameFAQs",
+     "name": "gamefaqs_game",
+     "url": "https://gamefaqs.gamespot.com/-/931605-"
+    },
+    {
+     "label": "GameFAQs",
+     "name": "gamefaqs_game",
+     "url": "https://gamefaqs.gamespot.com/-/676620-"
+    },
+    {
+     "label": "GameFAQs",
+     "name": "gamefaqs_game",
+     "url": "https://gamefaqs.gamespot.com/-/782035-"
+    },
+    {
+     "label": "VGMdb",
+     "name": "vgmdb_product",
+     "url": "https://vgmdb.net/product/1503"
+    },
+    {
+     "label": "HowLongToBeat",
+     "name": "howlongtobeat",
+     "url": "http://howlongtobeat.com/game.php?id=3416"
+    },
+    {
+     "label": "IGDB",
+     "name": "igdb_game",
+     "url": "https://www.igdb.com/games/fate-slash-stay-night"
+    },
+    {
+     "label": "IGDB",
+     "name": "igdb_game",
+     "url": "https://www.igdb.com/games/fate-slash-stay-night-realta-nua-fate"
+    },
+    {
+     "label": "IGDB",
+     "name": "igdb_game",
+     "url": "https://www.igdb.com/games/fate-slash-stay-night-realta-nua-unlimited-blade-works"
+    },
+    {
+     "label": "IGDB",
+     "name": "igdb_game",
+     "url": "https://www.igdb.com/games/fate-slash-stay-night-realta-nua-heavens-feel"
+    },
+    {
+     "label": "PCGamingWiki",
+     "name": "pcgamingwiki",
+     "url": "https://www.pcgamingwiki.com/wiki/Fate/stay_night"
+    },
+    {
+     "label": "PCGamingWiki",
+     "name": "pcgamingwiki",
+     "url": "https://www.pcgamingwiki.com/wiki/Fate/stay_night_(Realta_Nua)"
+    },
+    {
+     "label": "PCGamingWiki",
+     "name": "pcgamingwiki",
+     "url": "https://www.pcgamingwiki.com/wiki/Fate/Stay_Night"
+    },
+    {
+     "label": "PCGamingWiki",
+     "name": "pcgamingwiki",
+     "url": "https://www.pcgamingwiki.com/wiki/Fate/Stay_Night_(Realta_Nua)"
+    },
+    {
+     "label": "Lutris",
+     "name": "lutris",
+     "url": "https://lutris.net/games/fatestay-night"
+    },
+    {
+     "label": "Wine AppDB",
+     "name": "wine",
+     "url": "https://appdb.winehq.org/appview.php?iAppId=4994"
+    }
+   ],
+   "id": "v11",
+   "image": {
+    "dims": [
+     600,
+     900
+    ],
+    "id": "cv89071",
+    "sexual": 0,
+    "url": "https://t.vndb.org/cv/71/89071.jpg",
+    "violence": 0
+   },
+   "length": 5,
+   "length_minutes": 5348,
+   "olang": "ja",
+   "rating": 86.3,
+   "released": "2004-01-30",
+   "staff": [
+    {
+     "id": "s45064",
+     "name": "Aikura Chihiro",
+     "note": "Card illustrations, assistant artist (special help)",
+     "original": "逢倉 千尋",
+     "role": "art"
+    },
+    {
+     "id": "s39341",
+     "name": "Aotsuki Takao",
+     "note": "Graphics",
+     "original": "蒼月 誉雄",
+     "role": "staff"
+    },
+    {
+     "id": "s22719",
+     "name": "BLACK",
+     "note": "Backgrounds",
+     "original": null,
+     "role": "art"
+    },
+    {
+     "id": "s22719",
+     "name": "BLACK",
+     "note": "Graphics, system graphics, scripting assistance",
+     "original": null,
+     "role": "staff"
+    },
+    {
+     "id": "s880",
+     "name": "Chino",
+     "note": "ED \"days\"",
+     "original": "CHINO",
+     "role": "songs"
+    },
+    {
+     "id": "s866",
+     "name": "Haga Keita",
+     "note": "Sound producer, OP/ED lyrics, SE",
+     "original": "芳賀 敬太",
+     "role": "staff"
+    },
+    {
+     "id": "s215",
+     "name": "Hoshizora Meteor",
+     "note": "Production assistant",
+     "original": "星空 めてお",
+     "role": "staff"
+    },
+    {
+     "id": "s5310",
+     "name": "James Harris",
+     "note": "BGM",
+     "original": null,
+     "role": "music"
+    },
+    {
+     "id": "s5310",
+     "name": "James Harris",
+     "note": "SE",
+     "original": null,
+     "role": "staff"
+    },
+    {
+     "id": "s4660",
+     "name": "Kaihou Norimitsu",
+     "note": "Special thanks",
+     "original": "海法 紀光",
+     "role": "staff"
+    },
+    {
+     "id": "s866",
+     "name": "KATE",
+     "note": "BGM",
+     "original": null,
+     "role": "music"
+    },
+    {
+     "id": "s34615",
+     "name": "Kiyobee",
+     "note": "Programming",
+     "original": "清兵衛",
+     "role": "staff"
+    },
+    {
+     "id": "s521",
+     "name": "Koyama Hirokazu",
+     "note": "Card illustrations, weapons, backgrounds, event backgrounds",
+     "original": "こやま ひろかず",
+     "role": "art"
+    },
+    {
+     "id": "s521",
+     "name": "Koyama Hirokazu",
+     "note": "Graphics supervision, design, graphics",
+     "original": "こやま ひろかず",
+     "role": "staff"
+    },
+    {
+     "id": "s884",
+     "name": "M.H.",
+     "note": "OP \"THIS ILLUSION\"",
+     "original": null,
+     "role": "songs"
+    },
+    {
+     "id": "s10642",
+     "name": "minori",
+     "note": "Backgrounds",
+     "original": null,
+     "role": "art"
+    },
+    {
+     "id": "s10786",
+     "name": "Miwa Kiyomune",
+     "note": "Gaelic translation",
+     "original": "三輪 清宗",
+     "role": "staff"
+    },
+    {
+     "id": "s39380",
+     "name": "Miyaki Tetsuichiro",
+     "note": "English translation",
+     "original": "宮木 哲一郎",
+     "role": "staff"
+    },
+    {
+     "id": "s6920",
+     "name": "Morii Shizuki",
+     "note": "Assistant artist (special help)",
+     "original": "森井 しづき",
+     "role": "art"
+    },
+    {
+     "id": "s39342",
+     "name": "MORIYA",
+     "note": "Graphics",
+     "original": null,
+     "role": "staff"
+    },
+    {
+     "id": "s715",
+     "name": "NamanikuATK",
+     "note": "Graphics (special help)",
+     "original": "なまにくATK",
+     "role": "staff"
+    },
+    {
+     "id": "s35633",
+     "name": "Narita Nobuya",
+     "note": "Special thanks",
+     "original": "なりた のぶや",
+     "role": "staff"
+    },
+    {
+     "id": "s2",
+     "name": "Nasu Kinoko",
+     "note": null,
+     "original": "奈須 きのこ",
+     "role": "scenario"
+    },
+    {
+     "id": "s2",
+     "name": "Nasu Kinoko",
+     "note": null,
+     "original": "奈須 きのこ",
+     "role": "director"
+    },
+    {
+     "id": "s2",
+     "name": "Nasu Kinoko",
+     "note": "Planning, original concept, composition, scripting assistance",
+     "original": "奈須 きのこ",
+     "role": "staff"
+    },
+    {
+     "id": "s721",
+     "name": "Nijiko",
+     "note": "Graphics (special help)",
+     "original": "にじこ",
+     "role": "staff"
+    },
+    {
+     "id": "s39344",
+     "name": "Nozaki Masakazu",
+     "note": "Backgrounds, event backgrounds",
+     "original": "野崎 正和",
+     "role": "art"
+    },
+    {
+     "id": "s871",
+     "name": "Number 201",
+     "note": "BGM, OP/ED",
+     "original": null,
+     "role": "music"
+    },
+    {
+     "id": "s34614",
+     "name": "OKSG",
+     "note": "Scripting assistance",
+     "original": null,
+     "role": "staff"
+    },
+    {
+     "id": "s7426",
+     "name": "Sakai Nobukazu",
+     "note": "Special thanks",
+     "original": "酒井 伸和",
+     "role": "staff"
+    },
+    {
+     "id": "s39340",
+     "name": "Sasaya Norio",
+     "note": "Scripting assistance",
+     "original": "笹谷 徳郎",
+     "role": "staff"
+    },
+    {
+     "id": "s39343",
+     "name": "Stingray Co.,Ltd.",
+     "note": "Backgrounds",
+     "original": "株式会社スティングレイ",
+     "role": "art"
+    },
+    {
+     "id": "s11989",
+     "name": "Sunagimo",
+     "note": "Graphics (special help)",
+     "original": "すなぎも",
+     "role": "staff"
+    },
+    {
+     "id": "s68",
+     "name": "Takeuchi Takashi",
+     "note": null,
+     "original": "武内 崇",
+     "role": "chardesign"
+    },
+    {
+     "id": "s68",
+     "name": "Takeuchi Takashi",
+     "note": null,
+     "original": "武内 崇",
+     "role": "art"
+    },
+    {
+     "id": "s68",
+     "name": "Takeuchi Takashi",
+     "note": "Planning, layouts",
+     "original": "武内 崇",
+     "role": "staff"
+    },
+    {
+     "id": "s68",
+     "name": "Takeuchi Tomotaka",
+     "note": "Producer, development management",
+     "original": "竹内 友崇",
+     "role": "staff"
+    },
+    {
+     "id": "s11965",
+     "name": "Tatsunoko Production",
+     "note": "OP animation",
+     "original": "株式会社タツノコプロ",
+     "role": "staff"
+    },
+    {
+     "id": "s39348",
+     "name": "Todaka Nokiwa",
+     "note": "Production assistant",
+     "original": "戸高 宇環",
+     "role": "staff"
+    },
+    {
+     "id": "s22717",
+     "name": "Tsukuri Monoji",
+     "note": "Scripting, staging",
+     "original": "つくりものじ",
+     "role": "staff"
+    },
+    {
+     "id": "s1",
+     "name": "Urobuchi Gen",
+     "note": "Special thanks",
+     "original": "虚淵 玄",
+     "role": "staff"
+    },
+    {
+     "id": "s39381",
+     "name": "Von Nanashi",
+     "note": "German translation",
+     "original": null,
+     "role": "staff"
+    },
+    {
+     "id": "s11964",
+     "name": "yoshiyuki",
+     "note": "Logo design",
+     "original": "夜死雪",
+     "role": "staff"
+    },
+    {
+     "id": "s28293",
+     "name": "anon__",
+     "note": "Distro",
+     "original": null,
+     "role": "staff"
+    },
+    {
+     "id": "s27826",
+     "name": "ArchDemon",
+     "note": "Beta testing, Proofing",
+     "original": null,
+     "role": "qa"
+    },
+    {
+     "id": "s27826",
+     "name": "ArchDemon",
+     "note": "Project leader, Script programming",
+     "original": null,
+     "role": "staff"
+    },
+    {
+     "id": "s27693",
+     "name": "Balcerzak",
+     "note": "Beta testing",
+     "original": null,
+     "role": "qa"
+    },
+    {
+     "id": "s28285",
+     "name": "Danj",
+     "note": "Proofing, Beta testing",
+     "original": null,
+     "role": "qa"
+    },
+    {
+     "id": "s28291",
+     "name": "furinkan",
+     "note": "Distro",
+     "original": null,
+     "role": "staff"
+    },
+    {
+     "id": "s28294",
+     "name": "hawthorneluke",
+     "note": "Special thanks",
+     "original": null,
+     "role": "staff"
+    },
+    {
+     "id": "s28288",
+     "name": "insani",
+     "note": "Tools programming",
+     "original": null,
+     "role": "staff"
+    },
+    {
+     "id": "s28289",
+     "name": "luny",
+     "note": "Beta testing",
+     "original": null,
+     "role": "qa"
+    },
+    {
+     "id": "s27656",
+     "name": "Message",
+     "note": "Release engineering",
+     "original": null,
+     "role": "staff"
+    },
+    {
+     "id": "s28292",
+     "name": "Misuzu",
+     "note": "Distro",
+     "original": null,
+     "role": "staff"
+    },
+    {
+     "id": "s28290",
+     "name": "Peorth",
+     "note": "Beta testing",
+     "original": null,
+     "role": "qa"
+    },
+    {
+     "id": "s28283",
+     "name": "phiber",
+     "note": "Script programming, Tools programming, Release engineering",
+     "original": null,
+     "role": "staff"
+    },
+    {
+     "id": "s27687",
+     "name": "puKKa",
+     "note": "Project leader, Image editing",
+     "original": null,
+     "role": "staff"
+    },
+    {
+     "id": "s28286",
+     "name": "QuAZ",
+     "note": "Proofing",
+     "original": null,
+     "role": "qa"
+    },
+    {
+     "id": "s28284",
+     "name": "replicated",
+     "note": "Proofing",
+     "original": null,
+     "role": "qa"
+    },
+    {
+     "id": "s28284",
+     "name": "replicated",
+     "note": "Tools programming, Distro",
+     "original": null,
+     "role": "staff"
+    },
+    {
+     "id": "s28287",
+     "name": "rubberchicken",
+     "note": "Proofing",
+     "original": null,
+     "role": "qa"
+    },
+    {
+     "id": "s27647",
+     "name": "Ryuusoul",
+     "note": "Proofing",
+     "original": null,
+     "role": "qa"
+    },
+    {
+     "id": "s27683",
+     "name": "sebasdoes",
+     "note": "Beta testing, Proofing",
+     "original": null,
+     "role": "qa"
+    },
+    {
+     "id": "s27683",
+     "name": "sebasdoes",
+     "note": "Distro",
+     "original": null,
+     "role": "staff"
+    },
+    {
+     "id": "s27648",
+     "name": "TakaJun",
+     "note": null,
+     "original": null,
+     "role": "translator"
+    },
+    {
+     "id": "s27648",
+     "name": "TakaJun",
+     "note": "Beta testing, Proofing",
+     "original": null,
+     "role": "qa"
+    },
+    {
+     "id": "s27648",
+     "name": "TakaJun",
+     "note": "Project leader",
+     "original": null,
+     "role": "staff"
+    },
+    {
+     "id": "s27657",
+     "name": "TheXev",
+     "note": "Special thanks",
+     "original": null,
+     "role": "staff"
+    },
+    {
+     "id": "s27646",
+     "name": "tjm",
+     "note": "Proofing",
+     "original": null,
+     "role": "qa"
+    },
+    {
+     "id": "s27646",
+     "name": "tjm",
+     "note": "Script programming, Tools programming,",
+     "original": null,
+     "role": "staff"
+    },
+    {
+     "id": "s881",
+     "name": "earthmind",
+     "note": "1st OP \"ARCADIA\", 2nd OP \"HORIZON\", 3rd OP \"Another Heaven\"",
+     "original": null,
+     "role": "songs"
+    },
+    {
+     "id": "s822",
+     "name": "Higashide Yuuichirou",
+     "note": "\"Tobitate!\": Caster and Rider routes",
+     "original": "東出 祐一郎",
+     "role": "scenario"
+    },
+    {
+     "id": "s215",
+     "name": "Hoshizora Meteor",
+     "note": "\"Tobitate!\"",
+     "original": "星空 めてお",
+     "role": "scenario"
+    },
+    {
+     "id": "s39345",
+     "name": "Oba Kosuke",
+     "note": "BGM arrangement",
+     "original": "オオバ コウスケ",
+     "role": "music"
+    },
+    {
+     "id": "s42072",
+     "name": "Rico",
+     "note": "Lyrics for all the OPS",
+     "original": null,
+     "role": "staff"
+    },
+    {
+     "id": "s873",
+     "name": "Saitou Shin'ya",
+     "note": "All of the PSV OPs",
+     "original": "齋藤 真也",
+     "role": "music"
+    },
+    {
+     "id": "s4",
+     "name": "Sakurai Hikaru",
+     "note": "\"Tobitate!\"",
+     "original": "桜井 光",
+     "role": "scenario"
+    },
+    {
+     "id": "s39347",
+     "name": "Sugiyama Daniel Yuuki",
+     "note": "BGM arrangement",
+     "original": "杉山 ダニエル 祐樹",
+     "role": "music"
+    },
+    {
+     "id": "s39346",
+     "name": "Tokisawa Nao",
+     "note": "BGM arrangement",
+     "original": "鴇沢 直",
+     "role": "music"
+    },
+    {
+     "id": "s12182",
+     "name": "ufotable",
+     "note": "Vita OP animation",
+     "original": "ユーフォーテーブル",
+     "role": "staff"
+    },
+    {
+     "id": "s1",
+     "name": "Urobuchi Gen",
+     "note": "\"Tobitate!\"",
+     "original": "虚淵 玄",
+     "role": "scenario"
+    },
+    {
+     "id": "s875",
+     "name": "Aramaki Youko",
+     "note": "OP \"Ougon no Kagayaki\" (as MAKI)",
+     "original": "荒牧 陽子",
+     "role": "songs"
+    },
+    {
+     "id": "s866",
+     "name": "Haga Keita",
+     "note": "Lyrics for all vocal songs",
+     "original": "芳賀 敬太",
+     "role": "staff"
+    },
+    {
+     "id": "s868",
+     "name": "hil",
+     "note": "BGM",
+     "original": null,
+     "role": "music"
+    },
+    {
+     "id": "s5310",
+     "name": "James Harris",
+     "note": "OP, ED arrangement",
+     "original": null,
+     "role": "music"
+    },
+    {
+     "id": "s866",
+     "name": "KATE",
+     "note": "Composition of all vocal songs",
+     "original": null,
+     "role": "music"
+    },
+    {
+     "id": "s883",
+     "name": "Kawai Eri",
+     "note": "INS \"Yume no Owari\"",
+     "original": "河井 英里",
+     "role": "songs"
+    },
+    {
+     "id": "s871",
+     "name": "Number 201",
+     "note": "INS arrangement",
+     "original": null,
+     "role": "music"
+    },
+    {
+     "id": "s45443",
+     "name": "Philipp Friedrïch Silcher",
+     "note": "Original composition of BGM \"Lorelei\"",
+     "original": null,
+     "role": "music"
+    },
+    {
+     "id": "s885",
+     "name": "rhu",
+     "note": "ED \"Link\"",
+     "original": "ルー",
+     "role": "songs"
+    },
+    {
+     "id": "s11879",
+     "name": "Shimokoshi",
+     "note": "Graphics",
+     "original": "下越",
+     "role": "staff"
+    },
+    {
+     "id": "s11965",
+     "name": "Tatsunoko Production",
+     "note": "PS2 OP animation",
+     "original": "株式会社タツノコプロ",
+     "role": "staff"
+    },
+    {
+     "id": "s38329",
+     "name": "anrp",
+     "note": "OP karaoke",
+     "original": null,
+     "role": "staff"
+    },
+    {
+     "id": "s27952",
+     "name": "Edward Keyes",
+     "note": null,
+     "original": null,
+     "role": "qa"
+    },
+    {
+     "id": "s27952",
+     "name": "Edward Keyes",
+     "note": "Image editing, programming",
+     "original": null,
+     "role": "staff"
+    },
+    {
+     "id": "s27953",
+     "name": "Lee Massi",
+     "note": null,
+     "original": null,
+     "role": "qa"
+    },
+    {
+     "id": "s27950",
+     "name": "Seung Park",
+     "note": null,
+     "original": null,
+     "role": "translator"
+    },
+    {
+     "id": "s27950",
+     "name": "Seung Park",
+     "note": "Lead",
+     "original": null,
+     "role": "qa"
+    },
+    {
+     "id": "s27950",
+     "name": "Seung Park",
+     "note": "Image editing, release engineering",
+     "original": null,
+     "role": "staff"
+    },
+    {
+     "id": "s28317",
+     "name": "Zalas",
+     "note": null,
+     "original": null,
+     "role": "qa"
+    },
+    {
+     "id": "s38952",
+     "name": "Alyinghood",
+     "note": "Programming",
+     "original": null,
+     "role": "staff"
+    },
+    {
+     "id": "s32887",
+     "name": "Belm",
+     "note": null,
+     "original": null,
+     "role": "qa"
+    },
+    {
+     "id": "s38953",
+     "name": "CoffeeKing",
+     "note": null,
+     "original": null,
+     "role": "qa"
+    },
+    {
+     "id": "s38955",
+     "name": "EconomyAuto",
+     "note": null,
+     "original": null,
+     "role": "qa"
+    },
+    {
+     "id": "s38950",
+     "name": "FBates",
+     "note": null,
+     "original": null,
+     "role": "translator"
+    },
+    {
+     "id": "s38954",
+     "name": "guilhermee",
+     "note": null,
+     "original": null,
+     "role": "qa"
+    },
+    {
+     "id": "s38951",
+     "name": "Hobusu",
+     "note": null,
+     "original": null,
+     "role": "editor"
+    },
+    {
+     "id": "s34590",
+     "name": "Quibi",
+     "note": "Programming",
+     "original": null,
+     "role": "staff"
+    },
+    {
+     "id": "s38956",
+     "name": "TARDISintheblue",
+     "note": null,
+     "original": null,
+     "role": "qa"
+    },
+    {
+     "id": "s38957",
+     "name": "Wryn",
+     "note": null,
+     "original": null,
+     "role": "qa"
+    },
+    {
+     "id": "s39378",
+     "name": "Aniplex, Inc.",
+     "note": "Business & sales management, publicity/promotion",
+     "original": "株式会社アニプレックス",
+     "role": "staff"
+    },
+    {
+     "id": "s39123",
+     "name": "fuzz, Inc.",
+     "note": "Project manager, programming, UI designer, assistant designer, testing",
+     "original": null,
+     "role": "staff"
+    },
+    {
+     "id": "s39349",
+     "name": "Ito Akiko",
+     "note": null,
+     "original": "伊藤 明子",
+     "role": "director"
+    },
+    {
+     "id": "s39353",
+     "name": "Kashitani Yoshiki",
+     "note": "Technical director",
+     "original": "柏谷 佳樹",
+     "role": "staff"
+    },
+    {
+     "id": "s34615",
+     "name": "Kiyobee",
+     "note": "Programming",
+     "original": "清兵衛",
+     "role": "staff"
+    },
+    {
+     "id": "s39350",
+     "name": "Ogino Keita",
+     "note": "Planning",
+     "original": "萩野 慶太",
+     "role": "staff"
+    },
+    {
+     "id": "s50932",
+     "name": "Shimada Hiroki",
+     "note": "Business & sales management",
+     "original": "島田 紘希",
+     "role": "staff"
+    },
+    {
+     "id": "s39351",
+     "name": "Urushinohara",
+     "note": "Scripting",
+     "original": "漆之原",
+     "role": "staff"
+    },
+    {
+     "id": "s39352",
+     "name": "WINFANWORKS",
+     "note": "UI Artist",
+     "original": null,
+     "role": "staff"
+    },
+    {
+     "id": "s39123",
+     "name": "fuzz, Inc.",
+     "note": "Software porting",
+     "original": null,
+     "role": "staff"
+    },
+    {
+     "id": "s39374",
+     "name": "Abigail Bing",
+     "note": "Lingustic QA",
+     "original": null,
+     "role": "qa"
+    },
+    {
+     "id": "s38935",
+     "name": "Albert Kao",
+     "note": "Localization",
+     "original": null,
+     "role": "staff"
+    },
+    {
+     "id": "s32449",
+     "name": "Alex Valles",
+     "note": "Localization",
+     "original": null,
+     "role": "staff"
+    },
+    {
+     "id": "s39356",
+     "name": "Aniplex of America, Inc.",
+     "note": null,
+     "original": null,
+     "role": "translator"
+    },
+    {
+     "id": "s38936",
+     "name": "Carl Custodio",
+     "note": "Localization",
+     "original": null,
+     "role": "staff"
+    },
+    {
+     "id": "s39366",
+     "name": "Cortney Galanos",
+     "note": "Lingustic QA",
+     "original": null,
+     "role": "qa"
+    },
+    {
+     "id": "s38941",
+     "name": "Curtis Lam",
+     "note": "Localization",
+     "original": null,
+     "role": "staff"
+    },
+    {
+     "id": "s26171",
+     "name": "Digital Hearts Co., Ltd.",
+     "note": null,
+     "original": "株式会社デジタルハーツ",
+     "role": "translator"
+    },
+    {
+     "id": "s26171",
+     "name": "Digital Hearts Co., Ltd.",
+     "note": "Linguistic QA",
+     "original": "株式会社デジタルハーツ",
+     "role": "qa"
+    },
+    {
+     "id": "s39368",
+     "name": "Irene Savi",
+     "note": "Lingustic QA",
+     "original": null,
+     "role": "qa"
+    },
+    {
+     "id": "s39364",
+     "name": "Ivan Mezhenin",
+     "note": "Lingustic QA",
+     "original": null,
+     "role": "qa"
+    },
+    {
+     "id": "s38937",
+     "name": "Jeremy Engleman",
+     "note": "Localization",
+     "original": null,
+     "role": "staff"
+    },
+    {
+     "id": "s39372",
+     "name": "Joel Lee",
+     "note": "Lingustic QA",
+     "original": null,
+     "role": "qa"
+    },
+    {
+     "id": "s39371",
+     "name": "Joe Ngyuyen",
+     "note": "Lingustic QA",
+     "original": null,
+     "role": "qa"
+    },
+    {
+     "id": "s39360",
+     "name": "Leela McMullen",
+     "note": "Localization",
+     "original": null,
+     "role": "staff"
+    },
+    {
+     "id": "s39358",
+     "name": "Marco Farinaccia",
+     "note": "Localization",
+     "original": null,
+     "role": "staff"
+    },
+    {
+     "id": "s39367",
+     "name": "Marki Li Diaz",
+     "note": "Lingustic QA",
+     "original": null,
+     "role": "qa"
+    },
+    {
+     "id": "s38938",
+     "name": "Michael Casamento",
+     "note": "Localization",
+     "original": null,
+     "role": "staff"
+    },
+    {
+     "id": "s38939",
+     "name": "Monica Chin",
+     "note": "Localization",
+     "original": null,
+     "role": "staff"
+    },
+    {
+     "id": "s39373",
+     "name": "Omoefe Igbinovia",
+     "note": "Lingustic QA",
+     "original": null,
+     "role": "qa"
+    },
+    {
+     "id": "s39369",
+     "name": "Rashad Samuels",
+     "note": "Lingustic QA",
+     "original": null,
+     "role": "qa"
+    },
+    {
+     "id": "s39370",
+     "name": "Robert Kei Talbot",
+     "note": "Lingustic QA",
+     "original": null,
+     "role": "qa"
+    },
+    {
+     "id": "s38945",
+     "name": "Ruka Nagashima",
+     "note": "Localization",
+     "original": null,
+     "role": "staff"
+    },
+    {
+     "id": "s39362",
+     "name": "Victor Hudelot",
+     "note": "Lingustic QA",
+     "original": null,
+     "role": "qa"
+    },
+    {
+     "id": "s39365",
+     "name": "Cui Shengyue",
+     "note": "Lingustic QA",
+     "original": null,
+     "role": "qa"
+    },
+    {
+     "id": "s26171",
+     "name": "Digital Hearts Co., Ltd.",
+     "note": null,
+     "original": "株式会社デジタルハーツ",
+     "role": "translator"
+    },
+    {
+     "id": "s26171",
+     "name": "Digital Hearts Co., Ltd.",
+     "note": "Lingustic QA",
+     "original": "株式会社デジタルハーツ",
+     "role": "qa"
+    },
+    {
+     "id": "s39375",
+     "name": "Gu Wanling",
+     "note": "Lingustic QA",
+     "original": null,
+     "role": "qa"
+    },
+    {
+     "id": "s39354",
+     "name": "Kate Zhu",
+     "note": "Localization",
+     "original": "朱侍",
+     "role": "staff"
+    },
+    {
+     "id": "s38942",
+     "name": "Leeds Translation Co.Ltd",
+     "note": null,
+     "original": "上海丽思翻译服务有限公司",
+     "role": "translator"
+    },
+    {
+     "id": "s39359",
+     "name": "LI DUODUO",
+     "note": "Localization",
+     "original": null,
+     "role": "staff"
+    },
+    {
+     "id": "s39355",
+     "name": "Wu Haoning",
+     "note": "Localization",
+     "original": null,
+     "role": "staff"
+    },
+    {
+     "id": "s39357",
+     "name": "Yang Chenghao",
+     "note": "Localization",
+     "original": null,
+     "role": "staff"
+    },
+    {
+     "id": "s39377",
+     "name": "Yang Yueqi",
+     "note": "Lingustic QA",
+     "original": null,
+     "role": "qa"
+    },
+    {
+     "id": "s39363",
+     "name": "Yang Yuju",
+     "note": "Lingustic QA",
+     "original": null,
+     "role": "qa"
+    },
+    {
+     "id": "s39376",
+     "name": "Zhu Yiruo",
+     "note": "Lingustic QA",
+     "original": null,
+     "role": "qa"
+    },
+    {
+     "id": "s38952",
+     "name": "Alyinghood",
+     "note": "Additional programming",
+     "original": null,
+     "role": "staff"
+    },
+    {
+     "id": "s44346",
+     "name": "Annonymous",
+     "note": "First H decensor patch",
+     "original": null,
+     "role": "staff"
+    },
+    {
+     "id": "s44329",
+     "name": "Anonamous",
+     "note": "Additional programming",
+     "original": null,
+     "role": "staff"
+    },
+    {
+     "id": "s44348",
+     "name": "Belldandy100",
+     "note": "Second H decensor patch",
+     "original": null,
+     "role": "staff"
+    },
+    {
+     "id": "s44345",
+     "name": "bishopcruz",
+     "note": "First H decensor patch",
+     "original": null,
+     "role": "staff"
+    },
+    {
+     "id": "s44349",
+     "name": "Bohemian Waxwing",
+     "note": "Image editing",
+     "original": null,
+     "role": "staff"
+    },
+    {
+     "id": "s44339",
+     "name": "Commander Rase",
+     "note": "Beta testing",
+     "original": null,
+     "role": "qa"
+    },
+    {
+     "id": "s44337",
+     "name": "Dallas Hickan",
+     "note": "Additional image editing",
+     "original": null,
+     "role": "staff"
+    },
+    {
+     "id": "s44338",
+     "name": "GameCreater32",
+     "note": "Custom voice replay icons, supplemental tools",
+     "original": null,
+     "role": "staff"
+    },
+    {
+     "id": "s44347",
+     "name": "Himeros",
+     "note": "Second H decensor patch",
+     "original": null,
+     "role": "staff"
+    },
+    {
+     "id": "s44328",
+     "name": "Hintay",
+     "note": "Additional programming",
+     "original": null,
+     "role": "staff"
+    },
+    {
+     "id": "s44334",
+     "name": "Hyarion",
+     "note": "Initial translation of Fate H alts",
+     "original": null,
+     "role": "translator"
+    },
+    {
+     "id": "s44341",
+     "name": "Inuhanyou",
+     "note": "Beta testing",
+     "original": null,
+     "role": "qa"
+    },
+    {
+     "id": "s34610",
+     "name": "Jacktheinfinite101",
+     "note": "Lead",
+     "original": null,
+     "role": "editor"
+    },
+    {
+     "id": "s34610",
+     "name": "Jacktheinfinite101",
+     "note": "Project lead, programming, image editing",
+     "original": null,
+     "role": "staff"
+    },
+    {
+     "id": "s44327",
+     "name": "Kotonoha",
+     "note": "Lead",
+     "original": null,
+     "role": "translator"
+    },
+    {
+     "id": "s44327",
+     "name": "Kotonoha",
+     "note": null,
+     "original": null,
+     "role": "editor"
+    },
+    {
+     "id": "s44327",
+     "name": "Kotonoha",
+     "note": "Project lead, image editing",
+     "original": null,
+     "role": "staff"
+    },
+    {
+     "id": "s44335",
+     "name": "MeruP",
+     "note": "Programming",
+     "original": null,
+     "role": "staff"
+    },
+    {
+     "id": "s44331",
+     "name": "Nisankatanso",
+     "note": "Additional programming",
+     "original": "ニサンカタンソ",
+     "role": "staff"
+    },
+    {
+     "id": "s44332",
+     "name": "NM64",
+     "note": "Beta testing",
+     "original": null,
+     "role": "qa"
+    },
+    {
+     "id": "s44332",
+     "name": "NM64",
+     "note": "Audio editing, media assets",
+     "original": null,
+     "role": "staff"
+    },
+    {
+     "id": "s44343",
+     "name": "Ownsin",
+     "note": "Beta testing",
+     "original": null,
+     "role": "qa"
+    },
+    {
+     "id": "s44350",
+     "name": "Poki#3",
+     "note": "New flowchart pdf",
+     "original": null,
+     "role": "staff"
+    },
+    {
+     "id": "s34590",
+     "name": "Quibi",
+     "note": "Project lead, lead programming, installer creation",
+     "original": null,
+     "role": "staff"
+    },
+    {
+     "id": "s44342",
+     "name": "SkitZoFrenic",
+     "note": "Beta testing",
+     "original": null,
+     "role": "qa"
+    },
+    {
+     "id": "s44333",
+     "name": "SmilingWolf",
+     "note": "Upscaled image assets",
+     "original": null,
+     "role": "staff"
+    },
+    {
+     "id": "s44336",
+     "name": "Terrafire",
+     "note": "Script comparisons",
+     "original": null,
+     "role": "staff"
+    },
+    {
+     "id": "s44340",
+     "name": "Thryfe",
+     "note": "Beta testing",
+     "original": null,
+     "role": "qa"
+    },
+    {
+     "id": "s44344",
+     "name": "UnlimitedBladeWorks",
+     "note": "Beta testing",
+     "original": null,
+     "role": "qa"
+    },
+    {
+     "id": "s44330",
+     "name": "uyjulian",
+     "note": "Krkrz development",
+     "original": null,
+     "role": "staff"
+    },
+    {
+     "id": "s34593",
+     "name": "Waku Waku",
+     "note": "Lead image editor, programming consultant, PS2 resources, legacy project",
+     "original": null,
+     "role": "staff"
+    },
+    {
+     "id": "s41804",
+     "name": "Capitan Nemo",
+     "note": null,
+     "original": null,
+     "role": "editor"
+    },
+    {
+     "id": "s41804",
+     "name": "Capitan Nemo",
+     "note": "Image editing, Tools, Additional coding",
+     "original": null,
+     "role": "staff"
+    },
+    {
+     "id": "s41923",
+     "name": "Delphy",
+     "note": "Programming",
+     "original": null,
+     "role": "staff"
+    },
+    {
+     "id": "s46192",
+     "name": "Fess",
+     "note": null,
+     "original": null,
+     "role": "editor"
+    },
+    {
+     "id": "s46193",
+     "name": "Fly",
+     "note": null,
+     "original": null,
+     "role": "editor"
+    },
+    {
+     "id": "s46188",
+     "name": "HAV",
+     "note": null,
+     "original": null,
+     "role": "translator"
+    },
+    {
+     "id": "s46188",
+     "name": "HAV",
+     "note": null,
+     "original": null,
+     "role": "editor"
+    },
+    {
+     "id": "s46195",
+     "name": "Holy Angel",
+     "note": "Spells",
+     "original": null,
+     "role": "translator"
+    },
+    {
+     "id": "s46197",
+     "name": "ImperialAssasin",
+     "note": "Special thanks",
+     "original": null,
+     "role": "staff"
+    },
+    {
+     "id": "s46190",
+     "name": "Nabi",
+     "note": null,
+     "original": null,
+     "role": "translator"
+    },
+    {
+     "id": "s46189",
+     "name": "Sardo",
+     "note": "Project lead, Image editing",
+     "original": null,
+     "role": "staff"
+    },
+    {
+     "id": "s46191",
+     "name": "Satanael",
+     "note": null,
+     "original": null,
+     "role": "translator"
+    },
+    {
+     "id": "s45989",
+     "name": "Stranic",
+     "note": null,
+     "original": null,
+     "role": "translator"
+    },
+    {
+     "id": "s45989",
+     "name": "Stranic",
+     "note": null,
+     "original": null,
+     "role": "editor"
+    },
+    {
+     "id": "s45989",
+     "name": "Stranic",
+     "note": null,
+     "original": null,
+     "role": "qa"
+    },
+    {
+     "id": "s45989",
+     "name": "Stranic",
+     "note": "Image editing",
+     "original": null,
+     "role": "staff"
+    },
+    {
+     "id": "s46196",
+     "name": "TG100",
+     "note": "Special thanks",
+     "original": null,
+     "role": "staff"
+    },
+    {
+     "id": "s46194",
+     "name": "VeNoM397",
+     "note": null,
+     "original": null,
+     "role": "editor"
+    },
+    {
+     "id": "s46194",
+     "name": "VeNoM397",
+     "note": null,
+     "original": null,
+     "role": "qa"
+    },
+    {
+     "id": "s51477",
+     "name": "an4nas",
+     "note": null,
+     "original": null,
+     "role": "qa"
+    },
+    {
+     "id": "s51470",
+     "name": "Animevod",
+     "note": "Additional scenes (mana transfer)",
+     "original": null,
+     "role": "translator"
+    },
+    {
+     "id": "s51478",
+     "name": "ascold",
+     "note": null,
+     "original": null,
+     "role": "qa"
+    },
+    {
+     "id": "s51481",
+     "name": "ausmood",
+     "note": "Image editing",
+     "original": null,
+     "role": "staff"
+    },
+    {
+     "id": "s51471",
+     "name": "ddxnte",
+     "note": "Testing (Nintendo Switch)",
+     "original": null,
+     "role": "qa"
+    },
+    {
+     "id": "s51474",
+     "name": "dzugendoff",
+     "note": null,
+     "original": null,
+     "role": "qa"
+    },
+    {
+     "id": "s51475",
+     "name": "mattYT3841",
+     "note": null,
+     "original": null,
+     "role": "qa"
+    },
+    {
+     "id": "s51480",
+     "name": "nikoljasja",
+     "note": null,
+     "original": "николяся",
+     "role": "qa"
+    },
+    {
+     "id": "s51476",
+     "name": "paranopa",
+     "note": null,
+     "original": null,
+     "role": "qa"
+    },
+    {
+     "id": "s51472",
+     "name": "Sedel",
+     "note": null,
+     "original": null,
+     "role": "qa"
+    },
+    {
+     "id": "s51468",
+     "name": "Shoule",
+     "note": null,
+     "original": null,
+     "role": "editor"
+    },
+    {
+     "id": "s51468",
+     "name": "Shoule",
+     "note": "Image editing",
+     "original": null,
+     "role": "staff"
+    },
+    {
+     "id": "s51473",
+     "name": "toxicghoul228",
+     "note": null,
+     "original": null,
+     "role": "qa"
+    },
+    {
+     "id": "s51479",
+     "name": "uVerin",
+     "note": null,
+     "original": null,
+     "role": "qa"
+    },
+    {
+     "id": "s51469",
+     "name": "Zanoru",
+     "note": null,
+     "original": null,
+     "role": "editor"
+    },
+    {
+     "id": "s51469",
+     "name": "Zanoru",
+     "note": "Porting",
+     "original": null,
+     "role": "staff"
+    }
+   ],
+   "tags": [
+    {
+     "category": "cont",
+     "id": "g2",
+     "name": "Fantasy",
+     "rating": 2.70510601997375,
+     "spoiler": 0
+    },
+    {
+     "category": "cont",
+     "id": "g4",
+     "name": "Magic",
+     "rating": 2.96907210350037,
+     "spoiler": 0
+    },
+    {
+     "category": "cont",
+     "id": "g6",
+     "name": "Superpowers",
+     "rating": 2.83333325386047,
+     "spoiler": 0
+    },
+    {
+     "category": "cont",
+     "id": "g9",
+     "name": "Identity Crisis",
+     "rating": 2.08695650100708,
+     "spoiler": 1
+    },
+    {
+     "category": "cont",
+     "id": "g19",
+     "name": "Mystery",
+     "rating": 1.53846156597137,
+     "spoiler": 0
+    },
+    {
+     "category": "ero",
+     "id": "g23",
+     "name": "Sexual Content",
+     "rating": 1.66666662693024,
+     "spoiler": 0
+    },
+    {
+     "category": "tech",
+     "id": "g32",
+     "name": "ADV",
+     "rating": 0.628571450710297,
+     "spoiler": 0
+    },
+    {
+     "category": "tech",
+     "id": "g43",
+     "name": "NVL",
+     "rating": 2.84195399284363,
+     "spoiler": 0
+    },
+    {
+     "category": "cont",
+     "id": "g48",
+     "name": "High School",
+     "rating": 1.87717938423157,
+     "spoiler": 0
+    },
+    {
+     "category": "cont",
+     "id": "g56",
+     "name": "British Mythology",
+     "rating": 2.6907217502594,
+     "spoiler": 2
+    },
+    {
+     "category": "cont",
+     "id": "g57",
+     "name": "Norse Mythology",
+     "rating": 1.34735095500946,
+     "spoiler": 2
+    },
+    {
+     "category": "cont",
+     "id": "g66",
+     "name": "Sword Combat",
+     "rating": 2.7826087474823,
+     "spoiler": 0
+    },
+    {
+     "category": "cont",
+     "id": "g70",
+     "name": "Combat with Spears",
+     "rating": 2.18626713752747,
+     "spoiler": 0
+    },
+    {
+     "category": "cont",
+     "id": "g72",
+     "name": "Knife/Dagger Combat",
+     "rating": 1.82620120048523,
+     "spoiler": 0
+    },
+    {
+     "category": "cont",
+     "id": "g77",
+     "name": "Combat Archery",
+     "rating": 2.04440951347351,
+     "spoiler": 0
+    },
+    {
+     "category": "cont",
+     "id": "g78",
+     "name": "Combat with Exotic Weapons",
+     "rating": 2.28030300140381,
+     "spoiler": 0
+    },
+    {
+     "category": "cont",
+     "id": "g79",
+     "name": "Unarmed Combat",
+     "rating": 1.61986660957336,
+     "spoiler": 0
+    },
+    {
+     "category": "cont",
+     "id": "g80",
+     "name": "Magic/ESP Combat",
+     "rating": 2.66990733146667,
+     "spoiler": 0
+    },
+    {
+     "category": "ero",
+     "id": "g82",
+     "name": "Lesbian Sex",
+     "rating": 0.124031007289886,
+     "spoiler": 1
+    },
+    {
+     "category": "cont",
+     "id": "g104",
+     "name": "Comedy",
+     "rating": 1.18814730644226,
+     "spoiler": 0
+    },
+    {
+     "category": "cont",
+     "id": "g107",
+     "name": "Kuudere Heroine",
+     "rating": 1.43812704086304,
+     "spoiler": 0
+    },
+    {
+     "category": "cont",
+     "id": "g108",
+     "name": "Genius Heroine",
+     "rating": 2.25,
+     "spoiler": 0
+    },
+    {
+     "category": "cont",
+     "id": "g114",
+     "name": "Royal Heroine",
+     "rating": 2.21538472175598,
+     "spoiler": 2
+    },
+    {
+     "category": "cont",
+     "id": "g118",
+     "name": "Knight Heroine",
+     "rating": 2.72413802146912,
+     "spoiler": 1
+    },
+    {
+     "category": "cont",
+     "id": "g133",
+     "name": "Male Protagonist",
+     "rating": 2.87804889678955,
+     "spoiler": 0
+    },
+    {
+     "category": "tech",
+     "id": "g135",
+     "name": "Protagonist with Voice Acting",
+     "rating": 2.44367098808289,
+     "spoiler": 0
+    },
+    {
+     "category": "cont",
+     "id": "g138",
+     "name": "Mage Heroine",
+     "rating": 2.81111121177673,
+     "spoiler": 0
+    },
+    {
+     "category": "cont",
+     "id": "g139",
+     "name": "Fighting Protagonist",
+     "rating": 2.875,
+     "spoiler": 0
+    },
+    {
+     "category": "cont",
+     "id": "g142",
+     "name": "Slice of Life Comedy",
+     "rating": 0.131849318742752,
+     "spoiler": 0
+    },
+    {
+     "category": "tech",
+     "id": "g148",
+     "name": "Multiple Endings",
+     "rating": 2.79999995231628,
+     "spoiler": 0
+    },
+    {
+     "category": "tech",
+     "id": "g149",
+     "name": "Enforced Playing Order",
+     "rating": 2.81498742103577,
+     "spoiler": 0
+    },
+    {
+     "category": "cont",
+     "id": "g152",
+     "name": "Amnesia",
+     "rating": 1.01333332061768,
+     "spoiler": 1
+    },
+    {
+     "category": "cont",
+     "id": "g153",
+     "name": "Murder Mystery",
+     "rating": 0.214285716414452,
+     "spoiler": 1
+    },
+    {
+     "category": "cont",
+     "id": "g158",
+     "name": "Graphic Violence",
+     "rating": 1.78772234916687,
+     "spoiler": 0
+    },
+    {
+     "category": "cont",
+     "id": "g159",
+     "name": "Descriptions of Violence",
+     "rating": 2.69014096260071,
+     "spoiler": 0
+    },
+    {
+     "category": "cont",
+     "id": "g164",
+     "name": "Child Abuse",
+     "rating": 1.98692810535431,
+     "spoiler": 2
+    },
+    {
+     "category": "cont",
+     "id": "g168",
+     "name": "Life and Death Drama",
+     "rating": 2.66666674613953,
+     "spoiler": 0
+    },
+    {
+     "category": "cont",
+     "id": "g175",
+     "name": "Mentor Support Character",
+     "rating": 1.90527391433716,
+     "spoiler": 0
+    },
+    {
+     "category": "tech",
+     "id": "g180",
+     "name": "Early Branching Plot",
+     "rating": 2.66254854202271,
+     "spoiler": 0
+    },
+    {
+     "category": "cont",
+     "id": "g192",
+     "name": "Yandere Heroine",
+     "rating": 2.19230771064758,
+     "spoiler": 1
+    },
+    {
+     "category": "cont",
+     "id": "g193",
+     "name": "Modern Tsundere Heroine",
+     "rating": 2.71764707565308,
+     "spoiler": 0
+    },
+    {
+     "category": "ero",
+     "id": "g207",
+     "name": "Attempted Rape",
+     "rating": 1.81105172634125,
+     "spoiler": 2
+    },
+    {
+     "category": "cont",
+     "id": "g222",
+     "name": "Fictional Modern Day Japanese Town",
+     "rating": 2.74157309532166,
+     "spoiler": 0
+    },
+    {
+     "category": "cont",
+     "id": "g224",
+     "name": "Christian Church",
+     "rating": 1.93023252487183,
+     "spoiler": 0
+    },
+    {
+     "category": "cont",
+     "id": "g225",
+     "name": "Mages Association",
+     "rating": 2.19553136825562,
+     "spoiler": 0
+    },
+    {
+     "category": "cont",
+     "id": "g229",
+     "name": "Irish Mythology",
+     "rating": 2.07058835029602,
+     "spoiler": 1
+    },
+    {
+     "category": "cont",
+     "id": "g230",
+     "name": "Mesopotamian Mythology",
+     "rating": 2.20779228210449,
+     "spoiler": 2
+    },
+    {
+     "category": "ero",
+     "id": "g236",
+     "name": "Low Sexual Content",
+     "rating": 2.09243702888489,
+     "spoiler": 0
+    },
+    {
+     "category": "cont",
+     "id": "g237",
+     "name": "Secret Identity",
+     "rating": 2.53749990463257,
+     "spoiler": 1
+    },
+    {
+     "category": "cont",
+     "id": "g291",
+     "name": "Heroine with Superpowered Side",
+     "rating": 2.421875,
+     "spoiler": 2
+    },
+    {
+     "category": "tech",
+     "id": "g292",
+     "name": "Female Protagonist for a Short Time",
+     "rating": 2.29565215110779,
+     "spoiler": 0
+    },
+    {
+     "category": "ero",
+     "id": "g300",
+     "name": "Late Sexual Content",
+     "rating": 2,
+     "spoiler": 0
+    },
+    {
+     "category": "cont",
+     "id": "g309",
+     "name": "Western-style Manor",
+     "rating": 2.01265811920166,
+     "spoiler": 0
+    },
+    {
+     "category": "cont",
+     "id": "g310",
+     "name": "Asian-style Manor",
+     "rating": 2.55172419548035,
+     "spoiler": 0
+    },
+    {
+     "category": "cont",
+     "id": "g317",
+     "name": "Temple",
+     "rating": 1.95348834991455,
+     "spoiler": 0
+    },
+    {
+     "category": "cont",
+     "id": "g318",
+     "name": "Church",
+     "rating": 1.91352128982544,
+     "spoiler": 0
+    },
+    {
+     "category": "cont",
+     "id": "g325",
+     "name": "Battle of Wits",
+     "rating": 1.39259254932404,
+     "spoiler": 0
+    },
+    {
+     "category": "cont",
+     "id": "g333",
+     "name": "Summoning",
+     "rating": 2.81381583213806,
+     "spoiler": 0
+    },
+    {
+     "category": "cont",
+     "id": "g334",
+     "name": "Combat Capable Friends",
+     "rating": 2.94339632987976,
+     "spoiler": 0
+    },
+    {
+     "category": "ero",
+     "id": "g357",
+     "name": "Group Sex of One Male and Several Females",
+     "rating": 1.14017593860626,
+     "spoiler": 1
+    },
+    {
+     "category": "cont",
+     "id": "g373",
+     "name": "Student Heroine",
+     "rating": 2.67105269432068,
+     "spoiler": 0
+    },
+    {
+     "category": "ero",
+     "id": "g407",
+     "name": "Sex Under the Necessity",
+     "rating": 2.64835166931152,
+     "spoiler": 2
+    },
+    {
+     "category": "cont",
+     "id": "g420",
+     "name": "Under the Same Roof",
+     "rating": 2.81818175315857,
+     "spoiler": 0
+    },
+    {
+     "category": "tech",
+     "id": "g452",
+     "name": "Skip Scenes",
+     "rating": 2.85542178153992,
+     "spoiler": 0
+    },
+    {
+     "category": "tech",
+     "id": "g459",
+     "name": "Unlockable Routes",
+     "rating": 2.75824165344238,
+     "spoiler": 0
+    },
+    {
+     "category": "cont",
+     "id": "g461",
+     "name": "Heroine with Zettai Ryouiki",
+     "rating": 2.59925413131714,
+     "spoiler": 0
+    },
+    {
+     "category": "cont",
+     "id": "g464",
+     "name": "Heroine with Sexual Experience",
+     "rating": 1.85298156738281,
+     "spoiler": 2
+    },
+    {
+     "category": "cont",
+     "id": "g476",
+     "name": "Mage Protagonist",
+     "rating": 3,
+     "spoiler": 0
+    },
+    {
+     "category": "cont",
+     "id": "g505",
+     "name": "Donkan Protagonist",
+     "rating": 0.171842649579048,
+     "spoiler": 0
+    },
+    {
+     "category": "cont",
+     "id": "g519",
+     "name": "Forest",
+     "rating": 1.45600879192352,
+     "spoiler": 0
+    },
+    {
+     "category": "cont",
+     "id": "g544",
+     "name": "Student Protagonist",
+     "rating": 2.49322485923767,
+     "spoiler": 0
+    },
+    {
+     "category": "tech",
+     "id": "g546",
+     "name": "Narrating Others' Thoughts",
+     "rating": 1.61616158485413,
+     "spoiler": 0
+    },
+    {
+     "category": "tech",
+     "id": "g553",
+     "name": "Multiple Route Mystery",
+     "rating": 2.17582416534424,
+     "spoiler": 0
+    },
+    {
+     "category": "cont",
+     "id": "g566",
+     "name": "School Sports Club Member Heroine",
+     "rating": 1.55913972854614,
+     "spoiler": 0
+    },
+    {
+     "category": "cont",
+     "id": "g567",
+     "name": "Sword Wielding Heroine",
+     "rating": 2.76216220855713,
+     "spoiler": 0
+    },
+    {
+     "category": "cont",
+     "id": "g570",
+     "name": "Duel",
+     "rating": 2.84444451332092,
+     "spoiler": 0
+    },
+    {
+     "category": "ero",
+     "id": "g574",
+     "name": "Unavoidable Heroine Rape",
+     "rating": 2.06374096870422,
+     "spoiler": 2
+    },
+    {
+     "category": "cont",
+     "id": "g578",
+     "name": "Protagonist's Kouhai as a Heroine",
+     "rating": 2.67142868041992,
+     "spoiler": 0
+    },
+    {
+     "category": "cont",
+     "id": "g599",
+     "name": "Food Discussions",
+     "rating": 2.55434775352478,
+     "spoiler": 0
+    },
+    {
+     "category": "tech",
+     "id": "g601",
+     "name": "Unique Routes",
+     "rating": 2.6462996006012,
+     "spoiler": 0
+    },
+    {
+     "category": "cont",
+     "id": "g602",
+     "name": "Tsundere Heroine",
+     "rating": 2.65151524543762,
+     "spoiler": 0
+    },
+    {
+     "category": "tech",
+     "id": "g606",
+     "name": "Branching Plot",
+     "rating": 2.90909099578857,
+     "spoiler": 0
+    },
+    {
+     "category": "cont",
+     "id": "g617",
+     "name": "Hotblooded Protagonist",
+     "rating": 2.07341766357422,
+     "spoiler": 0
+    },
+    {
+     "category": "cont",
+     "id": "g627",
+     "name": "Depression (obsolete)",
+     "rating": 0.886363625526428,
+     "spoiler": 1
+    },
+    {
+     "category": "cont",
+     "id": "g631",
+     "name": "Mayadere Heroine",
+     "rating": 2.33333325386047,
+     "spoiler": 0
+    },
+    {
+     "category": "tech",
+     "id": "g633",
+     "name": "Other Perspectives",
+     "rating": 2.40298509597778,
+     "spoiler": 0
+    },
+    {
+     "category": "cont",
+     "id": "g653",
+     "name": "Priest Support Character",
+     "rating": 2.40789484977722,
+     "spoiler": 0
+    },
+    {
+     "category": "cont",
+     "id": "g661",
+     "name": "Archery Club",
+     "rating": 1.51946818828583,
+     "spoiler": 0
+    },
+    {
+     "category": "cont",
+     "id": "g664",
+     "name": "Battle Royale",
+     "rating": 2.49695110321045,
+     "spoiler": 0
+    },
+    {
+     "category": "tech",
+     "id": "g672",
+     "name": "Bad Ending(s)",
+     "rating": 2.83248448371887,
+     "spoiler": 0
+    },
+    {
+     "category": "cont",
+     "id": "g676",
+     "name": "Flashback",
+     "rating": 2.05405402183533,
+     "spoiler": 0
+    },
+    {
+     "category": "ero",
+     "id": "g679",
+     "name": "Energy Transfer via Sex",
+     "rating": 2.81318688392639,
+     "spoiler": 1
+    },
+    {
+     "category": "tech",
+     "id": "g683",
+     "name": "Infodumping",
+     "rating": 2.43209886550903,
+     "spoiler": 0
+    },
+    {
+     "category": "cont",
+     "id": "g692",
+     "name": "Proactive Protagonist",
+     "rating": 1.11408495903015,
+     "spoiler": 0
+    },
+    {
+     "category": "tech",
+     "id": "g728",
+     "name": "Protagonist with a Face",
+     "rating": 2.72093033790588,
+     "spoiler": 0
+    },
+    {
+     "category": "ero",
+     "id": "g733",
+     "name": "Defloration",
+     "rating": 1.20000004768372,
+     "spoiler": 0
+    },
+    {
+     "category": "cont",
+     "id": "g616",
+     "name": "Sword Wielding Protagonist",
+     "rating": 2.79999995231628,
+     "spoiler": 1
+    },
+    {
+     "category": "cont",
+     "id": "g757",
+     "name": "Winter",
+     "rating": 1.87878787517548,
+     "spoiler": 0
+    },
+    {
+     "category": "cont",
+     "id": "g775",
+     "name": "Orphan Heroine",
+     "rating": 2.60606050491333,
+     "spoiler": 0
+    },
+    {
+     "category": "cont",
+     "id": "g790",
+     "name": "Yangire Heroine",
+     "rating": 2.46428561210632,
+     "spoiler": 2
+    },
+    {
+     "category": "tech",
+     "id": "g794",
+     "name": "Lots of Event CGs",
+     "rating": 2.29675316810608,
+     "spoiler": 0
+    },
+    {
+     "category": "cont",
+     "id": "g820",
+     "name": "Orphan Protagonist",
+     "rating": 2.75,
+     "spoiler": 0
+    },
+    {
+     "category": "cont",
+     "id": "g824",
+     "name": "Spontaneous Power-ups",
+     "rating": 2.03333330154419,
+     "spoiler": 1
+    },
+    {
+     "category": "cont",
+     "id": "g839",
+     "name": "Foreigner Heroine",
+     "rating": 2.71428561210632,
+     "spoiler": 0
+    },
+    {
+     "category": "cont",
+     "id": "g848",
+     "name": "Death of Heroine",
+     "rating": 2.45734405517578,
+     "spoiler": 2
+    },
+    {
+     "category": "tech",
+     "id": "g851",
+     "name": "Insert Songs",
+     "rating": 2.33333325386047,
+     "spoiler": 1
+    },
+    {
+     "category": "cont",
+     "id": "g862",
+     "name": "Heroine with Armor",
+     "rating": 2.542405128479,
+     "spoiler": 0
+    },
+    {
+     "category": "tech",
+     "id": "g868",
+     "name": "Playtime Counter",
+     "rating": 2.5652174949646,
+     "spoiler": 0
+    },
+    {
+     "category": "cont",
+     "id": "g873",
+     "name": "Desperation",
+     "rating": 2.63636374473572,
+     "spoiler": 0
+    },
+    {
+     "category": "cont",
+     "id": "g874",
+     "name": "Pretending Heroine",
+     "rating": 2.49462366104126,
+     "spoiler": 2
+    },
+    {
+     "category": "cont",
+     "id": "g875",
+     "name": "Twin Tail Heroine",
+     "rating": 2.39393949508667,
+     "spoiler": 0
+    },
+    {
+     "category": "tech",
+     "id": "g876",
+     "name": "Bad Endings with Story",
+     "rating": 2.87654328346252,
+     "spoiler": 0
+    },
+    {
+     "category": "tech",
+     "id": "g877",
+     "name": "Game Over",
+     "rating": 2.90140843391418,
+     "spoiler": 0
+    },
+    {
+     "category": "ero",
+     "id": "g878",
+     "name": "Missionary Position",
+     "rating": 2.08108115196228,
+     "spoiler": 0
+    },
+    {
+     "category": "ero",
+     "id": "g916",
+     "name": "Blowjob",
+     "rating": 1.94491529464722,
+     "spoiler": 0
+    },
+    {
+     "category": "ero",
+     "id": "g976",
+     "name": "Long Sexual Scenes",
+     "rating": 1.37777781486511,
+     "spoiler": 0
+    },
+    {
+     "category": "cont",
+     "id": "g979",
+     "name": "Albino Heroine",
+     "rating": 1.54920637607574,
+     "spoiler": 0
+    },
+    {
+     "category": "cont",
+     "id": "g980",
+     "name": "Death of Protagonist",
+     "rating": 2.56338024139404,
+     "spoiler": 2
+    },
+    {
+     "category": "cont",
+     "id": "g982",
+     "name": "Heroine Based on Real Person",
+     "rating": 2.43240308761597,
+     "spoiler": 1
+    },
+    {
+     "category": "tech",
+     "id": "g991",
+     "name": "Built-in Walkthrough",
+     "rating": 2.20000004768372,
+     "spoiler": 1
+    },
+    {
+     "category": "tech",
+     "id": "g1005",
+     "name": "Date Display",
+     "rating": 1.90625,
+     "spoiler": 0
+    },
+    {
+     "category": "tech",
+     "id": "g1019",
+     "name": "High Amount of Special Effects",
+     "rating": 2.65217399597168,
+     "spoiler": 0
+    },
+    {
+     "category": "tech",
+     "id": "g1025",
+     "name": "Lots of Choices",
+     "rating": 2.78571438789368,
+     "spoiler": 0
+    },
+    {
+     "category": "cont",
+     "id": "g1053",
+     "name": "Heroine with Ahoge",
+     "rating": 2.39149761199951,
+     "spoiler": 0
+    },
+    {
+     "category": "cont",
+     "id": "g1055",
+     "name": "Resurrection",
+     "rating": 1.625,
+     "spoiler": 2
+    },
+    {
+     "category": "ero",
+     "id": "g1087",
+     "name": "Masturbation",
+     "rating": 0.333333343267441,
+     "spoiler": 0
+    },
+    {
+     "category": "cont",
+     "id": "g1129",
+     "name": "Sacred Treasure",
+     "rating": 2.90000009536743,
+     "spoiler": 0
+    },
+    {
+     "category": "cont",
+     "id": "g1154",
+     "name": "Philosophy",
+     "rating": 1.6818687915802,
+     "spoiler": 0
+    },
+    {
+     "category": "ero",
+     "id": "g1190",
+     "name": "Cunnilingus",
+     "rating": 1.51633989810944,
+     "spoiler": 0
+    },
+    {
+     "category": "cont",
+     "id": "g1200",
+     "name": "Homemaker Protagonist",
+     "rating": 2.32608699798584,
+     "spoiler": 0
+    },
+    {
+     "category": "cont",
+     "id": "g1204",
+     "name": "Redemption",
+     "rating": 1.52409899234772,
+     "spoiler": 0
+    },
+    {
+     "category": "tech",
+     "id": "g1234",
+     "name": "Unlockable Choices",
+     "rating": 2.45945954322815,
+     "spoiler": 0
+    },
+    {
+     "category": "tech",
+     "id": "g1246",
+     "name": "Built-in Encyclopedia",
+     "rating": 2.81538462638855,
+     "spoiler": 0
+    },
+    {
+     "category": "cont",
+     "id": "g1260",
+     "name": "Romancing a Family",
+     "rating": 1.57348346710205,
+     "spoiler": 2
+    },
+    {
+     "category": "tech",
+     "id": "g1275",
+     "name": "Multiple Opening Movies",
+     "rating": 2.14705872535706,
+     "spoiler": 0
+    },
+    {
+     "category": "ero",
+     "id": "g1297",
+     "name": "Doggy Style",
+     "rating": 1.97142851352692,
+     "spoiler": 0
+    },
+    {
+     "category": "ero",
+     "id": "g1324",
+     "name": "Female Ejaculation",
+     "rating": 2.33333325386047,
+     "spoiler": 0
+    },
+    {
+     "category": "tech",
+     "id": "g1467",
+     "name": "Meaningless Choices",
+     "rating": 0.150375932455063,
+     "spoiler": 0
+    },
+    {
+     "category": "tech",
+     "id": "g1474",
+     "name": "Ending List",
+     "rating": 2.88235282897949,
+     "spoiler": 0
+    },
+    {
+     "category": "tech",
+     "id": "g1478",
+     "name": "Bonus Side Stories",
+     "rating": 2.36363625526428,
+     "spoiler": 0
+    },
+    {
+     "category": "ero",
+     "id": "g1486",
+     "name": "Defloration by Others",
+     "rating": 1,
+     "spoiler": 0
+    },
+    {
+     "category": "tech",
+     "id": "g1540",
+     "name": "Threesome Ending",
+     "rating": 1.01999998092651,
+     "spoiler": 2
+    },
+    {
+     "category": "cont",
+     "id": "g1543",
+     "name": "Interracial/interspecies Romance",
+     "rating": 0.85526317358017,
+     "spoiler": 0
+    },
+    {
+     "category": "ero",
+     "id": "g1561",
+     "name": "Grotesque Body Modification",
+     "rating": 1.07142853736877,
+     "spoiler": 0
+    },
+    {
+     "category": "ero",
+     "id": "g1581",
+     "name": "Cowgirl",
+     "rating": 2.08333325386047,
+     "spoiler": 0
+    },
+    {
+     "category": "ero",
+     "id": "g1582",
+     "name": "Reverse Cowgirl",
+     "rating": 2,
+     "spoiler": 0
+    },
+    {
+     "category": "tech",
+     "id": "g1646",
+     "name": "Varied Title Screens",
+     "rating": 2.5,
+     "spoiler": 0
+    },
+    {
+     "category": "cont",
+     "id": "g1678",
+     "name": "Homunculus Support Character",
+     "rating": 2.36842107772827,
+     "spoiler": 2
+    },
+    {
+     "category": "tech",
+     "id": "g1695",
+     "name": "Unlockable Bonus Content",
+     "rating": 2.46153855323792,
+     "spoiler": 0
+    },
+    {
+     "category": "tech",
+     "id": "g1889",
+     "name": "Character Profiles",
+     "rating": 2.88095235824585,
+     "spoiler": 0
+    },
+    {
+     "category": "cont",
+     "id": "g1897",
+     "name": "Urban Fantasy",
+     "rating": 2.86666655540466,
+     "spoiler": 0
+    },
+    {
+     "category": "tech",
+     "id": "g1903",
+     "name": "Protagonist with a Sprite",
+     "rating": 1.50347495079041,
+     "spoiler": 0
+    },
+    {
+     "category": "tech",
+     "id": "g1954",
+     "name": "Parting Ending",
+     "rating": 2.14705872535706,
+     "spoiler": 2
+    },
+    {
+     "category": "cont",
+     "id": "g1978",
+     "name": "Heroine Based on a Mythological Character",
+     "rating": 2.66666674613953,
+     "spoiler": 1
+    },
+    {
+     "category": "tech",
+     "id": "g2033",
+     "name": "Unlockable Hero(ine)",
+     "rating": 2.66666674613953,
+     "spoiler": 0
+    },
+    {
+     "category": "cont",
+     "id": "g2086",
+     "name": "Drastic Character Development (positive)",
+     "rating": 2.14285707473755,
+     "spoiler": 1
+    },
+    {
+     "category": "cont",
+     "id": "g2149",
+     "name": "Loli Support Character",
+     "rating": 1.75,
+     "spoiler": 0
+    },
+    {
+     "category": "tech",
+     "id": "g2159",
+     "name": "Unlockable Event",
+     "rating": 2.53846144676208,
+     "spoiler": 0
+    },
+    {
+     "category": "tech",
+     "id": "g2411",
+     "name": "100% Completion Bonus",
+     "rating": 2.26666665077209,
+     "spoiler": 0
+    },
+    {
+     "category": "tech",
+     "id": "g2452",
+     "name": "Music Recollection",
+     "rating": 2.66666674613953,
+     "spoiler": 0
+    },
+    {
+     "category": "tech",
+     "id": "g2461",
+     "name": "Changeable Font",
+     "rating": 2.5,
+     "spoiler": 0
+    },
+    {
+     "category": "tech",
+     "id": "g2466",
+     "name": "Unlockable Gallery",
+     "rating": 2.73333334922791,
+     "spoiler": 0
+    },
+    {
+     "category": "ero",
+     "id": "g2589",
+     "name": "Threesome",
+     "rating": 1.92499995231628,
+     "spoiler": 1
+    },
+    {
+     "category": "tech",
+     "id": "g2619",
+     "name": "In Medias Res",
+     "rating": 2.20000004768372,
+     "spoiler": 0
+    },
+    {
+     "category": "tech",
+     "id": "g2635",
+     "name": "Unlockable Epilogue",
+     "rating": 2.5,
+     "spoiler": 0
+    },
+    {
+     "category": "ero",
+     "id": "g2708",
+     "name": "In-game Sexual Content Toggle",
+     "rating": 2.85714292526245,
+     "spoiler": 0
+    },
+    {
+     "category": "cont",
+     "id": "g2926",
+     "name": "2000s",
+     "rating": 2.75,
+     "spoiler": 0
+    },
+    {
+     "category": "cont",
+     "id": "g3005",
+     "name": "Major Antagonist",
+     "rating": 2.875,
+     "spoiler": 0
+    },
+    {
+     "category": "cont",
+     "id": "g3106",
+     "name": "Non-Erotic Moral Corruption",
+     "rating": 2,
+     "spoiler": 2
+    },
+    {
+     "category": "cont",
+     "id": "g3127",
+     "name": "Contemporary Fantasy",
+     "rating": 2.71428561210632,
+     "spoiler": 0
+    },
+    {
+     "category": "cont",
+     "id": "g3129",
+     "name": "Low Fantasy",
+     "rating": 2.25,
+     "spoiler": 0
+    },
+    {
+     "category": "tech",
+     "id": "g3131",
+     "name": "Forced Auto-Read Sections",
+     "rating": 1.33333337306976,
+     "spoiler": 0
+    },
+    {
+     "category": "ero",
+     "id": "g3147",
+     "name": "Single Blowjob",
+     "rating": 2,
+     "spoiler": 0
+    },
+    {
+     "category": "cont",
+     "id": "g3161",
+     "name": "Non-twin Heroine Sisters",
+     "rating": 2.25,
+     "spoiler": 2
+    },
+    {
+     "category": "cont",
+     "id": "g3171",
+     "name": "High School Student Heroine",
+     "rating": 2.57142853736877,
+     "spoiler": 0
+    },
+    {
+     "category": "cont",
+     "id": "g3204",
+     "name": "Heroine with Big Breasts",
+     "rating": 2.25,
+     "spoiler": 0
+    },
+    {
+     "category": "cont",
+     "id": "g3324",
+     "name": "Body Horror",
+     "rating": 1.20000004768372,
+     "spoiler": 1
+    },
+    {
+     "category": "tech",
+     "id": "g3325",
+     "name": "Multiple True Endings",
+     "rating": 1.86666667461395,
+     "spoiler": 0
+    },
+    {
+     "category": "cont",
+     "id": "g3349",
+     "name": "Determinant Antagonist",
+     "rating": 2.25,
+     "spoiler": 1
+    },
+    {
+     "category": "tech",
+     "id": "g3407",
+     "name": "Short Common Route",
+     "rating": 2.5,
+     "spoiler": 0
+    },
+    {
+     "category": "cont",
+     "id": "g3415",
+     "name": "Heroine with Small Breasts (Non-Loli)",
+     "rating": 1.79999995231628,
+     "spoiler": 0
+    },
+    {
+     "category": "cont",
+     "id": "g3520",
+     "name": "Psychological Horror",
+     "rating": 1.5,
+     "spoiler": 1
+    },
+    {
+     "category": "cont",
+     "id": "g250",
+     "name": "Alternate Dimensions",
+     "rating": 1.28571426868439,
+     "spoiler": 2
+    },
+    {
+     "category": "cont",
+     "id": "g500",
+     "name": "Protagonist with Psychological Problems",
+     "rating": 2.66666674613953,
+     "spoiler": 1
+    },
+    {
+     "category": "cont",
+     "id": "g499",
+     "name": "Rape Victim Heroine",
+     "rating": 2.62222218513489,
+     "spoiler": 2
+    },
+    {
+     "category": "tech",
+     "id": "g964",
+     "name": "Hint Corner",
+     "rating": 2.90909099578857,
+     "spoiler": 0
+    },
+    {
+     "category": "tech",
+     "id": "g1182",
+     "name": "High Amount of Bad Endings",
+     "rating": 2.91025638580322,
+     "spoiler": 0
+    },
+    {
+     "category": "cont",
+     "id": "g2075",
+     "name": "Gentle Protagonist",
+     "rating": 3,
+     "spoiler": 0
+    },
+    {
+     "category": "cont",
+     "id": "g3137",
+     "name": "Non-sexual Child Abuse",
+     "rating": 1,
+     "spoiler": 0
+    },
+    {
+     "category": "cont",
+     "id": "g3998",
+     "name": "Clinical Depression",
+     "rating": 1,
+     "spoiler": 0
+    },
+    {
+     "category": "tech",
+     "id": "g3438",
+     "name": "Has Window Transparency Setting",
+     "rating": 2,
+     "spoiler": 0
+    },
+    {
+     "category": "cont",
+     "id": "g454",
+     "name": "Slice of Life",
+     "rating": 0.321428567171097,
+     "spoiler": 0
+    },
+    {
+     "category": "cont",
+     "id": "g58",
+     "name": "Greek Mythology",
+     "rating": 2.36263728141785,
+     "spoiler": 1
+    },
+    {
+     "category": "cont",
+     "id": "g312",
+     "name": "Western-style Castle",
+     "rating": 2.11111116409302,
+     "spoiler": 0
+    },
+    {
+     "category": "cont",
+     "id": "g3464",
+     "name": "Ethnically Diverse Cast",
+     "rating": 2,
+     "spoiler": 0
+    }
+   ],
+   "title": "Fate/stay night",
+   "titles": [
+    {
+     "lang": "ja",
+     "latin": null,
+     "main": true,
+     "official": true,
+     "title": "Fate/stay night"
+    }
+   ],
+   "votecount": 19565
+  },
+  {
+   "alttitle": null,
+   "description": "Placeholder description for tests (v17). The real text is on [url=/v17]VNDB[/url].\nSecond paragraph with [spoiler]a spoiler[/spoiler].",
+   "developers": [
+    {
+     "id": "p8",
+     "name": "KID",
+     "original": "キッド"
+    },
+    {
+     "id": "p19579",
+     "name": "SDR Project",
+     "original": null
+    }
+   ],
+   "extlinks": [
+    {
+     "label": "Wikipedia (en)",
+     "name": "enwiki",
+     "url": "https://en.wikipedia.org/wiki/Ever_17:_The_Out_of_Infinity"
+    },
+    {
+     "label": "Wikipedia (ja)",
+     "name": "jawiki",
+     "url": "https://ja.wikipedia.org/wiki/Ever17_-the_out_of_infinity-"
+    },
+    {
+     "label": "Wikidata",
+     "name": "wikidata",
+     "url": "https://www.wikidata.org/wiki/Q954766"
+    },
+    {
+     "label": "MobyGames",
+     "name": "mobygames_game",
+     "url": "https://www.mobygames.com/game/14525/"
+    },
+    {
+     "label": "GameFAQs",
+     "name": "gamefaqs_game",
+     "url": "https://gamefaqs.gamespot.com/-/931349-"
+    },
+    {
+     "label": "GameFAQs",
+     "name": "gamefaqs_game",
+     "url": "https://gamefaqs.gamespot.com/-/563076-"
+    },
+    {
+     "label": "GameFAQs",
+     "name": "gamefaqs_game",
+     "url": "https://gamefaqs.gamespot.com/-/582206-"
+    },
+    {
+     "label": "HowLongToBeat",
+     "name": "howlongtobeat",
+     "url": "http://howlongtobeat.com/game.php?id=3217"
+    },
+    {
+     "label": "IGDB",
+     "name": "igdb_game",
+     "url": "https://www.igdb.com/games/ever-17-the-out-of-infinity"
+    },
+    {
+     "label": "PCGamingWiki",
+     "name": "pcgamingwiki",
+     "url": "https://www.pcgamingwiki.com/wiki/Ever_17:_The_Out_of_Infinity"
+    },
+    {
+     "label": "PCGamingWiki",
+     "name": "pcgamingwiki",
+     "url": "https://www.pcgamingwiki.com/wiki/Ever_17:_The_Out_of_Infinity_(Remaster)"
+    },
+    {
+     "label": "Wine AppDB",
+     "name": "wine",
+     "url": "https://appdb.winehq.org/appview.php?iAppId=6763"
+    }
+   ],
+   "id": "v17",
+   "image": {
+    "dims": [
+     1080,
+     1529
+    ],
+    "id": "cv79412",
+    "sexual": 0,
+    "url": "https://t.vndb.org/cv/12/79412.jpg",
+    "violence": 0
+   },
+   "length": 4,
+   "length_minutes": 1984,
+   "olang": "ja",
+   "rating": 84.5,
+   "released": "2002-08-29",
+   "staff": [
+    {
+     "id": "s545",
+     "name": "Nakazawa Takumi",
+     "note": null,
+     "original": "中澤 工",
+     "role": "director"
+    },
+    {
+     "id": "s545",
+     "name": "Nakazawa Takumi",
+     "note": "Kid's common route, You's route",
+     "original": "中澤 工",
+     "role": "scenario"
+    },
+    {
+     "id": "s545",
+     "name": "Nakazawa Takumi",
+     "note": "ED movie",
+     "original": "中澤 工",
+     "role": "staff"
+    },
+    {
+     "id": "s545",
+     "name": "Nakazawa Takumi",
+     "note": "Senior director",
+     "original": "中澤 工",
+     "role": "director"
+    },
+    {
+     "id": "s545",
+     "name": "Nakazawa Takumi",
+     "note": "TIPS director",
+     "original": "中澤 工",
+     "role": "staff"
+    },
+    {
+     "id": "s548",
+     "name": "Uchikoshi Koutarou",
+     "note": "Main scenario, Coco's route",
+     "original": "打越 鋼太郎",
+     "role": "scenario"
+    },
+    {
+     "id": "s548",
+     "name": "Uchikoshi Koutarou",
+     "note": "Original concept, scenario composition",
+     "original": "打越 鋼太郎",
+     "role": "staff"
+    },
+    {
+     "id": "s552",
+     "name": "Abo Takeshi",
+     "note": "BGM",
+     "original": "阿保 剛",
+     "role": "music"
+    },
+    {
+     "id": "s566",
+     "name": "Kasahara Hiroko",
+     "note": "PS2/Dreamcast/PC ED \"Aqua Stripe\"",
+     "original": "笠原 弘子",
+     "role": "songs"
+    },
+    {
+     "id": "s567",
+     "name": "KAORI.",
+     "note": "PS2/Dreamcast/PC OP \"LeMU ~Harukanaru Lemuria Tairiku~\"",
+     "original": null,
+     "role": "songs"
+    },
+    {
+     "id": "s9049",
+     "name": "Wakabayashi Ken",
+     "note": "Producer",
+     "original": "若林 健",
+     "role": "staff"
+    },
+    {
+     "id": "s9276",
+     "name": "Matsumoto Yuusuke",
+     "note": "Debug",
+     "original": "松本 裕介",
+     "role": "staff"
+    },
+    {
+     "id": "s10601",
+     "name": "Satou Daisuke",
+     "note": "Scripting, debugging",
+     "original": "佐藤 大助",
+     "role": "staff"
+    },
+    {
+     "id": "s10601",
+     "name": "Satou Daisuke",
+     "note": null,
+     "original": "佐藤 大助",
+     "role": "director"
+    },
+    {
+     "id": "s10667",
+     "name": "Satou Yasuyuki",
+     "note": "Directing support",
+     "original": "佐藤 康幸",
+     "role": "staff"
+    },
+    {
+     "id": "s12354",
+     "name": "Nishimura Takuya",
+     "note": "Assistant director",
+     "original": "西村 卓也",
+     "role": "director"
+    },
+    {
+     "id": "s12354",
+     "name": "Nishimura Takuya",
+     "note": "Scripting",
+     "original": "西村 卓也",
+     "role": "staff"
+    },
+    {
+     "id": "s12356",
+     "name": "Aizawa Kotarou",
+     "note": "Event CG coloring, system graphics",
+     "original": "相澤 こたろー",
+     "role": "staff"
+    },
+    {
+     "id": "s12983",
+     "name": "Kawamura Toshie",
+     "note": null,
+     "original": "川村 敏江",
+     "role": "art"
+    },
+    {
+     "id": "s12983",
+     "name": "Kawamura Toshie",
+     "note": "Event CG coloring",
+     "original": "川村 敏江",
+     "role": "staff"
+    },
+    {
+     "id": "s12984",
+     "name": "Ichikawa Hisayoshi",
+     "note": "Executive producer",
+     "original": "市川 久祥",
+     "role": "staff"
+    },
+    {
+     "id": "s13285",
+     "name": "Nyo",
+     "note": "Scripting",
+     "original": "にょ",
+     "role": "staff"
+    },
+    {
+     "id": "s13286",
+     "name": "Takano Masamichi",
+     "note": "Assistant director",
+     "original": "高野 正道",
+     "role": "director"
+    },
+    {
+     "id": "s13286",
+     "name": "Takano Masamichi",
+     "note": "Scripting",
+     "original": "高野 正道",
+     "role": "staff"
+    },
+    {
+     "id": "s13287",
+     "name": "Kotoruri.",
+     "note": "System graphics",
+     "original": "ことるり。",
+     "role": "staff"
+    },
+    {
+     "id": "s13292",
+     "name": "Hosoda Takaaki",
+     "note": "Line producer",
+     "original": "細田 貴昭",
+     "role": "staff"
+    },
+    {
+     "id": "s13367",
+     "name": "Kamegai Tsuneharu",
+     "note": "Development control",
+     "original": "亀谷 恒治",
+     "role": "staff"
+    },
+    {
+     "id": "s13653",
+     "name": "Nakayama Shin'ya",
+     "note": "Event CG coloring",
+     "original": "中山 伸也",
+     "role": "staff"
+    },
+    {
+     "id": "s14344",
+     "name": "Tamura Yuuichi",
+     "note": "Sales",
+     "original": "田村 雄一",
+     "role": "staff"
+    },
+    {
+     "id": "s15719",
+     "name": "Nakayama Hiroaki",
+     "note": "Programming",
+     "original": "仲山 裕昭",
+     "role": "staff"
+    },
+    {
+     "id": "s15764",
+     "name": "Nagai Taketo",
+     "note": "Map/3D graphics, item graphics, title logo, OP movie, insert movies",
+     "original": "永井 岳人",
+     "role": "staff"
+    },
+    {
+     "id": "s1521",
+     "name": "Takase Shin",
+     "note": "Assistant producer",
+     "original": "高瀬 伸",
+     "role": "staff"
+    },
+    {
+     "id": "s1525",
+     "name": "Ichikawa Kazuhiro",
+     "note": "Producer, OP movie",
+     "original": "市川 和弘",
+     "role": "staff"
+    },
+    {
+     "id": "s23259",
+     "name": "Arsym",
+     "note": null,
+     "original": null,
+     "role": "qa"
+    },
+    {
+     "id": "s23259",
+     "name": "Arsym",
+     "note": "Graphics, Reverse engineering",
+     "original": null,
+     "role": "staff"
+    },
+    {
+     "id": "s23260",
+     "name": "godotwashere",
+     "note": null,
+     "original": null,
+     "role": "editor"
+    },
+    {
+     "id": "s23260",
+     "name": "godotwashere",
+     "note": null,
+     "original": null,
+     "role": "qa"
+    },
+    {
+     "id": "s1928",
+     "name": "Takigawa Yuu",
+     "note": "CG general supervision",
+     "original": "滝川 悠",
+     "role": "staff"
+    },
+    {
+     "id": "s1928",
+     "name": "Takigawa Yuu",
+     "note": null,
+     "original": "多岐川 遊",
+     "role": "art"
+    },
+    {
+     "id": "s1928",
+     "name": "Takigawa Yuu",
+     "note": null,
+     "original": "多岐川 遊",
+     "role": "chardesign"
+    },
+    {
+     "id": "s1939",
+     "name": "Sasanari Kitarou",
+     "note": "Assistant director",
+     "original": "笹成 稀多郎",
+     "role": "director"
+    },
+    {
+     "id": "s1939",
+     "name": "Sasanari Kitarou",
+     "note": "Prologue, Takeshi's common route, Tsugumi's route, Sora's route",
+     "original": "笹成 稀多郎",
+     "role": "scenario"
+    },
+    {
+     "id": "s1939",
+     "name": "Sasanari Kitarou",
+     "note": "Scenario editing, script",
+     "original": "笹成 稀多郎",
+     "role": "staff"
+    },
+    {
+     "id": "s1940",
+     "name": "Umeda Nobuaki",
+     "note": "Sara's route",
+     "original": "梅田 伸明",
+     "role": "scenario"
+    },
+    {
+     "id": "s1940",
+     "name": "Umeda Nobuaki",
+     "note": "System graphics",
+     "original": "梅田 伸明",
+     "role": "staff"
+    },
+    {
+     "id": "s1940",
+     "name": "Umeda Nobuaki",
+     "note": null,
+     "original": "梅田 伸明",
+     "role": "director"
+    },
+    {
+     "id": "s1940",
+     "name": "Umeda Nobuaki",
+     "note": null,
+     "original": "梅田 伸明",
+     "role": "director"
+    },
+    {
+     "id": "s26675",
+     "name": "StamblerRambler",
+     "note": "Playtesting",
+     "original": null,
+     "role": "qa"
+    },
+    {
+     "id": "s2158",
+     "name": "Sawamura Shun",
+     "note": "ED composition",
+     "original": "沢村 竣",
+     "role": "music"
+    },
+    {
+     "id": "s27541",
+     "name": "Ryan Payton",
+     "note": "Uncredited",
+     "original": null,
+     "role": "translator"
+    },
+    {
+     "id": "s27550",
+     "name": "Ganesh",
+     "note": "Playtesting",
+     "original": null,
+     "role": "qa"
+    },
+    {
+     "id": "s27878",
+     "name": "Aexis",
+     "note": "Graphics",
+     "original": null,
+     "role": "staff"
+    },
+    {
+     "id": "s27879",
+     "name": "Akira",
+     "note": null,
+     "original": null,
+     "role": "editor"
+    },
+    {
+     "id": "s27880",
+     "name": "Ravus",
+     "note": null,
+     "original": null,
+     "role": "editor"
+    },
+    {
+     "id": "s27881",
+     "name": "Tara",
+     "note": null,
+     "original": null,
+     "role": "editor"
+    },
+    {
+     "id": "s27882",
+     "name": "Fuwante0",
+     "note": "Translation checking",
+     "original": null,
+     "role": "qa"
+    },
+    {
+     "id": "s27883",
+     "name": "funwithgravity",
+     "note": "Translation checking",
+     "original": null,
+     "role": "qa"
+    },
+    {
+     "id": "s27884",
+     "name": "BaamZahard",
+     "note": "Playtesting",
+     "original": null,
+     "role": "qa"
+    },
+    {
+     "id": "s27885",
+     "name": "Butler",
+     "note": "Playtesting",
+     "original": null,
+     "role": "qa"
+    },
+    {
+     "id": "s27886",
+     "name": "Neon",
+     "note": "Playtesting",
+     "original": null,
+     "role": "qa"
+    },
+    {
+     "id": "s223",
+     "name": "Matsuo Yukihiro",
+     "note": "Character sprites, BG",
+     "original": "松尾 ゆきひろ",
+     "role": "art"
+    },
+    {
+     "id": "s240",
+     "name": "Imai Asami",
+     "note": "OP \"It's a fine day\", ED \"The Azure ~Ao no Kioku~\"",
+     "original": "今井 麻美",
+     "role": "songs"
+    },
+    {
+     "id": "s3525",
+     "name": "Ueno Kouji",
+     "note": "OP arrangement",
+     "original": "上野 浩司",
+     "role": "music"
+    },
+    {
+     "id": "s42073",
+     "name": "Minami Toshikazu",
+     "note": "ED arrangement",
+     "original": "南 利一",
+     "role": "music"
+    },
+    {
+     "id": "s42074",
+     "name": "Hashizume Akiko",
+     "note": "ED lyrics",
+     "original": "橋詰 亮子",
+     "role": "staff"
+    },
+    {
+     "id": "s3664",
+     "name": "Isoe Toshimichi",
+     "note": "OP arrangement",
+     "original": "磯江 俊道",
+     "role": "music"
+    },
+    {
+     "id": "s45768",
+     "name": "Nik",
+     "note": "Reverse engineering",
+     "original": null,
+     "role": "staff"
+    },
+    {
+     "id": "s45769",
+     "name": "dsp2003",
+     "note": "Project lead, Programming, Image & video editing",
+     "original": null,
+     "role": "staff"
+    },
+    {
+     "id": "s45769",
+     "name": "dsp2003",
+     "note": null,
+     "original": null,
+     "role": "translator"
+    },
+    {
+     "id": "s46038",
+     "name": "imagic",
+     "note": null,
+     "original": null,
+     "role": "qa"
+    },
+    {
+     "id": "s46719",
+     "name": "Smarter",
+     "note": "Lead",
+     "original": null,
+     "role": "editor"
+    },
+    {
+     "id": "s46719",
+     "name": "Smarter",
+     "note": "Technical help",
+     "original": null,
+     "role": "staff"
+    },
+    {
+     "id": "s46719",
+     "name": "Smarter",
+     "note": "OP/ED subs",
+     "original": null,
+     "role": "translator"
+    },
+    {
+     "id": "s46720",
+     "name": "San3k",
+     "note": null,
+     "original": null,
+     "role": "editor"
+    },
+    {
+     "id": "s46721",
+     "name": "MrLax",
+     "note": null,
+     "original": null,
+     "role": "qa"
+    },
+    {
+     "id": "s46722",
+     "name": "Nothing_2_Lose",
+     "note": null,
+     "original": null,
+     "role": "qa"
+    },
+    {
+     "id": "s46723",
+     "name": "TiKey",
+     "note": null,
+     "original": null,
+     "role": "qa"
+    },
+    {
+     "id": "s46724",
+     "name": "Kyoko",
+     "note": "Special thanks",
+     "original": null,
+     "role": "staff"
+    },
+    {
+     "id": "s46725",
+     "name": "Dan Organ",
+     "note": "Technical help, Special thanks",
+     "original": null,
+     "role": "staff"
+    },
+    {
+     "id": "s46726",
+     "name": "katta",
+     "note": null,
+     "original": null,
+     "role": "qa"
+    },
+    {
+     "id": "s9708",
+     "name": "Nakazato Takeshi",
+     "note": "Storyboards, CG supervision",
+     "original": "中里 壮志",
+     "role": "staff"
+    },
+    {
+     "id": "s56469",
+     "name": "Levyafan",
+     "note": null,
+     "original": null,
+     "role": "qa"
+    },
+    {
+     "id": "s56470",
+     "name": "unihorn",
+     "note": null,
+     "original": null,
+     "role": "qa"
+    },
+    {
+     "id": "s56471",
+     "name": "Tails_Doll",
+     "note": null,
+     "original": null,
+     "role": "qa"
+    },
+    {
+     "id": "s6156",
+     "name": "Takimoto Masashi",
+     "note": "Voice work sound supervisor",
+     "original": "たきもと まさし",
+     "role": "staff"
+    },
+    {
+     "id": "s441",
+     "name": "Shikura Chiyomaru",
+     "note": "OP, ED composition",
+     "original": "志倉 千代丸",
+     "role": "music"
+    },
+    {
+     "id": "s441",
+     "name": "Shikura Chiyomaru",
+     "note": "Casting, sound producer, OP & ED lyrics",
+     "original": "志倉 千代丸",
+     "role": "staff"
+    },
+    {
+     "id": "s441",
+     "name": "Shikura Chiyomaru",
+     "note": "OP composition",
+     "original": "志倉 千代丸",
+     "role": "music"
+    },
+    {
+     "id": "s441",
+     "name": "Shikura Chiyomaru",
+     "note": "OP lyrics",
+     "original": "志倉 千代丸",
+     "role": "staff"
+    },
+    {
+     "id": "s1475",
+     "name": "Koshimizu Takayuki",
+     "note": "Art direction, event CG coloring",
+     "original": "輿水 隆之",
+     "role": "staff"
+    },
+    {
+     "id": "s6657",
+     "name": "Yoshihara Katsumi",
+     "note": "ED arrangement",
+     "original": "吉原 かつみ",
+     "role": "music"
+    },
+    {
+     "id": "s6933",
+     "name": "bomi",
+     "note": "CG drawing assistant, character sprites, background mob character drawing,",
+     "original": "ぼみ",
+     "role": "art"
+    }
+   ],
+   "tags": [
+    {
+     "category": "cont",
+     "id": "g3",
+     "name": "ESP",
+     "rating": 2.59999990463257,
+     "spoiler": 2
+    },
+    {
+     "category": "cont",
+     "id": "g8",
+     "name": "Fear of Death",
+     "rating": 2.34258484840393,
+     "spoiler": 0
+    },
+    {
+     "category": "cont",
+     "id": "g9",
+     "name": "Identity Crisis",
+     "rating": 2.72222232818604,
+     "spoiler": 1
+    },
+    {
+     "category": "cont",
+     "id": "g19",
+     "name": "Mystery",
+     "rating": 2.73179268836975,
+     "spoiler": 0
+    },
+    {
+     "category": "tech",
+     "id": "g32",
+     "name": "ADV",
+     "rating": 2.81578946113586,
+     "spoiler": 0
+    },
+    {
+     "category": "cont",
+     "id": "g62",
+     "name": "Future Earth",
+     "rating": 1.68419826030731,
+     "spoiler": 0
+    },
+    {
+     "category": "cont",
+     "id": "g104",
+     "name": "Comedy",
+     "rating": 1.26818180084229,
+     "spoiler": 0
+    },
+    {
+     "category": "cont",
+     "id": "g106",
+     "name": "Hard Science Fiction",
+     "rating": 2.08771920204163,
+     "spoiler": 0
+    },
+    {
+     "category": "cont",
+     "id": "g109",
+     "name": "Hacker Heroine",
+     "rating": 2.06116652488708,
+     "spoiler": 1
+    },
+    {
+     "category": "cont",
+     "id": "g125",
+     "name": "AI Heroine",
+     "rating": 2.68367338180542,
+     "spoiler": 1
+    },
+    {
+     "category": "cont",
+     "id": "g133",
+     "name": "Male Protagonist",
+     "rating": 2.82666659355164,
+     "spoiler": 0
+    },
+    {
+     "category": "tech",
+     "id": "g136",
+     "name": "Multiple Protagonists",
+     "rating": 2.73929834365845,
+     "spoiler": 0
+    },
+    {
+     "category": "cont",
+     "id": "g137",
+     "name": "Adult Protagonist",
+     "rating": 1.60000002384186,
+     "spoiler": 0
+    },
+    {
+     "category": "cont",
+     "id": "g147",
+     "name": "Drama",
+     "rating": 2.37460327148438,
+     "spoiler": 0
+    },
+    {
+     "category": "tech",
+     "id": "g148",
+     "name": "Multiple Endings",
+     "rating": 2.65940713882446,
+     "spoiler": 0
+    },
+    {
+     "category": "tech",
+     "id": "g149",
+     "name": "Enforced Playing Order",
+     "rating": 1.94444441795349,
+     "spoiler": 0
+    },
+    {
+     "category": "cont",
+     "id": "g152",
+     "name": "Amnesia",
+     "rating": 2.84090900421143,
+     "spoiler": 0
+    },
+    {
+     "category": "cont",
+     "id": "g164",
+     "name": "Child Abuse",
+     "rating": 0.678787887096405,
+     "spoiler": 2
+    },
+    {
+     "category": "cont",
+     "id": "g167",
+     "name": "Health Issues",
+     "rating": 2.56164383888245,
+     "spoiler": 1
+    },
+    {
+     "category": "cont",
+     "id": "g168",
+     "name": "Life and Death Drama",
+     "rating": 2.30586194992065,
+     "spoiler": 0
+    },
+    {
+     "category": "tech",
+     "id": "g180",
+     "name": "Early Branching Plot",
+     "rating": 2.55714297294617,
+     "spoiler": 0
+    },
+    {
+     "category": "tech",
+     "id": "g181",
+     "name": "One True End",
+     "rating": 2.90476179122925,
+     "spoiler": 1
+    },
+    {
+     "category": "cont",
+     "id": "g194",
+     "name": "Classic Tsundere Heroine",
+     "rating": 2.22441530227661,
+     "spoiler": 0
+    },
+    {
+     "category": "cont",
+     "id": "g227",
+     "name": "Protagonist's Blood-related Sister as a Heroine",
+     "rating": 2.29293990135193,
+     "spoiler": 2
+    },
+    {
+     "category": "tech",
+     "id": "g235",
+     "name": "No Sexual Content",
+     "rating": 2.72061276435852,
+     "spoiler": 0
+    },
+    {
+     "category": "cont",
+     "id": "g237",
+     "name": "Secret Identity",
+     "rating": 2.5351185798645,
+     "spoiler": 2
+    },
+    {
+     "category": "cont",
+     "id": "g249",
+     "name": "Time Travel",
+     "rating": 2.22888135910034,
+     "spoiler": 2
+    },
+    {
+     "category": "cont",
+     "id": "g250",
+     "name": "Alternate Dimensions",
+     "rating": 1.82755839824677,
+     "spoiler": 2
+    },
+    {
+     "category": "cont",
+     "id": "g269",
+     "name": "Dying Heroine",
+     "rating": 1.6851851940155,
+     "spoiler": 2
+    },
+    {
+     "category": "cont",
+     "id": "g277",
+     "name": "Animals",
+     "rating": 0.476190477609634,
+     "spoiler": 0
+    },
+    {
+     "category": "cont",
+     "id": "g279",
+     "name": "Dogs",
+     "rating": 1,
+     "spoiler": 0
+    },
+    {
+     "category": "cont",
+     "id": "g287",
+     "name": "Immortal Heroine",
+     "rating": 2.67105269432068,
+     "spoiler": 2
+    },
+    {
+     "category": "cont",
+     "id": "g315",
+     "name": "Amusement Park",
+     "rating": 2.45280122756958,
+     "spoiler": 0
+    },
+    {
+     "category": "cont",
+     "id": "g324",
+     "name": "Suspense",
+     "rating": 2.41666674613953,
+     "spoiler": 0
+    },
+    {
+     "category": "cont",
+     "id": "g343",
+     "name": "Twin Sisters as Heroines",
+     "rating": 1.61401093006134,
+     "spoiler": 2
+    },
+    {
+     "category": "tech",
+     "id": "g355",
+     "name": "Brief NVL Scenes",
+     "rating": 2.26534199714661,
+     "spoiler": 0
+    },
+    {
+     "category": "cont",
+     "id": "g373",
+     "name": "Student Heroine",
+     "rating": 2.11591839790344,
+     "spoiler": 0
+    },
+    {
+     "category": "cont",
+     "id": "g454",
+     "name": "Slice of Life",
+     "rating": 1.63636362552643,
+     "spoiler": 0
+    },
+    {
+     "category": "tech",
+     "id": "g459",
+     "name": "Unlockable Routes",
+     "rating": 2.6986300945282,
+     "spoiler": 0
+    },
+    {
+     "category": "tech",
+     "id": "g460",
+     "name": "Alternate Starting Point",
+     "rating": 0.397834271192551,
+     "spoiler": 0
+    },
+    {
+     "category": "cont",
+     "id": "g465",
+     "name": "Adult Heroine",
+     "rating": 2.20000004768372,
+     "spoiler": 0
+    },
+    {
+     "category": "cont",
+     "id": "g508",
+     "name": "Childhood Promise",
+     "rating": 1.4848484992981,
+     "spoiler": 2
+    },
+    {
+     "category": "cont",
+     "id": "g543",
+     "name": "Hacking",
+     "rating": 1.82456135749817,
+     "spoiler": 1
+    },
+    {
+     "category": "tech",
+     "id": "g553",
+     "name": "Multiple Route Mystery",
+     "rating": 2.85964918136597,
+     "spoiler": 0
+    },
+    {
+     "category": "cont",
+     "id": "g580",
+     "name": "Breaking the Fourth Wall",
+     "rating": 2.6538462638855,
+     "spoiler": 2
+    },
+    {
+     "category": "tech",
+     "id": "g596",
+     "name": "Nakige",
+     "rating": 1.04737293720245,
+     "spoiler": 0
+    },
+    {
+     "category": "cont",
+     "id": "g599",
+     "name": "Food Discussions",
+     "rating": 1.25,
+     "spoiler": 0
+    },
+    {
+     "category": "cont",
+     "id": "g603",
+     "name": "Childishly Violent Heroine",
+     "rating": 1.33333337306976,
+     "spoiler": 0
+    },
+    {
+     "category": "tech",
+     "id": "g606",
+     "name": "Branching Plot",
+     "rating": 1.66666662693024,
+     "spoiler": 0
+    },
+    {
+     "category": "tech",
+     "id": "g633",
+     "name": "Other Perspectives",
+     "rating": 1.66666662693024,
+     "spoiler": 0
+    },
+    {
+     "category": "cont",
+     "id": "g650",
+     "name": "Protagonist's Blood-related Mother as a Heroine",
+     "rating": 1.80592596530914,
+     "spoiler": 2
+    },
+    {
+     "category": "tech",
+     "id": "g672",
+     "name": "Bad Ending(s)",
+     "rating": 2.19542026519775,
+     "spoiler": 0
+    },
+    {
+     "category": "cont",
+     "id": "g676",
+     "name": "Flashback",
+     "rating": 2,
+     "spoiler": 0
+    },
+    {
+     "category": "tech",
+     "id": "g683",
+     "name": "Infodumping",
+     "rating": 1.8125,
+     "spoiler": 0
+    },
+    {
+     "category": "tech",
+     "id": "g728",
+     "name": "Protagonist with a Face",
+     "rating": 2.5139422416687,
+     "spoiler": 0
+    },
+    {
+     "category": "tech",
+     "id": "g774",
+     "name": "Protagonist with Partial Voice Acting",
+     "rating": 2.18844985961914,
+     "spoiler": 1
+    },
+    {
+     "category": "cont",
+     "id": "g826",
+     "name": "Genetic Research",
+     "rating": 2.42226266860962,
+     "spoiler": 2
+    },
+    {
+     "category": "cont",
+     "id": "g827",
+     "name": "Clone Heroine",
+     "rating": 2.38579225540161,
+     "spoiler": 2
+    },
+    {
+     "category": "tech",
+     "id": "g868",
+     "name": "Playtime Counter",
+     "rating": 1.06666672229767,
+     "spoiler": 0
+    },
+    {
+     "category": "cont",
+     "id": "g873",
+     "name": "Desperation",
+     "rating": 1.71122992038727,
+     "spoiler": 0
+    },
+    {
+     "category": "cont",
+     "id": "g875",
+     "name": "Twin Tail Heroine",
+     "rating": 2.33333325386047,
+     "spoiler": 0
+    },
+    {
+     "category": "tech",
+     "id": "g876",
+     "name": "Bad Endings with Story",
+     "rating": 2.50909090042114,
+     "spoiler": 0
+    },
+    {
+     "category": "cont",
+     "id": "g926",
+     "name": "Immortal Hero",
+     "rating": 0.77142858505249,
+     "spoiler": 2
+    },
+    {
+     "category": "cont",
+     "id": "g981",
+     "name": "Passage of Time",
+     "rating": 2.35799312591553,
+     "spoiler": 2
+    },
+    {
+     "category": "tech",
+     "id": "g1004",
+     "name": "Metafiction",
+     "rating": 2.30747723579407,
+     "spoiler": 2
+    },
+    {
+     "category": "cont",
+     "id": "g1154",
+     "name": "Philosophy",
+     "rating": 0.992248058319092,
+     "spoiler": 0
+    },
+    {
+     "category": "tech",
+     "id": "g1234",
+     "name": "Unlockable Choices",
+     "rating": 2,
+     "spoiler": 0
+    },
+    {
+     "category": "tech",
+     "id": "g1251",
+     "name": "More Than Seven Endings",
+     "rating": 2.65217399597168,
+     "spoiler": 0
+    },
+    {
+     "category": "cont",
+     "id": "g1366",
+     "name": "Reunion",
+     "rating": 2.7428572177887,
+     "spoiler": 2
+    },
+    {
+     "category": "cont",
+     "id": "g1398",
+     "name": "Mind Screw",
+     "rating": 0.537280678749084,
+     "spoiler": 1
+    },
+    {
+     "category": "tech",
+     "id": "g1447",
+     "name": "Fake Choices",
+     "rating": 0.899999976158142,
+     "spoiler": 0
+    },
+    {
+     "category": "tech",
+     "id": "g1471",
+     "name": "Blind Choices",
+     "rating": 1.91794872283936,
+     "spoiler": 0
+    },
+    {
+     "category": "tech",
+     "id": "g1474",
+     "name": "Ending List",
+     "rating": 2.40740752220154,
+     "spoiler": 0
+    },
+    {
+     "category": "tech",
+     "id": "g1555",
+     "name": "Normal Scene Recollection",
+     "rating": 1.80952382087708,
+     "spoiler": 0
+    },
+    {
+     "category": "tech",
+     "id": "g1642",
+     "name": "Choices with 4 or More Options",
+     "rating": 0.666666686534882,
+     "spoiler": 0
+    },
+    {
+     "category": "tech",
+     "id": "g1643",
+     "name": "Multi-Selection Choices",
+     "rating": 1.5,
+     "spoiler": 0
+    },
+    {
+     "category": "tech",
+     "id": "g1695",
+     "name": "Unlockable Bonus Content",
+     "rating": 1.79347825050354,
+     "spoiler": 0
+    },
+    {
+     "category": "cont",
+     "id": "g1762",
+     "name": "Half-orphan Heroine",
+     "rating": 1.75,
+     "spoiler": 0
+    },
+    {
+     "category": "cont",
+     "id": "g1800",
+     "name": "Part-time Job",
+     "rating": 1.33333337306976,
+     "spoiler": 0
+    },
+    {
+     "category": "cont",
+     "id": "g1852",
+     "name": "Epidemic",
+     "rating": 1,
+     "spoiler": 2
+    },
+    {
+     "category": "tech",
+     "id": "g1903",
+     "name": "Protagonist with a Sprite",
+     "rating": 2.16666674613953,
+     "spoiler": 0
+    },
+    {
+     "category": "cont",
+     "id": "g1920",
+     "name": "Heroine's Mother as a Heroine",
+     "rating": 1.75,
+     "spoiler": 2
+    },
+    {
+     "category": "tech",
+     "id": "g2033",
+     "name": "Unlockable Hero(ine)",
+     "rating": 2.14285707473755,
+     "spoiler": 0
+    },
+    {
+     "category": "cont",
+     "id": "g2083",
+     "name": "Disappearance",
+     "rating": 1.73684215545654,
+     "spoiler": 1
+    },
+    {
+     "category": "tech",
+     "id": "g2159",
+     "name": "Unlockable Event",
+     "rating": 2.28571438789368,
+     "spoiler": 0
+    },
+    {
+     "category": "cont",
+     "id": "g2446",
+     "name": "Pet Support Character",
+     "rating": 1.06666672229767,
+     "spoiler": 0
+    },
+    {
+     "category": "tech",
+     "id": "g2452",
+     "name": "Music Recollection",
+     "rating": 2.33333325386047,
+     "spoiler": 0
+    },
+    {
+     "category": "tech",
+     "id": "g2512",
+     "name": "Chosen Choices Marking",
+     "rating": 2.59999990463257,
+     "spoiler": 0
+    },
+    {
+     "category": "tech",
+     "id": "g2527",
+     "name": "Multiple Common Routes",
+     "rating": 1.71428573131561,
+     "spoiler": 0
+    },
+    {
+     "category": "cont",
+     "id": "g2544",
+     "name": "Amnesiac Protagonist",
+     "rating": 2.28571438789368,
+     "spoiler": 0
+    },
+    {
+     "category": "tech",
+     "id": "g2635",
+     "name": "Unlockable Epilogue",
+     "rating": 1.875,
+     "spoiler": 1
+    },
+    {
+     "category": "cont",
+     "id": "g2978",
+     "name": "Stranded",
+     "rating": 1.77777779102325,
+     "spoiler": 0
+    },
+    {
+     "category": "tech",
+     "id": "g3099",
+     "name": "Restart from Chapter Index",
+     "rating": 2,
+     "spoiler": 0
+    },
+    {
+     "category": "tech",
+     "id": "g3131",
+     "name": "Forced Auto-Read Sections",
+     "rating": 1.60000002384186,
+     "spoiler": 0
+    },
+    {
+     "category": "cont",
+     "id": "g3171",
+     "name": "High School Student Heroine",
+     "rating": 2,
+     "spoiler": 0
+    },
+    {
+     "category": "tech",
+     "id": "g3182",
+     "name": "Different Love Interest(s) Per Protagonist",
+     "rating": 2.5,
+     "spoiler": 0
+    },
+    {
+     "category": "ero",
+     "id": "g3247",
+     "name": "Off Screen Sex Only",
+     "rating": 2.22222232818604,
+     "spoiler": 2
+    },
+    {
+     "category": "tech",
+     "id": "g3438",
+     "name": "Has Window Transparency Setting",
+     "rating": 2.20000004768372,
+     "spoiler": 0
+    },
+    {
+     "category": "cont",
+     "id": "g3721",
+     "name": "Survival Focus",
+     "rating": 2,
+     "spoiler": 0
+    },
+    {
+     "category": "cont",
+     "id": "g579",
+     "name": "Player as a Character",
+     "rating": 2.2875816822052,
+     "spoiler": 2
+    },
+    {
+     "category": "cont",
+     "id": "g2380",
+     "name": "Time Jump",
+     "rating": 3,
+     "spoiler": 2
+    },
+    {
+     "category": "cont",
+     "id": "g45",
+     "name": "Corporations",
+     "rating": 1.93650794029236,
+     "spoiler": 1
+    },
+    {
+     "category": "cont",
+     "id": "g789",
+     "name": "Thriller",
+     "rating": 2,
+     "spoiler": 0
+    },
+    {
+     "category": "cont",
+     "id": "g333",
+     "name": "Summoning",
+     "rating": 1,
+     "spoiler": 2
+    },
+    {
+     "category": "cont",
+     "id": "g364",
+     "name": "Espionage",
+     "rating": 1,
+     "spoiler": 1
+    },
+    {
+     "category": "cont",
+     "id": "g2103",
+     "name": "Robots",
+     "rating": 1,
+     "spoiler": 2
+    },
+    {
+     "category": "cont",
+     "id": "g3164",
+     "name": "Completely Avoidable Heroine Death",
+     "rating": 2,
+     "spoiler": 2
+    },
+    {
+     "category": "cont",
+     "id": "g1851",
+     "name": "Biological Weapon",
+     "rating": 2.03703713417053,
+     "spoiler": 2
+    },
+    {
+     "category": "cont",
+     "id": "g3166",
+     "name": "Completely Avoidable Hero Death",
+     "rating": 1.04999995231628,
+     "spoiler": 2
+    },
+    {
+     "category": "cont",
+     "id": "g1539",
+     "name": "Timid Hero",
+     "rating": 1.5,
+     "spoiler": 0
+    },
+    {
+     "category": "cont",
+     "id": "g530",
+     "name": "Tomboy Heroine",
+     "rating": 1.86718463897705,
+     "spoiler": 0
+    },
+    {
+     "category": "cont",
+     "id": "g527",
+     "name": "Heroine with Gothic Look",
+     "rating": 1,
+     "spoiler": 0
+    },
+    {
+     "category": "cont",
+     "id": "g3799",
+     "name": "2030s",
+     "rating": 2.25,
+     "spoiler": 2
+    },
+    {
+     "category": "cont",
+     "id": "g867",
+     "name": "Spring",
+     "rating": 2.5,
+     "spoiler": 0
+    },
+    {
+     "category": "tech",
+     "id": "g1733",
+     "name": "Long Common Route",
+     "rating": 2,
+     "spoiler": 0
+    },
+    {
+     "category": "cont",
+     "id": "g3558",
+     "name": "Laboratory",
+     "rating": 1.66666662693024,
+     "spoiler": 1
+    },
+    {
+     "category": "tech",
+     "id": "g2321",
+     "name": "Friendship Route",
+     "rating": 2,
+     "spoiler": 1
+    },
+    {
+     "category": "cont",
+     "id": "g245",
+     "name": "Fictional Island Near Futuristic Japan",
+     "rating": 2.58885860443115,
+     "spoiler": 0
+    },
+    {
+     "category": "tech",
+     "id": "g1923",
+     "name": "Friendship Ending",
+     "rating": 2,
+     "spoiler": 1
+    },
+    {
+     "category": "cont",
+     "id": "g484",
+     "name": "Submarine",
+     "rating": 0.19791667163372,
+     "spoiler": 1
+    },
+    {
+     "category": "cont",
+     "id": "g461",
+     "name": "Heroine with Zettai Ryouiki",
+     "rating": 1.86763691902161,
+     "spoiler": 0
+    },
+    {
+     "category": "cont",
+     "id": "g681",
+     "name": "Energetic Heroine",
+     "rating": 2.57575750350952,
+     "spoiler": 0
+    },
+    {
+     "category": "cont",
+     "id": "g3397",
+     "name": "2010s",
+     "rating": 2,
+     "spoiler": 0
+    },
+    {
+     "category": "tech",
+     "id": "g559",
+     "name": "Protagonist Selection",
+     "rating": 2.3693380355835,
+     "spoiler": 0
+    },
+    {
+     "category": "cont",
+     "id": "g3295",
+     "name": "Encasement",
+     "rating": 1.25,
+     "spoiler": 1
+    },
+    {
+     "category": "cont",
+     "id": "g215",
+     "name": "Family",
+     "rating": 2,
+     "spoiler": 2
+    },
+    {
+     "category": "cont",
+     "id": "g3311",
+     "name": "Animal Cruelty",
+     "rating": 1,
+     "spoiler": 1
+    },
+    {
+     "category": "cont",
+     "id": "g3748",
+     "name": "Amnesiac Hero",
+     "rating": 2.33333325386047,
+     "spoiler": 1
+    },
+    {
+     "category": "cont",
+     "id": "g1629",
+     "name": "Chuunibyou Heroine",
+     "rating": 0.5,
+     "spoiler": 0
+    },
+    {
+     "category": "cont",
+     "id": "g3174",
+     "name": "Completely Avoidable Protagonist Death",
+     "rating": 1.33333337306976,
+     "spoiler": 2
+    },
+    {
+     "category": "cont",
+     "id": "g1312",
+     "name": "University Student Heroine",
+     "rating": 2,
+     "spoiler": 0
+    },
+    {
+     "category": "cont",
+     "id": "g1274",
+     "name": "Sexual Innuendo",
+     "rating": 1.00334453582764,
+     "spoiler": 1
+    },
+    {
+     "category": "cont",
+     "id": "g1971",
+     "name": "Heroine with Children",
+     "rating": 2.25,
+     "spoiler": 2
+    },
+    {
+     "category": "cont",
+     "id": "g4030",
+     "name": "Golden Week",
+     "rating": 1.5,
+     "spoiler": 0
+    },
+    {
+     "category": "cont",
+     "id": "g107",
+     "name": "Kuudere Heroine",
+     "rating": 1.58410143852234,
+     "spoiler": 0
+    },
+    {
+     "category": "cont",
+     "id": "g602",
+     "name": "Tsundere Heroine",
+     "rating": 1.02857148647308,
+     "spoiler": 0
+    },
+    {
+     "category": "cont",
+     "id": "g4036",
+     "name": "Swimming",
+     "rating": 1,
+     "spoiler": 1
+    },
+    {
+     "category": "cont",
+     "id": "g4042",
+     "name": "Archaeology",
+     "rating": 1,
+     "spoiler": 1
+    },
+    {
+     "category": "cont",
+     "id": "g3301",
+     "name": "Underwater",
+     "rating": 2.81818175315857,
+     "spoiler": 0
+    },
+    {
+     "category": "cont",
+     "id": "g1185",
+     "name": "University Student Protagonist",
+     "rating": 2.33333325386047,
+     "spoiler": 0
+    },
+    {
+     "category": "cont",
+     "id": "g3452",
+     "name": "Non-Chronological",
+     "rating": 3,
+     "spoiler": 2
+    },
+    {
+     "category": "cont",
+     "id": "g2534",
+     "name": "Heroine with a Sundress",
+     "rating": 2.5,
+     "spoiler": 0
+    },
+    {
+     "category": "cont",
+     "id": "g439",
+     "name": "Immortal Protagonist",
+     "rating": 1.5,
+     "spoiler": 2
+    },
+    {
+     "category": "cont",
+     "id": "g110",
+     "name": "Imouto-type Heroine",
+     "rating": 1.5,
+     "spoiler": 1
+    },
+    {
+     "category": "cont",
+     "id": "g1184",
+     "name": "High School Student Protagonist",
+     "rating": 2,
+     "spoiler": 2
+    },
+    {
+     "category": "tech",
+     "id": "g1246",
+     "name": "Built-in Encyclopedia",
+     "rating": 1,
+     "spoiler": 0
+    },
+    {
+     "category": "cont",
+     "id": "g1607",
+     "name": "Pretending Hero",
+     "rating": 2.5,
+     "spoiler": 2
+    },
+    {
+     "category": "cont",
+     "id": "g692",
+     "name": "Proactive Protagonist",
+     "rating": 2.5,
+     "spoiler": 0
+    },
+    {
+     "category": "cont",
+     "id": "g617",
+     "name": "Hotblooded Protagonist",
+     "rating": 2.5,
+     "spoiler": 0
+    },
+    {
+     "category": "tech",
+     "id": "g1403",
+     "name": "Varying Ending Songs",
+     "rating": 1.66666662693024,
+     "spoiler": 0
+    },
+    {
+     "category": "cont",
+     "id": "g773",
+     "name": "Conspiracy",
+     "rating": 1.66666662693024,
+     "spoiler": 1
+    },
+    {
+     "category": "cont",
+     "id": "g3167",
+     "name": "Unavoidable Protagonist Death",
+     "rating": 2.66666674613953,
+     "spoiler": 2
+    },
+    {
+     "category": "tech",
+     "id": "g3692",
+     "name": "Varied Text Boxes",
+     "rating": 2,
+     "spoiler": 0
+    },
+    {
+     "category": "cont",
+     "id": "g2056",
+     "name": "Guide Heroine",
+     "rating": 1.66666662693024,
+     "spoiler": 0
+    },
+    {
+     "category": "cont",
+     "id": "g1159",
+     "name": "Protagonist's Blood-related Daughter as a Heroine",
+     "rating": 2.5,
+     "spoiler": 2
+    },
+    {
+     "category": "cont",
+     "id": "g775",
+     "name": "Orphan Heroine",
+     "rating": 1.5,
+     "spoiler": 1
+    },
+    {
+     "category": "tech",
+     "id": "g2652",
+     "name": "No Auto Function",
+     "rating": 2.25,
+     "spoiler": 0
+    },
+    {
+     "category": "cont",
+     "id": "g3823",
+     "name": "Nightmare",
+     "rating": 1,
+     "spoiler": 1
+    },
+    {
+     "category": "tech",
+     "id": "g1475",
+     "name": "Mid-game Videos",
+     "rating": 1.79999995231628,
+     "spoiler": 0
+    },
+    {
+     "category": "cont",
+     "id": "g1055",
+     "name": "Resurrection",
+     "rating": 1.5,
+     "spoiler": 2
+    },
+    {
+     "category": "cont",
+     "id": "g1265",
+     "name": "Sacrifice",
+     "rating": 2,
+     "spoiler": 2
+    },
+    {
+     "category": "cont",
+     "id": "g1041",
+     "name": "Possession",
+     "rating": 2.5,
+     "spoiler": 1
+    },
+    {
+     "category": "cont",
+     "id": "g2528",
+     "name": "Airhead Hero",
+     "rating": 1.5,
+     "spoiler": 0
+    },
+    {
+     "category": "cont",
+     "id": "g154",
+     "name": "Loli Heroine",
+     "rating": 1.52895927429199,
+     "spoiler": 0
+    },
+    {
+     "category": "cont",
+     "id": "g293",
+     "name": "Confinement",
+     "rating": 2.98850584030151,
+     "spoiler": 0
+    },
+    {
+     "category": "tech",
+     "id": "g2359",
+     "name": "Completion Status Indicator",
+     "rating": 2,
+     "spoiler": 0
+    },
+    {
+     "category": "cont",
+     "id": "g96",
+     "name": "Romance",
+     "rating": 2.12676048278809,
+     "spoiler": 0
+    },
+    {
+     "category": "tech",
+     "id": "g3176",
+     "name": "Brief Third-person Narrative Sections",
+     "rating": 2,
+     "spoiler": 0
+    },
+    {
+     "category": "cont",
+     "id": "g812",
+     "name": "Scientist Heroine",
+     "rating": 1.5,
+     "spoiler": 1
+    },
+    {
+     "category": "cont",
+     "id": "g3286",
+     "name": "Homeless Heroine",
+     "rating": 1.5,
+     "spoiler": 2
+    },
+    {
+     "category": "cont",
+     "id": "g3534",
+     "name": "Marine Mammals",
+     "rating": 1,
+     "spoiler": 0
+    },
+    {
+     "category": "cont",
+     "id": "g2243",
+     "name": "Observer Protagonist",
+     "rating": 3,
+     "spoiler": 2
+    },
+    {
+     "category": "tech",
+     "id": "g1467",
+     "name": "Meaningless Choices",
+     "rating": 1.25,
+     "spoiler": 0
+    },
+    {
+     "category": "cont",
+     "id": "g444",
+     "name": "Revenge",
+     "rating": 1.5,
+     "spoiler": 2
+    },
+    {
+     "category": "tech",
+     "id": "g1005",
+     "name": "Date Display",
+     "rating": 2.28571438789368,
+     "spoiler": 0
+    },
+    {
+     "category": "cont",
+     "id": "g349",
+     "name": "Time Loop",
+     "rating": 2,
+     "spoiler": 1
+    },
+    {
+     "category": "cont",
+     "id": "g1212",
+     "name": "Student Club Member Heroine",
+     "rating": 1.5,
+     "spoiler": 0
+    },
+    {
+     "category": "cont",
+     "id": "g1789",
+     "name": "Paranoia",
+     "rating": 1,
+     "spoiler": 0
+    },
+    {
+     "category": "cont",
+     "id": "g1390",
+     "name": "Future Forecasting",
+     "rating": 2.5,
+     "spoiler": 2
+    },
+    {
+     "category": "cont",
+     "id": "g3137",
+     "name": "Non-sexual Child Abuse",
+     "rating": 2,
+     "spoiler": 2
+    },
+    {
+     "category": "tech",
+     "id": "g1479",
+     "name": "Location Display",
+     "rating": 1.5,
+     "spoiler": 0
+    },
+    {
+     "category": "tech",
+     "id": "g779",
+     "name": "Unreliable Narrator",
+     "rating": 2.5,
+     "spoiler": 2
+    },
+    {
+     "category": "cont",
+     "id": "g3027",
+     "name": "Suicidal Heroine",
+     "rating": 1.66666662693024,
+     "spoiler": 2
+    },
+    {
+     "category": "cont",
+     "id": "g900",
+     "name": "Protagonist's Twin as a Heroine",
+     "rating": 2.41499996185303,
+     "spoiler": 2
+    },
+    {
+     "category": "cont",
+     "id": "g2793",
+     "name": "On the Run",
+     "rating": 1.5,
+     "spoiler": 2
+    },
+    {
+     "category": "cont",
+     "id": "g1236",
+     "name": "Memory Alteration",
+     "rating": 1.89999997615814,
+     "spoiler": 2
+    },
+    {
+     "category": "cont",
+     "id": "g715",
+     "name": "Kanji Puns",
+     "rating": 1,
+     "spoiler": 1
+    },
+    {
+     "category": "tech",
+     "id": "g292",
+     "name": "Female Protagonist for a Short Time",
+     "rating": 1.5,
+     "spoiler": 2
+    },
+    {
+     "category": "cont",
+     "id": "g2513",
+     "name": "Pragmatic Heroine",
+     "rating": 1.5,
+     "spoiler": 0
+    },
+    {
+     "category": "tech",
+     "id": "g546",
+     "name": "Narrating Others' Thoughts",
+     "rating": 2,
+     "spoiler": 1
+    },
+    {
+     "category": "cont",
+     "id": "g1347",
+     "name": "Kidnapping",
+     "rating": 1,
+     "spoiler": 0
+    },
+    {
+     "category": "cont",
+     "id": "g2024",
+     "name": "Mischievous Hero",
+     "rating": 1,
+     "spoiler": 1
+    },
+    {
+     "category": "tech",
+     "id": "g1267",
+     "name": "Super Deformed Sprites",
+     "rating": 1.5,
+     "spoiler": 0
+    },
+    {
+     "category": "cont",
+     "id": "g108",
+     "name": "Genius Heroine",
+     "rating": 1,
+     "spoiler": 0
+    },
+    {
+     "category": "tech",
+     "id": "g1481",
+     "name": "Multiple Credit Rolls",
+     "rating": 2.5,
+     "spoiler": 0
+    },
+    {
+     "category": "cont",
+     "id": "g3415",
+     "name": "Heroine with Small Breasts (Non-Loli)",
+     "rating": 2,
+     "spoiler": 0
+    },
+    {
+     "category": "cont",
+     "id": "g2186",
+     "name": "Tall Heroine",
+     "rating": 1,
+     "spoiler": 0
+    },
+    {
+     "category": "cont",
+     "id": "g820",
+     "name": "Orphan Protagonist",
+     "rating": 1.5,
+     "spoiler": 1
+    },
+    {
+     "category": "cont",
+     "id": "g1673",
+     "name": "Jealousy",
+     "rating": 1,
+     "spoiler": 1
+    },
+    {
+     "category": "cont",
+     "id": "g172",
+     "name": "Father Support Character",
+     "rating": 1.5,
+     "spoiler": 1
+    },
+    {
+     "category": "cont",
+     "id": "g2296",
+     "name": "Middle School Student Heroine",
+     "rating": 2.5,
+     "spoiler": 0
+    },
+    {
+     "category": "cont",
+     "id": "g2089",
+     "name": "Protagonist with Children",
+     "rating": 1.5,
+     "spoiler": 2
+    },
+    {
+     "category": "cont",
+     "id": "g3133",
+     "name": "Human Childbirth",
+     "rating": 1.5,
+     "spoiler": 2
+    }
+   ],
+   "title": "Ever17 -the out of infinity-",
+   "titles": [
+    {
+     "lang": "en",
+     "latin": null,
+     "main": false,
+     "official": true,
+     "title": "Ever17 -out of infinity-"
+    },
+    {
+     "lang": "ja",
+     "latin": null,
+     "main": true,
+     "official": true,
+     "title": "Ever17 -the out of infinity-"
+    },
+    {
+     "lang": "zh-Hans",
+     "latin": "Shikong Lunhui",
+     "main": false,
+     "official": true,
+     "title": "时空轮回"
+    },
+    {
+     "lang": "zh-Hant",
+     "latin": "Shiguang de Jiban",
+     "main": false,
+     "official": true,
+     "title": "時光的羈絆"
+    }
+   ],
+   "votecount": 8860
+  }
+ ]
+}

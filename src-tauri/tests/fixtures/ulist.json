@@ -1,0 +1,36 @@
+{
+  "more": false,
+  "results": [
+    {
+      "id": "v1001", "vote": 85, "started": "2025-03-01", "finished": "2025-04-10", "notes": "Loved the ending.",
+      "lastmod": 1735000000, "labels": [{ "id": 2 }, { "id": 7 }, { "id": 10 }],
+      "releases": [{ "id": "r5001", "list_status": 2 }],
+      "vn": { "title": "Lanterns Over Hoshimi Bay", "alttitle": "星見湾のランタン" }
+    },
+    {
+      "id": "v1002", "vote": 75, "started": null, "finished": null, "notes": "",
+      "lastmod": 1749513600, "labels": [{ "id": 1 }, { "id": 7 }], "releases": [],
+      "vn": { "title": "Clockwork Requiem", "alttitle": null }
+    },
+    {
+      "id": "v1003", "vote": null, "started": null, "finished": null, "notes": null,
+      "lastmod": 1743465600, "labels": [], "releases": [],
+      "vn": { "title": "Velvet Midnight", "alttitle": null }
+    },
+    {
+      "id": "v1004", "vote": 70, "started": null, "finished": null, "notes": null,
+      "lastmod": 1743465600, "labels": [{ "id": 3 }, { "id": 7 }], "releases": [],
+      "vn": { "title": "Paper Planets", "alttitle": "紙の惑星" }
+    },
+    {
+      "id": "v1005", "vote": null, "started": null, "finished": null, "notes": null,
+      "lastmod": 1743465600, "labels": [{ "id": 5 }], "releases": [],
+      "vn": { "title": "Moonlit Tea House", "alttitle": null }
+    },
+    {
+      "id": "v1006", "vote": null, "started": "2025-06-15", "finished": null, "notes": null,
+      "lastmod": 1750000000, "labels": [{ "id": 1 }], "releases": [{ "id": "r5006", "list_status": 1 }],
+      "vn": { "title": "Static Signal", "alttitle": null }
+    }
+  ]
+}

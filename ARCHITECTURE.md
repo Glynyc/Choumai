@@ -1,0 +1,107 @@
+# Architecture
+
+Choumai is a [Tauri 2](https://tauri.app) app: a Rust backend (database, VNDB client, launching and tracking) and a Svelte 5 + TypeScript frontend (a plain Vite SPA, no SvelteKit). The frontend talks to the backend only through Tauri commands (`src/lib/api.ts` ↔ `src-tauri/src/commands.rs`, `vndb_commands.rs`).
+
+## Stack
+
+| Area | Choice |
+|---|---|
+| Frontend | Svelte 5 + TypeScript + Vite |
+| Backend | Tauri 2, Rust, tokio. The `tauri` crate and `@tauri-apps/api`/`cli` stay on the same minor version. |
+| Database | SQLite via `rusqlite` (bundled) + `rusqlite_migration`; one `Mutex<Connection>` in Tauri state, WAL mode |
+| HTTP | `reqwest` with rustls |
+| Secrets | `keyring` v3: Secret Service on Linux (KWallet/GNOME Keyring), Credential Manager on Windows |
+| Images | `<data>/images/<kind>/<id>.<ext>`, served through Tauri's asset protocol |
+| Process tracking (Linux) | an env marker plus a `/proc` scan, and a per-launch session host that is the child subreaper |
+
+## Source layout
+
+```
+src/
+  lib/            api.ts (commands), types.ts, stores/, and pure, tested logic:
+                  stats.ts (My Stats), compare.ts (Friends), releases.ts, routes.ts, blur.ts,
+                  vndbid.ts, confirm.ts, chartColors.ts
+  components/     the UI (library grid/list, detail modal and its tabs, settings, stats, friends,
+                  dialogs, charts/)
+  dev/            the browser mock backend (`?mock`) and the modal layout check
+src-tauri/src/
+  lib.rs          app setup and command registration
+  paths.rs        where data lives
+  commands.rs     library, installs, settings, backups, import
+  vndb_commands.rs VNDB account, sync, refresh jobs, friends
+  secrets.rs      the VNDB token (keyring only)
+  import.rs       importing a library from another Choumai data folder
+  db/             schema migrations (sql/), games, installs, sessions, labels, ownership, routes,
+                  friends, settings, stats, backups, the VNDB cache
+  vndb/           API client (rate limiting, retries, pagination), filters, BBCode → HTML, fetch,
+                  images, list sync (import), write-back, friends
+  launch/         command building, runners (Wine/umu), desktop environment, session host,
+                  process tracker, dependency checks and prefix tools
+scripts/          dev server wrapper, tauri wrapper (dev log), release build, public export,
+                  check:grid (WebKitGTK layout check)
+```
+
+## Data
+
+App data (database, images, backups, Wine prefixes, logs) is in:
+
+1. `$VNL_DATA_DIR` if set,
+2. `./dev-data/` in debug builds,
+3. the per-user app data folder in release builds (`~/.local/share/app.choumai.launcher/` on Linux).
+
+### Database model
+
+A **game** is one VN: one VNDB entry, or a local entry not matched to VNDB. Launch settings and play sessions belong to **installs**.
+
+- `games`: title, VNDB ID (unique, optional), notes, my score (×10 like VNDB), start/finish dates, default and last-used install, sync timestamps.
+- `installs`: per game; executable, working dir, arguments, runner (`native|wine|umu`), prefix, Proton version, Japanese locale, environment, wrapper command, platform, linked release. Removing an install archives it, and its playtime still counts.
+- `sessions`: per install; start, heartbeat, end, duration, status (`running|ok|recovered|failed`), log file.
+- `labels` + `game_labels`, optionally linked to VNDB labels.
+- `release_ownership`: my data about a release (list status, store, URL, DRM, notes). `install_patches`: patch releases applied to an install.
+- `routes`: per-game route checklists (local only).
+- `friends`, `friend_labels`, `friend_entries`, `friend_releases`: cached public lists of other VNDB users.
+- `settings` (key/value; the backend only accepts keys on its allow-list) and `vndb_outbox` (failed write-backs waiting for retry).
+- The **VNDB cache** (`vndb_vns`, `vndb_releases`, `vndb_characters`, `vndb_staff`, their link tables, `vndb_images`, search cache) holds query columns plus the raw JSON, and can always be rebuilt.
+
+Playtime, last played and play count are summed over all of a game's installs, including archived ones.
+
+Migrations live in `src-tauri/src/db/sql/`. Before any pending migration the database is backed up (`VACUUM INTO` + integrity check), and a failed backup aborts the migration. There's also a daily backup with retention, manual backups and restore (`db/backup.rs`, `Db::replace_with`).
+
+## VNDB
+
+- **Client** (`vndb/client.rs`): a single request queue behind a token bucket under VNDB's 200 requests / 5 minutes, backoff on 429/5xx, internal pagination, pages of at most 100 results, and only the fields that are needed. Every request sends a `Choumai/<version> (+repository URL)` User-Agent (`net.rs`).
+- **Networking** (`net.rs`): DNS answers are interleaved by address family with a short connect timeout. After a connect failure the session prefers IPv4, which covers networks with broken IPv6. Interactive actions run in `client::fail_fast`, where a network error isn't retried.
+- **Metadata** (`vndb/fetch.rs`): `/vn`, `/release`, `/character` and `/staff` for each library VN, plus covers, character images and release images (at most 4 downloads at a time). Descriptions are converted from BBCode to safe HTML in Rust.
+- **Account** (`secrets.rs`, `vndb/account.rs`): the token lives only in the system keyring (in memory for the session when there's no keyring). It has a redacted `Debug` and isn't serialisable, and error messages never contain it.
+- **List import** (`vndb/sync.rs`): reads the user's list, builds a preview grouped into updates, conflicts, match suggestions and new VNs, and applies only what the user accepts. Per-field timestamps decide which side changed.
+- **Write-back** (`vndb/writeback.rs`): off by default. Changes are planned into exact requests under one-time IDs, shown to the user, and sent only after confirmation. Failures go to an outbox for retry.
+- **Friends** (`vndb/friends.rs`): other users' public lists are read **without a token** and never written to.
+
+## Launching and playtime (Linux)
+
+1. A `running` session row is created with a fresh marker.
+2. Choumai starts itself as `choumai --session-host` with the launch spec. The host calls `setsid` (the game survives closing Choumai) and becomes the child subreaper. It starts the game with `VNL_SESSION=<marker>` and its output going to the session log, then reaps every descendant.
+3. A tracker scans `/proc` every 2 s. Session members are processes carrying the marker plus everything under the host. Wine infrastructure (`wineserver`, `services.exe`, …) and helpers (editors, browsers, `xdg-open`) don't count. The session ends when the last member was seen. Sessions under 10 s, or with no member ever seen, are `failed` and don't count as playtime.
+4. On startup, `running` sessions reattach if their processes are alive; otherwise they're closed as `recovered`.
+
+**Runners** (`launch/runners.rs`): `native` (ELF or `#!` scripts), `wine` (`wine <exe>` with `WINEPREFIX`), `umu` (`umu-run` with `WINEPREFIX`, `GAMEID`, `PROTONPATH`). The environment is layered in this order: desktop session, then runner, then Japanese locale, then the install's own variables, then the marker. While Wine/Proton is still preparing a prefix, the session waits, and the session start moves to the game's first appearance.
+
+**Windows (planned):** start the game suspended, assign it to a Job Object, resume it, and poll the job.
+
+## Frontend notes
+
+- Every statistic is computed in pure, tested modules (`src/lib/stats.ts`, `compare.ts`) from one backend read, so stats work offline and use local days.
+- Charts are small SVG components (`components/charts/`) with a fixed, validated categorical palette, hover tooltips and a screen-reader table.
+- Menus and popovers inside the modal are portalled (`src/lib/portal.ts`) so blurred panels can't hide them.
+- Confirmations use the in-app `ui.confirm` (`src/lib/confirm.ts`), never the native `confirm()`. In Tauri the native one can return a Promise, which is always truthy.
+- The detail modal's right panel has exactly one scroll area; `src/dev/layout-check.ts` asserts nothing overlaps.
+
+## Dev server
+
+- Component CSS is injected from each component's JS in dev (`emitCss` only for builds). Separate style modules depend on an in-memory cache that a fresh server or a compile error can miss, and Vite then reads the raw `.svelte` file as CSS.
+- All dependencies are pre-bundled up front (`optimizeDeps.include = APP_DEPS`, checked by a test), so Vite never discovers one mid-session and reloads the page.
+- A dev-only plugin sends `Cache-Control: no-store` (WebKitGTK replays cached subresources otherwise) and answers stray style-module requests itself.
+
+## Release builds
+
+`npm run release` builds the RPM and AppImage with `--remap-path-prefix`, so no build-machine path ends up in the binary, and then checks the binary for leftovers. The desktop entry template is `src-tauri/linux/choumai.desktop`. Its `StartupWMClass` matches the Wayland app id (`choumai`), so the task manager shows the right icon.

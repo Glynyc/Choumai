@@ -1,0 +1,4575 @@
+{
+ "more": false,
+ "results": [
+  {
+   "alttitle": "Fate/stay night 体験版",
+   "extlinks": [
+    {
+     "id": "http://www.typemoon.com/dl/dl_fate.html#fatetrial",
+     "label": "Official website",
+     "name": "website",
+     "url": "http://www.typemoon.com/dl/dl_fate.html#fatetrial"
+    }
+   ],
+   "freeware": true,
+   "has_ero": false,
+   "id": "r349",
+   "images": [],
+   "languages": [
+    {
+     "lang": "ja",
+     "latin": "Fate/Stay Night - Trial Edition",
+     "main": true,
+     "mtl": false,
+     "title": "Fate/stay night 体験版"
+    }
+   ],
+   "media": [
+    {
+     "medium": "in",
+     "qty": 0
+    }
+   ],
+   "minage": 15,
+   "official": true,
+   "patch": false,
+   "platforms": [
+    "win"
+   ],
+   "producers": [
+    {
+     "developer": true,
+     "id": "p6",
+     "name": "TYPE-MOON",
+     "original": null,
+     "publisher": true
+    }
+   ],
+   "released": "2003-10-21",
+   "title": "Fate/Stay Night - Trial Edition",
+   "uncensored": null,
+   "vns": [
+    {
+     "id": "v11",
+     "rtype": "trial"
+    }
+   ],
+   "voiced": 1
+  },
+  {
+   "alttitle": "Fate/stay night 初回限定版",
+   "extlinks": [
+    {
+     "id": "http://www.typemoon.com/products/fate/index.html",
+     "label": "Official website",
+     "name": "website",
+     "url": "http://www.typemoon.com/products/fate/index.html"
+    },
+    {
+     "id": "3254",
+     "label": "ErogameScape",
+     "name": "egs",
+     "url": "https://erogamescape.dyndns.org/~ap2/ero/toukei_kaiseki/game.php?game=3254"
+    },
+    {
+     "id": "28263",
+     "label": "Getchu",
+     "name": "getchu",
+     "url": "http://www.getchu.com/item/28263"
+    }
+   ],
+   "freeware": false,
+   "has_ero": true,
+   "id": "r350",
+   "images": [
+    {
+     "dims": [
+      1004,
+      1213
+     ],
+     "id": "cv81917",
+     "languages": null,
+     "sexual": 0,
+     "type": "pkgfront",
+     "url": "https://t.vndb.org/cv/17/81917.jpg",
+     "violence": 0
+    }
+   ],
+   "languages": [
+    {
+     "lang": "ja",
+     "latin": "Fate/Stay Night - First Press Limited Edition",
+     "main": true,
+     "mtl": false,
+     "title": "Fate/stay night 初回限定版"
+    }
+   ],
+   "media": [
+    {
+     "medium": "cd",
+     "qty": 3
+    }
+   ],
+   "minage": 18,
+   "official": true,
+   "patch": false,
+   "platforms": [
+    "win"
+   ],
+   "producers": [
+    {
+     "developer": true,
+     "id": "p6",
+     "name": "TYPE-MOON",
+     "original": null,
+     "publisher": true
+    }
+   ],
+   "released": "2004-01-30",
+   "title": "Fate/Stay Night - First Press Limited Edition",
+   "uncensored": false,
+   "vns": [
+    {
+     "id": "v11",
+     "rtype": "complete"
+    }
+   ],
+   "voiced": 1
+  },
+  {
+   "alttitle": "Fate/stay night 通常版",
+   "extlinks": [
+    {
+     "id": "http://www.typemoon.com/products/fate/index.html",
+     "label": "Official website",
+     "name": "website",
+     "url": "http://www.typemoon.com/products/fate/index.html"
+    },
+    {
+     "id": "3254",
+     "label": "ErogameScape",
+     "name": "egs",
+     "url": "https://erogamescape.dyndns.org/~ap2/ero/toukei_kaiseki/game.php?game=3254"
+    },
+    {
+     "id": "44601",
+     "label": "Getchu",
+     "name": "getchu",
+     "url": "http://www.getchu.com/item/44601"
+    }
+   ],
+   "freeware": false,
+   "has_ero": true,
+   "id": "r745",
+   "images": [
+    {
+     "dims": [
+      349,
+      496
+     ],
+     "id": "cv75598",
+     "languages": null,
+     "sexual": 0,
+     "type": "pkgfront",
+     "url": "https://t.vndb.org/cv/98/75598.jpg",
+     "violence": 0
+    }
+   ],
+   "languages": [
+    {
+     "lang": "ja",
+     "latin": "Fate/Stay Night - Regular Edition",
+     "main": true,
+     "mtl": false,
+     "title": "Fate/stay night 通常版"
+    }
+   ],
+   "media": [
+    {
+     "medium": "cd",
+     "qty": 3
+    }
+   ],
+   "minage": 18,
+   "official": true,
+   "patch": false,
+   "platforms": [
+    "win"
+   ],
+   "producers": [
+    {
+     "developer": true,
+     "id": "p6",
+     "name": "TYPE-MOON",
+     "original": null,
+     "publisher": true
+    }
+   ],
+   "released": "2004-03-26",
+   "title": "Fate/Stay Night - Regular Edition",
+   "uncensored": false,
+   "vns": [
+    {
+     "id": "v11",
+     "rtype": "complete"
+    }
+   ],
+   "voiced": 1
+  },
+  {
+   "alttitle": null,
+   "extlinks": [
+    {
+     "id": "http://www.insani.org/fate.html",
+     "label": "Official website",
+     "name": "website",
+     "url": "http://www.insani.org/fate.html"
+    }
+   ],
+   "freeware": true,
+   "has_ero": false,
+   "id": "r351",
+   "images": [],
+   "languages": [
+    {
+     "lang": "en",
+     "latin": null,
+     "main": true,
+     "mtl": false,
+     "title": "Fate/Stay Night - Trial Edition"
+    }
+   ],
+   "media": [
+    {
+     "medium": "in",
+     "qty": 0
+    }
+   ],
+   "minage": 15,
+   "official": false,
+   "patch": false,
+   "platforms": [
+    "win"
+   ],
+   "producers": [
+    {
+     "developer": false,
+     "id": "p12",
+     "name": "insani",
+     "original": null,
+     "publisher": true
+    }
+   ],
+   "released": "2004-10-04",
+   "title": "Fate/Stay Night - Trial Edition",
+   "uncensored": null,
+   "vns": [
+    {
+     "id": "v11",
+     "rtype": "trial"
+    }
+   ],
+   "voiced": 1
+  },
+  {
+   "alttitle": null,
+   "extlinks": [
+    {
+     "id": "http://bbs.ruliweb.com/game/pc/79147/board/read/1888720",
+     "label": "Official website",
+     "name": "website",
+     "url": "http://bbs.ruliweb.com/game/pc/79147/board/read/1888720"
+    }
+   ],
+   "freeware": true,
+   "has_ero": true,
+   "id": "r64195",
+   "images": [],
+   "languages": [
+    {
+     "lang": "ko",
+     "latin": null,
+     "main": true,
+     "mtl": false,
+     "title": "Fate/Stay Night"
+    }
+   ],
+   "media": [
+    {
+     "medium": "in",
+     "qty": 0
+    }
+   ],
+   "minage": 18,
+   "official": false,
+   "patch": true,
+   "platforms": [
+    "win"
+   ],
+   "producers": [],
+   "released": "2005-09-03",
+   "title": "Fate/Stay Night",
+   "uncensored": false,
+   "vns": [
+    {
+     "id": "v11",
+     "rtype": "complete"
+    }
+   ],
+   "voiced": null
+  },
+  {
+   "alttitle": "Fate/stay night DVD版",
+   "extlinks": [
+    {
+     "id": "http://www.typemoon.com/products/fate/index.html",
+     "label": "Official website",
+     "name": "website",
+     "url": "http://www.typemoon.com/products/fate/index.html"
+    },
+    {
+     "id": "3254",
+     "label": "ErogameScape",
+     "name": "egs",
+     "url": "https://erogamescape.dyndns.org/~ap2/ero/toukei_kaiseki/game.php?game=3254"
+    },
+    {
+     "id": "235605",
+     "label": "Getchu",
+     "name": "getchu",
+     "url": "http://www.getchu.com/item/235605"
+    }
+   ],
+   "freeware": false,
+   "has_ero": true,
+   "id": "r352",
+   "images": [
+    {
+     "dims": [
+      431,
+      486
+     ],
+     "id": "cv88036",
+     "languages": null,
+     "sexual": 0,
+     "type": "pkgcontent",
+     "url": "https://t.vndb.org/cv/36/88036.jpg",
+     "violence": 0
+    },
+    {
+     "dims": [
+      457,
+      471
+     ],
+     "id": "cv88037",
+     "languages": null,
+     "sexual": 0,
+     "type": "pkgmed",
+     "url": "https://t.vndb.org/cv/37/88037.jpg",
+     "violence": 0
+    },
+    {
+     "dims": [
+      433,
+      603
+     ],
+     "id": "cv88038",
+     "languages": null,
+     "sexual": 0,
+     "type": "pkgcontent",
+     "url": "https://t.vndb.org/cv/38/88038.jpg",
+     "violence": 0
+    },
+    {
+     "dims": [
+      694,
+      980
+     ],
+     "id": "cv88044",
+     "languages": null,
+     "sexual": 0,
+     "type": "pkgfront",
+     "url": "https://t.vndb.org/cv/44/88044.jpg",
+     "violence": 0
+    }
+   ],
+   "languages": [
+    {
+     "lang": "ja",
+     "latin": "Fate/Stay Night - DVD Edition",
+     "main": true,
+     "mtl": false,
+     "title": "Fate/stay night DVD版"
+    }
+   ],
+   "media": [
+    {
+     "medium": "dvd",
+     "qty": 1
+    }
+   ],
+   "minage": 18,
+   "official": true,
+   "patch": false,
+   "platforms": [
+    "win"
+   ],
+   "producers": [
+    {
+     "developer": true,
+     "id": "p6",
+     "name": "TYPE-MOON",
+     "original": null,
+     "publisher": true
+    }
+   ],
+   "released": "2006-03-29",
+   "title": "Fate/Stay Night - DVD Edition",
+   "uncensored": false,
+   "vns": [
+    {
+     "id": "v11",
+     "rtype": "complete"
+    }
+   ],
+   "voiced": 1
+  },
+  {
+   "alttitle": "Fate/stay night［Realta Nua］フェイト/ステイナイト［レアルタ・ヌア］extra edition",
+   "extlinks": [
+    {
+     "id": "https://web.archive.org/web/20130317072704/http://www.ps2-fate.com/",
+     "label": "Official website",
+     "name": "website",
+     "url": "https://web.archive.org/web/20130317072704/http://www.ps2-fate.com/"
+    },
+    {
+     "id": "7441",
+     "label": "ErogameScape",
+     "name": "egs",
+     "url": "https://erogamescape.dyndns.org/~ap2/ero/toukei_kaiseki/game.php?game=7441"
+    },
+    {
+     "id": "1g0t",
+     "label": "PlayAsia",
+     "name": "playasia",
+     "url": "https://www.play-asia.com/13/701g0t"
+    },
+    {
+     "id": "3rvi",
+     "label": "PlayAsia",
+     "name": "playasia",
+     "url": "https://www.play-asia.com/13/703rvi"
+    },
+    {
+     "id": "42ar",
+     "label": "PlayAsia",
+     "name": "playasia",
+     "url": "https://www.play-asia.com/13/7042ar"
+    }
+   ],
+   "freeware": false,
+   "has_ero": false,
+   "id": "r353",
+   "images": [],
+   "languages": [
+    {
+     "lang": "ja",
+     "latin": "Fate/Stay Night [Realta Nua] - Extra Edition",
+     "main": true,
+     "mtl": false,
+     "title": "Fate/stay night［Realta Nua］フェイト/ステイナイト［レアルタ・ヌア］extra edition"
+    }
+   ],
+   "media": [
+    {
+     "medium": "dvd",
+     "qty": 1
+    }
+   ],
+   "minage": 15,
+   "official": true,
+   "patch": false,
+   "platforms": [
+    "ps2"
+   ],
+   "producers": [
+    {
+     "developer": true,
+     "id": "p6",
+     "name": "TYPE-MOON",
+     "original": null,
+     "publisher": false
+    },
+    {
+     "developer": false,
+     "id": "p133",
+     "name": "Kadokawa Shoten",
+     "original": "株式会社角川書店",
+     "publisher": true
+    }
+   ],
+   "released": "2007-04-19",
+   "title": "Fate/Stay Night [Realta Nua] - Extra Edition",
+   "uncensored": null,
+   "vns": [
+    {
+     "id": "v11",
+     "rtype": "complete"
+    }
+   ],
+   "voiced": 4
+  },
+  {
+   "alttitle": "Fate/stay night［Realta Nua］フェイト/ステイナイト［レアルタ・ヌア］通常版",
+   "extlinks": [
+    {
+     "id": "https://web.archive.org/web/20130317072704/http://www.ps2-fate.com/",
+     "label": "Official website",
+     "name": "website",
+     "url": "https://web.archive.org/web/20130317072704/http://www.ps2-fate.com/"
+    },
+    {
+     "id": "7441",
+     "label": "ErogameScape",
+     "name": "egs",
+     "url": "https://erogamescape.dyndns.org/~ap2/ero/toukei_kaiseki/game.php?game=7441"
+    },
+    {
+     "id": "2jd4",
+     "label": "PlayAsia",
+     "name": "playasia",
+     "url": "https://www.play-asia.com/13/702jd4"
+    },
+    {
+     "id": "1g0s",
+     "label": "PlayAsia",
+     "name": "playasia",
+     "url": "https://www.play-asia.com/13/701g0s"
+    }
+   ],
+   "freeware": false,
+   "has_ero": false,
+   "id": "r1858",
+   "images": [
+    {
+     "dims": [
+      103,
+      1280
+     ],
+     "id": "cv89094",
+     "languages": null,
+     "sexual": 0,
+     "type": "pkgside",
+     "url": "https://t.vndb.org/cv/94/89094.jpg",
+     "violence": 0
+    },
+    {
+     "dims": [
+      899,
+      1280
+     ],
+     "id": "cv89095",
+     "languages": null,
+     "sexual": 0,
+     "type": "pkgfront",
+     "url": "https://t.vndb.org/cv/95/89095.jpg",
+     "violence": 0
+    },
+    {
+     "dims": [
+      905,
+      1280
+     ],
+     "id": "cv89096",
+     "languages": null,
+     "sexual": 0,
+     "type": "pkgback",
+     "url": "https://t.vndb.org/cv/96/89096.jpg",
+     "violence": 0
+    }
+   ],
+   "languages": [
+    {
+     "lang": "ja",
+     "latin": "Fate/Stay Night [Realta Nua] - Regular Edition",
+     "main": true,
+     "mtl": false,
+     "title": "Fate/stay night［Realta Nua］フェイト/ステイナイト［レアルタ・ヌア］通常版"
+    }
+   ],
+   "media": [
+    {
+     "medium": "dvd",
+     "qty": 1
+    }
+   ],
+   "minage": 15,
+   "official": true,
+   "patch": false,
+   "platforms": [
+    "ps2"
+   ],
+   "producers": [
+    {
+     "developer": true,
+     "id": "p6",
+     "name": "TYPE-MOON",
+     "original": null,
+     "publisher": false
+    },
+    {
+     "developer": false,
+     "id": "p133",
+     "name": "Kadokawa Shoten",
+     "original": "株式会社角川書店",
+     "publisher": true
+    }
+   ],
+   "released": "2007-04-19",
+   "title": "Fate/Stay Night [Realta Nua] - Regular Edition",
+   "uncensored": null,
+   "vns": [
+    {
+     "id": "v11",
+     "rtype": "complete"
+    }
+   ],
+   "voiced": 4
+  },
+  {
+   "alttitle": null,
+   "extlinks": [
+    {
+     "id": "https://web.archive.org/web/20090120140151/http://manic.csie.net/fate/forum/viewtopic.php?id=149",
+     "label": "Official website",
+     "name": "website",
+     "url": "https://web.archive.org/web/20090120140151/http://manic.csie.net/fate/forum/viewtopic.php?id=149"
+    }
+   ],
+   "freeware": true,
+   "has_ero": true,
+   "id": "r117999",
+   "images": [],
+   "languages": [
+    {
+     "lang": "zh-Hant",
+     "latin": null,
+     "main": true,
+     "mtl": false,
+     "title": "Fate/Stay Night"
+    }
+   ],
+   "media": [
+    {
+     "medium": "in",
+     "qty": 0
+    }
+   ],
+   "minage": null,
+   "official": false,
+   "patch": true,
+   "platforms": [
+    "win"
+   ],
+   "producers": [],
+   "released": "2007-12-16",
+   "title": "Fate/Stay Night",
+   "uncensored": null,
+   "vns": [
+    {
+     "id": "v11",
+     "rtype": "complete"
+    }
+   ],
+   "voiced": null
+  },
+  {
+   "alttitle": null,
+   "extlinks": [
+    {
+     "id": "https://game.ali213.net/thread-1892950-1-1.html",
+     "label": "Official website",
+     "name": "website",
+     "url": "https://game.ali213.net/thread-1892950-1-1.html"
+    }
+   ],
+   "freeware": true,
+   "has_ero": true,
+   "id": "r126355",
+   "images": [],
+   "languages": [
+    {
+     "lang": "ja",
+     "latin": null,
+     "main": true,
+     "mtl": false,
+     "title": "Fate/stay night"
+    },
+    {
+     "lang": "zh-Hans",
+     "latin": "Fate/stay night Chinese Localization",
+     "main": false,
+     "mtl": false,
+     "title": "Fate/stay night中文汉化最终版"
+    },
+    {
+     "lang": "zh-Hant",
+     "latin": "Fate/stay night Chinese Localization",
+     "main": false,
+     "mtl": false,
+     "title": "Fate/stay night中文汉化最终版"
+    }
+   ],
+   "media": [
+    {
+     "medium": "in",
+     "qty": 0
+    }
+   ],
+   "minage": 18,
+   "official": false,
+   "patch": false,
+   "platforms": [
+    "win"
+   ],
+   "producers": [],
+   "released": "2008-01-17",
+   "title": "Fate/stay night",
+   "uncensored": null,
+   "vns": [
+    {
+     "id": "v11",
+     "rtype": "complete"
+    }
+   ],
+   "voiced": 4
+  },
+  {
+   "alttitle": null,
+   "extlinks": [
+    {
+     "id": "https://web.archive.org/web/20201130050535/http://www.multiple-option.com/",
+     "label": "Official website",
+     "name": "website",
+     "url": "https://web.archive.org/web/20201130050535/http://www.multiple-option.com/"
+    }
+   ],
+   "freeware": true,
+   "has_ero": false,
+   "id": "r46135",
+   "images": [],
+   "languages": [
+    {
+     "lang": "en",
+     "latin": null,
+     "main": true,
+     "mtl": false,
+     "title": "Fate/Stay Night Trial Edition (Abridged for DS)"
+    }
+   ],
+   "media": [
+    {
+     "medium": "in",
+     "qty": 0
+    }
+   ],
+   "minage": null,
+   "official": false,
+   "patch": false,
+   "platforms": [
+    "nds"
+   ],
+   "producers": [
+    {
+     "developer": false,
+     "id": "p6093",
+     "name": "Multiple:Option",
+     "original": null,
+     "publisher": true
+    }
+   ],
+   "released": "2008-02-08",
+   "title": "Fate/Stay Night Trial Edition (Abridged for DS)",
+   "uncensored": null,
+   "vns": [
+    {
+     "id": "v11",
+     "rtype": "trial"
+    }
+   ],
+   "voiced": 1
+  },
+  {
+   "alttitle": null,
+   "extlinks": [
+    {
+     "id": "https://sites.google.com/site/hewenxie/",
+     "label": "Official website",
+     "name": "website",
+     "url": "https://sites.google.com/site/hewenxie/"
+    }
+   ],
+   "freeware": true,
+   "has_ero": false,
+   "id": "r78015",
+   "images": [],
+   "languages": [
+    {
+     "lang": "zh-Hans",
+     "latin": null,
+     "main": true,
+     "mtl": false,
+     "title": "Fate/Stay Night"
+    }
+   ],
+   "media": [
+    {
+     "medium": "in",
+     "qty": 0
+    }
+   ],
+   "minage": 0,
+   "official": false,
+   "patch": false,
+   "platforms": [
+    "nds"
+   ],
+   "producers": [
+    {
+     "developer": false,
+     "id": "p11594",
+     "name": "hewenxie",
+     "original": null,
+     "publisher": true
+    }
+   ],
+   "released": "2008-06-10",
+   "title": "Fate/Stay Night",
+   "uncensored": null,
+   "vns": [
+    {
+     "id": "v11",
+     "rtype": "partial"
+    }
+   ],
+   "voiced": null
+  },
+  {
+   "alttitle": null,
+   "extlinks": [
+    {
+     "id": "https://web.archive.org/web/20100221070002/http://bbs.sumisora.com/read.php?tid=10876535",
+     "label": "Official website",
+     "name": "website",
+     "url": "https://web.archive.org/web/20100221070002/http://bbs.sumisora.com/read.php?tid=10876535"
+    }
+   ],
+   "freeware": true,
+   "has_ero": true,
+   "id": "r22128",
+   "images": [],
+   "languages": [
+    {
+     "lang": "ja",
+     "latin": null,
+     "main": true,
+     "mtl": false,
+     "title": "Fate/stay night"
+    },
+    {
+     "lang": "zh-Hans",
+     "latin": "Fate/stay night",
+     "main": false,
+     "mtl": false,
+     "title": "Fate/stay night 中文最终版"
+    },
+    {
+     "lang": "zh-Hant",
+     "latin": "Fate/stay night",
+     "main": false,
+     "mtl": false,
+     "title": "Fate/stay night 中文最终版"
+    }
+   ],
+   "media": [
+    {
+     "medium": "in",
+     "qty": 0
+    }
+   ],
+   "minage": 18,
+   "official": false,
+   "patch": true,
+   "platforms": [
+    "win"
+   ],
+   "producers": [],
+   "released": "2008-08-10",
+   "title": "Fate/stay night",
+   "uncensored": false,
+   "vns": [
+    {
+     "id": "v11",
+     "rtype": "complete"
+    }
+   ],
+   "voiced": null
+  },
+  {
+   "alttitle": null,
+   "extlinks": [
+    {
+     "id": "http://mirrormoon.org/projects/complete/fatestay-night/",
+     "label": "Official website",
+     "name": "website",
+     "url": "http://mirrormoon.org/projects/complete/fatestay-night/"
+    }
+   ],
+   "freeware": true,
+   "has_ero": true,
+   "id": "r428",
+   "images": [],
+   "languages": [
+    {
+     "lang": "en",
+     "latin": null,
+     "main": true,
+     "mtl": false,
+     "title": "Fate/Stay Night"
+    }
+   ],
+   "media": [
+    {
+     "medium": "in",
+     "qty": 0
+    }
+   ],
+   "minage": 18,
+   "official": false,
+   "patch": true,
+   "platforms": [
+    "win"
+   ],
+   "producers": [
+    {
+     "developer": false,
+     "id": "p7",
+     "name": "mirror moon",
+     "original": null,
+     "publisher": true
+    }
+   ],
+   "released": "2008-11-01",
+   "title": "Fate/Stay Night",
+   "uncensored": false,
+   "vns": [
+    {
+     "id": "v11",
+     "rtype": "complete"
+    }
+   ],
+   "voiced": null
+  },
+  {
+   "alttitle": null,
+   "extlinks": [
+    {
+     "id": "https://web.archive.org/web/20211021204729/https://weeaboo.nl/tag/fsn/",
+     "label": "Official website",
+     "name": "website",
+     "url": "https://web.archive.org/web/20211021204729/https://weeaboo.nl/tag/fsn/"
+    }
+   ],
+   "freeware": true,
+   "has_ero": true,
+   "id": "r27641",
+   "images": [],
+   "languages": [
+    {
+     "lang": "en",
+     "latin": null,
+     "main": true,
+     "mtl": false,
+     "title": "Fate/Stay Night"
+    }
+   ],
+   "media": [
+    {
+     "medium": "in",
+     "qty": 0
+    }
+   ],
+   "minage": 18,
+   "official": false,
+   "patch": false,
+   "platforms": [
+    "vnd"
+   ],
+   "producers": [
+    {
+     "developer": false,
+     "id": "p11514",
+     "name": "anonl",
+     "original": null,
+     "publisher": true
+    }
+   ],
+   "released": "2008",
+   "title": "Fate/Stay Night",
+   "uncensored": false,
+   "vns": [
+    {
+     "id": "v11",
+     "rtype": "complete"
+    }
+   ],
+   "voiced": 4
+  },
+  {
+   "alttitle": "Fate/stay night［Realta Nua］フェイト/ステイナイト［レアルタ・ヌア］（ベスト版）",
+   "extlinks": [
+    {
+     "id": "https://web.archive.org/web/20130317072704/http://www.ps2-fate.com/",
+     "label": "Official website",
+     "name": "website",
+     "url": "https://web.archive.org/web/20130317072704/http://www.ps2-fate.com/"
+    },
+    {
+     "id": "7441",
+     "label": "ErogameScape",
+     "name": "egs",
+     "url": "https://erogamescape.dyndns.org/~ap2/ero/toukei_kaiseki/game.php?game=7441"
+    },
+    {
+     "id": "3cf9",
+     "label": "PlayAsia",
+     "name": "playasia",
+     "url": "https://www.play-asia.com/13/703cf9"
+    }
+   ],
+   "freeware": false,
+   "has_ero": false,
+   "id": "r10819",
+   "images": [],
+   "languages": [
+    {
+     "lang": "ja",
+     "latin": "Fate/Stay Night [Realta Nua] (PlayStation2 the Best)",
+     "main": true,
+     "mtl": false,
+     "title": "Fate/stay night［Realta Nua］フェイト/ステイナイト［レアルタ・ヌア］（ベスト版）"
+    }
+   ],
+   "media": [
+    {
+     "medium": "dvd",
+     "qty": 1
+    }
+   ],
+   "minage": 15,
+   "official": true,
+   "patch": false,
+   "platforms": [
+    "ps2"
+   ],
+   "producers": [
+    {
+     "developer": true,
+     "id": "p6",
+     "name": "TYPE-MOON",
+     "original": null,
+     "publisher": false
+    },
+    {
+     "developer": false,
+     "id": "p133",
+     "name": "Kadokawa Shoten",
+     "original": "株式会社角川書店",
+     "publisher": true
+    }
+   ],
+   "released": "2009-06-18",
+   "title": "Fate/Stay Night [Realta Nua] (PlayStation2 the Best)",
+   "uncensored": null,
+   "vns": [
+    {
+     "id": "v11",
+     "rtype": "complete"
+    }
+   ],
+   "voiced": 4
+  },
+  {
+   "alttitle": "Fate/Stay Night for PSP 語音正式版",
+   "extlinks": [
+    {
+     "id": "https://web.archive.org/web/20100405092318/http://784255292.blog.163.com/blog/static/87348464200981275438101/",
+     "label": "Official website",
+     "name": "website",
+     "url": "https://web.archive.org/web/20100405092318/http://784255292.blog.163.com/blog/static/87348464200981275438101/"
+    }
+   ],
+   "freeware": true,
+   "has_ero": true,
+   "id": "r77594",
+   "images": [],
+   "languages": [
+    {
+     "lang": "zh-Hans",
+     "latin": "Fate/Stay Night for PSP",
+     "main": true,
+     "mtl": false,
+     "title": "Fate/Stay Night for PSP 語音正式版"
+    }
+   ],
+   "media": [
+    {
+     "medium": "in",
+     "qty": 0
+    }
+   ],
+   "minage": 18,
+   "official": false,
+   "patch": false,
+   "platforms": [
+    "psp"
+   ],
+   "producers": [
+    {
+     "developer": false,
+     "id": "p1300",
+     "name": "Feng Mo Ye Jun",
+     "original": "封魔夜君",
+     "publisher": true
+    }
+   ],
+   "released": "2009-09-12",
+   "title": "Fate/Stay Night for PSP",
+   "uncensored": false,
+   "vns": [
+    {
+     "id": "v11",
+     "rtype": "partial"
+    }
+   ],
+   "voiced": 4
+  },
+  {
+   "alttitle": null,
+   "extlinks": [
+    {
+     "id": "http://rnpatch.blogspot.com/2009/12/realta-nua-patch-version-42.html",
+     "label": "Official website",
+     "name": "website",
+     "url": "http://rnpatch.blogspot.com/2009/12/realta-nua-patch-version-42.html"
+    }
+   ],
+   "freeware": true,
+   "has_ero": true,
+   "id": "r6019",
+   "images": [],
+   "languages": [
+    {
+     "lang": "en",
+     "latin": null,
+     "main": true,
+     "mtl": false,
+     "title": "Fate/Stay Night [Realta Nua] - Conversion Patch"
+    }
+   ],
+   "media": [
+    {
+     "medium": "in",
+     "qty": 0
+    }
+   ],
+   "minage": 18,
+   "official": false,
+   "patch": true,
+   "platforms": [
+    "win"
+   ],
+   "producers": [
+    {
+     "developer": false,
+     "id": "p3523",
+     "name": "Waku Waku",
+     "original": null,
+     "publisher": true
+    }
+   ],
+   "released": "2009-12-16",
+   "title": "Fate/Stay Night [Realta Nua] - Conversion Patch",
+   "uncensored": false,
+   "vns": [
+    {
+     "id": "v11",
+     "rtype": "partial"
+    }
+   ],
+   "voiced": null
+  },
+  {
+   "alttitle": null,
+   "extlinks": [
+    {
+     "id": "http://gekkou.netii.net/wordpress/2010/10/16/fatestay-night-trial-edition/",
+     "label": "Official website",
+     "name": "website",
+     "url": "http://gekkou.netii.net/wordpress/2010/10/16/fatestay-night-trial-edition/"
+    }
+   ],
+   "freeware": true,
+   "has_ero": false,
+   "id": "r8109",
+   "images": [],
+   "languages": [
+    {
+     "lang": "it",
+     "latin": null,
+     "main": true,
+     "mtl": false,
+     "title": "Fate/Stay Night - Trial Edition"
+    }
+   ],
+   "media": [
+    {
+     "medium": "in",
+     "qty": 0
+    }
+   ],
+   "minage": 15,
+   "official": false,
+   "patch": false,
+   "platforms": [
+    "win"
+   ],
+   "producers": [
+    {
+     "developer": false,
+     "id": "p1371",
+     "name": "Gekkou ~Chiaro Di Luna~",
+     "original": null,
+     "publisher": true
+    }
+   ],
+   "released": "2010-05-27",
+   "title": "Fate/Stay Night - Trial Edition",
+   "uncensored": null,
+   "vns": [
+    {
+     "id": "v11",
+     "rtype": "trial"
+    }
+   ],
+   "voiced": 1
+  },
+  {
+   "alttitle": null,
+   "extlinks": [
+    {
+     "id": "http://hako.re/forum/17-project-visual-novel/1194-tieng-viet-fate-stay-night.html",
+     "label": "Official website",
+     "name": "website",
+     "url": "http://hako.re/forum/17-project-visual-novel/1194-tieng-viet-fate-stay-night.html"
+    }
+   ],
+   "freeware": true,
+   "has_ero": false,
+   "id": "r9791",
+   "images": [],
+   "languages": [
+    {
+     "lang": "vi",
+     "latin": null,
+     "main": true,
+     "mtl": false,
+     "title": "Fate/Stay Night"
+    }
+   ],
+   "media": [],
+   "minage": null,
+   "official": false,
+   "patch": true,
+   "platforms": [
+    "win"
+   ],
+   "producers": [
+    {
+     "developer": false,
+     "id": "p1149",
+     "name": "Sonako-Hako",
+     "original": null,
+     "publisher": true
+    }
+   ],
+   "released": "2010-08-21",
+   "title": "Fate/Stay Night",
+   "uncensored": null,
+   "vns": [
+    {
+     "id": "v11",
+     "rtype": "trial"
+    }
+   ],
+   "voiced": null
+  },
+  {
+   "alttitle": null,
+   "extlinks": [
+    {
+     "id": "http://www.typemoon.com/products/fate_dl/index.html",
+     "label": "Official website",
+     "name": "website",
+     "url": "http://www.typemoon.com/products/fate_dl/index.html"
+    },
+    {
+     "id": "16431",
+     "label": "ErogameScape",
+     "name": "egs",
+     "url": "https://erogamescape.dyndns.org/~ap2/ero/toukei_kaiseki/game.php?game=16431"
+    }
+   ],
+   "freeware": false,
+   "has_ero": false,
+   "id": "r17678",
+   "images": [
+    {
+     "dims": [
+      775,
+      1000
+     ],
+     "id": "cv88023",
+     "languages": null,
+     "sexual": 0,
+     "type": "dig",
+     "url": "https://t.vndb.org/cv/23/88023.jpg",
+     "violence": 0
+    }
+   ],
+   "languages": [
+    {
+     "lang": "ja",
+     "latin": null,
+     "main": true,
+     "mtl": false,
+     "title": "Fate/Stay Night [Realta Nua] -Fate-"
+    }
+   ],
+   "media": [
+    {
+     "medium": "in",
+     "qty": 0
+    }
+   ],
+   "minage": 15,
+   "official": true,
+   "patch": false,
+   "platforms": [
+    "win"
+   ],
+   "producers": [
+    {
+     "developer": true,
+     "id": "p6",
+     "name": "TYPE-MOON",
+     "original": null,
+     "publisher": true
+    }
+   ],
+   "released": "2011-12-23",
+   "title": "Fate/Stay Night [Realta Nua] -Fate-",
+   "uncensored": null,
+   "vns": [
+    {
+     "id": "v11",
+     "rtype": "partial"
+    }
+   ],
+   "voiced": 4
+  },
+  {
+   "alttitle": null,
+   "extlinks": [
+    {
+     "id": "http://hako.re/forum/17-project-visual-novel/1194-tieng-viet-fate-stay-night.html",
+     "label": "Official website",
+     "name": "website",
+     "url": "http://hako.re/forum/17-project-visual-novel/1194-tieng-viet-fate-stay-night.html"
+    }
+   ],
+   "freeware": true,
+   "has_ero": true,
+   "id": "r18430",
+   "images": [],
+   "languages": [
+    {
+     "lang": "vi",
+     "latin": null,
+     "main": true,
+     "mtl": false,
+     "title": "Fate/Stay Night"
+    }
+   ],
+   "media": [
+    {
+     "medium": "in",
+     "qty": 0
+    }
+   ],
+   "minage": 18,
+   "official": false,
+   "patch": true,
+   "platforms": [
+    "win"
+   ],
+   "producers": [
+    {
+     "developer": false,
+     "id": "p1149",
+     "name": "Sonako-Hako",
+     "original": null,
+     "publisher": true
+    }
+   ],
+   "released": "2011-12-26",
+   "title": "Fate/Stay Night",
+   "uncensored": false,
+   "vns": [
+    {
+     "id": "v11",
+     "rtype": "partial"
+    }
+   ],
+   "voiced": null
+  },
+  {
+   "alttitle": null,
+   "extlinks": [
+    {
+     "id": "http://www.typemoon.com/products/fate_dl/index.html",
+     "label": "Official website",
+     "name": "website",
+     "url": "http://www.typemoon.com/products/fate_dl/index.html"
+    },
+    {
+     "id": "16432",
+     "label": "ErogameScape",
+     "name": "egs",
+     "url": "https://erogamescape.dyndns.org/~ap2/ero/toukei_kaiseki/game.php?game=16432"
+    }
+   ],
+   "freeware": false,
+   "has_ero": false,
+   "id": "r18060",
+   "images": [
+    {
+     "dims": [
+      715,
+      1000
+     ],
+     "id": "cv88022",
+     "languages": null,
+     "sexual": 0,
+     "type": "dig",
+     "url": "https://t.vndb.org/cv/22/88022.jpg",
+     "violence": 0
+    }
+   ],
+   "languages": [
+    {
+     "lang": "ja",
+     "latin": null,
+     "main": true,
+     "mtl": false,
+     "title": "Fate/Stay Night [Realta Nua] -Unlimited Blade Works-"
+    }
+   ],
+   "media": [
+    {
+     "medium": "in",
+     "qty": 0
+    }
+   ],
+   "minage": 15,
+   "official": true,
+   "patch": false,
+   "platforms": [
+    "win"
+   ],
+   "producers": [
+    {
+     "developer": true,
+     "id": "p6",
+     "name": "TYPE-MOON",
+     "original": null,
+     "publisher": true
+    }
+   ],
+   "released": "2012-01-31",
+   "title": "Fate/Stay Night [Realta Nua] -Unlimited Blade Works-",
+   "uncensored": null,
+   "vns": [
+    {
+     "id": "v11",
+     "rtype": "partial"
+    }
+   ],
+   "voiced": 4
+  },
+  {
+   "alttitle": null,
+   "extlinks": [
+    {
+     "id": "http://www.typemoon.com/products/fate_dl/index.html",
+     "label": "Official website",
+     "name": "website",
+     "url": "http://www.typemoon.com/products/fate_dl/index.html"
+    },
+    {
+     "id": "16433",
+     "label": "ErogameScape",
+     "name": "egs",
+     "url": "https://erogamescape.dyndns.org/~ap2/ero/toukei_kaiseki/game.php?game=16433"
+    }
+   ],
+   "freeware": false,
+   "has_ero": false,
+   "id": "r18061",
+   "images": [
+    {
+     "dims": [
+      725,
+      1000
+     ],
+     "id": "cv88021",
+     "languages": null,
+     "sexual": 0,
+     "type": "dig",
+     "url": "https://t.vndb.org/cv/21/88021.jpg",
+     "violence": 0
+    }
+   ],
+   "languages": [
+    {
+     "lang": "ja",
+     "latin": null,
+     "main": true,
+     "mtl": false,
+     "title": "Fate/Stay Night [Realta Nua] -Heaven's Feel-"
+    }
+   ],
+   "media": [
+    {
+     "medium": "in",
+     "qty": 0
+    }
+   ],
+   "minage": 15,
+   "official": true,
+   "patch": false,
+   "platforms": [
+    "win"
+   ],
+   "producers": [
+    {
+     "developer": true,
+     "id": "p6",
+     "name": "TYPE-MOON",
+     "original": null,
+     "publisher": true
+    }
+   ],
+   "released": "2012-02-29",
+   "title": "Fate/Stay Night [Realta Nua] -Heaven's Feel-",
+   "uncensored": null,
+   "vns": [
+    {
+     "id": "v11",
+     "rtype": "partial"
+    }
+   ],
+   "voiced": 4
+  },
+  {
+   "alttitle": null,
+   "extlinks": [
+    {
+     "id": "http://gekkou.forumcommunity.net/?t=52764889",
+     "label": "Official website",
+     "name": "website",
+     "url": "http://gekkou.forumcommunity.net/?t=52764889"
+    }
+   ],
+   "freeware": true,
+   "has_ero": true,
+   "id": "r5027",
+   "images": [],
+   "languages": [
+    {
+     "lang": "it",
+     "latin": null,
+     "main": true,
+     "mtl": false,
+     "title": "Fate/Stay Night - Route Fate"
+    }
+   ],
+   "media": [
+    {
+     "medium": "in",
+     "qty": 0
+    }
+   ],
+   "minage": 18,
+   "official": false,
+   "patch": true,
+   "platforms": [
+    "win"
+   ],
+   "producers": [
+    {
+     "developer": false,
+     "id": "p1371",
+     "name": "Gekkou ~Chiaro Di Luna~",
+     "original": null,
+     "publisher": true
+    }
+   ],
+   "released": "2012-10-19",
+   "title": "Fate/Stay Night - Route Fate",
+   "uncensored": false,
+   "vns": [
+    {
+     "id": "v11",
+     "rtype": "partial"
+    }
+   ],
+   "voiced": null
+  },
+  {
+   "alttitle": null,
+   "extlinks": [
+    {
+     "id": "http://gekkou.netii.net/wordpress/2010/10/16/fsn/",
+     "label": "Official website",
+     "name": "website",
+     "url": "http://gekkou.netii.net/wordpress/2010/10/16/fsn/"
+    }
+   ],
+   "freeware": true,
+   "has_ero": false,
+   "id": "r23292",
+   "images": [],
+   "languages": [
+    {
+     "lang": "it",
+     "latin": null,
+     "main": true,
+     "mtl": false,
+     "title": "Fate/Stay Night [Versione Trial]"
+    }
+   ],
+   "media": [
+    {
+     "medium": "in",
+     "qty": 0
+    }
+   ],
+   "minage": 15,
+   "official": false,
+   "patch": false,
+   "platforms": [
+    "win"
+   ],
+   "producers": [
+    {
+     "developer": false,
+     "id": "p1371",
+     "name": "Gekkou ~Chiaro Di Luna~",
+     "original": null,
+     "publisher": true
+    }
+   ],
+   "released": "2012-10-19",
+   "title": "Fate/Stay Night [Versione Trial]",
+   "uncensored": null,
+   "vns": [
+    {
+     "id": "v11",
+     "rtype": "trial"
+    }
+   ],
+   "voiced": null
+  },
+  {
+   "alttitle": "フェイト/ステイナイト［レアルタ・ヌア］- PSカード版",
+   "extlinks": [
+    {
+     "id": "https://www.typemoon.com/products/fatevita/",
+     "label": "Official website",
+     "name": "website",
+     "url": "https://www.typemoon.com/products/fatevita/"
+    },
+    {
+     "id": "17335",
+     "label": "ErogameScape",
+     "name": "egs",
+     "url": "https://erogamescape.dyndns.org/~ap2/ero/toukei_kaiseki/game.php?game=17335"
+    },
+    {
+     "id": "54q9",
+     "label": "PlayAsia",
+     "name": "playasia",
+     "url": "https://www.play-asia.com/13/7054q9"
+    }
+   ],
+   "freeware": false,
+   "has_ero": false,
+   "id": "r21752",
+   "images": [
+    {
+     "dims": [
+      849,
+      1080
+     ],
+     "id": "cv89074",
+     "languages": null,
+     "sexual": 0,
+     "type": "pkgfront",
+     "url": "https://t.vndb.org/cv/74/89074.jpg",
+     "violence": 0
+    }
+   ],
+   "languages": [
+    {
+     "lang": "ja",
+     "latin": "Fate/Stay Night [Realta Nua] - PS Card Edition",
+     "main": true,
+     "mtl": false,
+     "title": "フェイト/ステイナイト［レアルタ・ヌア］- PSカード版"
+    }
+   ],
+   "media": [
+    {
+     "medium": "mrt",
+     "qty": 1
+    }
+   ],
+   "minage": 15,
+   "official": true,
+   "patch": false,
+   "platforms": [
+    "psv"
+   ],
+   "producers": [
+    {
+     "developer": true,
+     "id": "p6",
+     "name": "TYPE-MOON",
+     "original": null,
+     "publisher": false
+    },
+    {
+     "developer": false,
+     "id": "p6167",
+     "name": "Kadokawa Games",
+     "original": "角川ゲームス",
+     "publisher": true
+    }
+   ],
+   "released": "2012-11-29",
+   "title": "Fate/Stay Night [Realta Nua] - PS Card Edition",
+   "uncensored": null,
+   "vns": [
+    {
+     "id": "v11",
+     "rtype": "complete"
+    }
+   ],
+   "voiced": 4
+  },
+  {
+   "alttitle": "フェイト/ステイナイト［レアルタ・ヌア］- ダウンロード版",
+   "extlinks": [
+    {
+     "id": "https://web.archive.org/web/20121127091839/http://www.jp.playstation.com/software/title/jp0117pcsg00122_00fate000000000000.html",
+     "label": "Official website",
+     "name": "website",
+     "url": "https://web.archive.org/web/20121127091839/http://www.jp.playstation.com/software/title/jp0117pcsg00122_00fate000000000000.html"
+    }
+   ],
+   "freeware": false,
+   "has_ero": false,
+   "id": "r170025",
+   "images": [],
+   "languages": [
+    {
+     "lang": "ja",
+     "latin": "Fate/Stay Night [Realta Nua] - Download Edition",
+     "main": true,
+     "mtl": false,
+     "title": "フェイト/ステイナイト［レアルタ・ヌア］- ダウンロード版"
+    }
+   ],
+   "media": [
+    {
+     "medium": "in",
+     "qty": 0
+    }
+   ],
+   "minage": 15,
+   "official": true,
+   "patch": false,
+   "platforms": [
+    "psv"
+   ],
+   "producers": [
+    {
+     "developer": true,
+     "id": "p6",
+     "name": "TYPE-MOON",
+     "original": null,
+     "publisher": false
+    },
+    {
+     "developer": false,
+     "id": "p6167",
+     "name": "Kadokawa Games",
+     "original": "角川ゲームス",
+     "publisher": true
+    }
+   ],
+   "released": "2012-11-29",
+   "title": "Fate/Stay Night [Realta Nua] - Download Edition",
+   "uncensored": null,
+   "vns": [
+    {
+     "id": "v11",
+     "rtype": "complete"
+    }
+   ],
+   "voiced": 4
+  },
+  {
+   "alttitle": "フェイト/ステイナイト［レアルタ・ヌア］- 体験版",
+   "extlinks": [
+    {
+     "id": "https://www.typemoon.com/products/fatevita/",
+     "label": "Official website",
+     "name": "website",
+     "url": "https://www.typemoon.com/products/fatevita/"
+    }
+   ],
+   "freeware": false,
+   "has_ero": false,
+   "id": "r170026",
+   "images": [],
+   "languages": [
+    {
+     "lang": "ja",
+     "latin": "Fate/Stay Night [Realta Nua] - Trial Edition",
+     "main": true,
+     "mtl": false,
+     "title": "フェイト/ステイナイト［レアルタ・ヌア］- 体験版"
+    }
+   ],
+   "media": [
+    {
+     "medium": "in",
+     "qty": 0
+    }
+   ],
+   "minage": 15,
+   "official": true,
+   "patch": false,
+   "platforms": [
+    "psv"
+   ],
+   "producers": [
+    {
+     "developer": true,
+     "id": "p6",
+     "name": "TYPE-MOON",
+     "original": null,
+     "publisher": false
+    },
+    {
+     "developer": false,
+     "id": "p6167",
+     "name": "Kadokawa Games",
+     "original": "角川ゲームス",
+     "publisher": true
+    }
+   ],
+   "released": "2012-12-07",
+   "title": "Fate/Stay Night [Realta Nua] - Trial Edition",
+   "uncensored": null,
+   "vns": [
+    {
+     "id": "v11",
+     "rtype": "trial"
+    }
+   ],
+   "voiced": 4
+  },
+  {
+   "alttitle": null,
+   "extlinks": [
+    {
+     "id": "http://rnpatch.blogspot.com/2013/05/realta-nua-pc-ver-patches.html",
+     "label": "Official website",
+     "name": "website",
+     "url": "http://rnpatch.blogspot.com/2013/05/realta-nua-pc-ver-patches.html"
+    }
+   ],
+   "freeware": true,
+   "has_ero": false,
+   "id": "r27642",
+   "images": [],
+   "languages": [
+    {
+     "lang": "en",
+     "latin": null,
+     "main": true,
+     "mtl": false,
+     "title": "Fate/Stay Night [Realta Nua] -Fate-"
+    }
+   ],
+   "media": [
+    {
+     "medium": "in",
+     "qty": 0
+    }
+   ],
+   "minage": 15,
+   "official": false,
+   "patch": true,
+   "platforms": [
+    "win"
+   ],
+   "producers": [
+    {
+     "developer": false,
+     "id": "p3522",
+     "name": "MeruP",
+     "original": null,
+     "publisher": true
+    },
+    {
+     "developer": false,
+     "id": "p3523",
+     "name": "Waku Waku",
+     "original": null,
+     "publisher": true
+    }
+   ],
+   "released": "2013-08-27",
+   "title": "Fate/Stay Night [Realta Nua] -Fate-",
+   "uncensored": null,
+   "vns": [
+    {
+     "id": "v11",
+     "rtype": "partial"
+    }
+   ],
+   "voiced": null
+  },
+  {
+   "alttitle": null,
+   "extlinks": [
+    {
+     "id": "http://rnpatch.blogspot.com/2013/05/realta-nua-pc-ver-patches.html",
+     "label": "Official website",
+     "name": "website",
+     "url": "http://rnpatch.blogspot.com/2013/05/realta-nua-pc-ver-patches.html"
+    }
+   ],
+   "freeware": true,
+   "has_ero": false,
+   "id": "r29741",
+   "images": [],
+   "languages": [
+    {
+     "lang": "en",
+     "latin": null,
+     "main": true,
+     "mtl": false,
+     "title": "Fate/Stay Night [Realta Nua] -Unlimited Blade Works-"
+    }
+   ],
+   "media": [
+    {
+     "medium": "in",
+     "qty": 0
+    }
+   ],
+   "minage": 15,
+   "official": false,
+   "patch": true,
+   "platforms": [
+    "win"
+   ],
+   "producers": [
+    {
+     "developer": false,
+     "id": "p3522",
+     "name": "MeruP",
+     "original": null,
+     "publisher": true
+    },
+    {
+     "developer": false,
+     "id": "p3523",
+     "name": "Waku Waku",
+     "original": null,
+     "publisher": true
+    }
+   ],
+   "released": "2013-08-29",
+   "title": "Fate/Stay Night [Realta Nua] -Unlimited Blade Works-",
+   "uncensored": null,
+   "vns": [
+    {
+     "id": "v11",
+     "rtype": "partial"
+    }
+   ],
+   "voiced": null
+  },
+  {
+   "alttitle": "Fate/stay night＋hollow ataraxiaセット",
+   "extlinks": [
+    {
+     "id": "http://typemoon.com/contents/9ncnes/6kmkl7",
+     "label": "Official website",
+     "name": "website",
+     "url": "http://typemoon.com/contents/9ncnes/6kmkl7"
+    },
+    {
+     "id": "796560",
+     "label": "Getchu",
+     "name": "getchu",
+     "url": "http://www.getchu.com/item/796560"
+    }
+   ],
+   "freeware": false,
+   "has_ero": true,
+   "id": "r31469",
+   "images": [
+    {
+     "dims": [
+      1945,
+      2364
+     ],
+     "id": "cv89274",
+     "languages": null,
+     "sexual": 0.36,
+     "type": "pkgfront",
+     "url": "https://t.vndb.org/cv/74/89274.jpg",
+     "violence": 0
+    }
+   ],
+   "languages": [
+    {
+     "lang": "ja",
+     "latin": "Fate/Stay Night + Fate/Hollow Ataraxia Set",
+     "main": true,
+     "mtl": false,
+     "title": "Fate/stay night＋hollow ataraxiaセット"
+    }
+   ],
+   "media": [
+    {
+     "medium": "dvd",
+     "qty": 2
+    }
+   ],
+   "minage": 18,
+   "official": true,
+   "patch": false,
+   "platforms": [
+    "win"
+   ],
+   "producers": [
+    {
+     "developer": true,
+     "id": "p6",
+     "name": "TYPE-MOON",
+     "original": null,
+     "publisher": true
+    }
+   ],
+   "released": "2014-01-30",
+   "title": "Fate/Stay Night + Fate/Hollow Ataraxia Set",
+   "uncensored": false,
+   "vns": [
+    {
+     "id": "v11",
+     "rtype": "complete"
+    },
+    {
+     "id": "v50",
+     "rtype": "complete"
+    }
+   ],
+   "voiced": 1
+  },
+  {
+   "alttitle": null,
+   "extlinks": [
+    {
+     "id": "http://meruppi.blogspot.jp/2013/08/fatestay-night-rn-heavens-feel.html",
+     "label": "Official website",
+     "name": "website",
+     "url": "http://meruppi.blogspot.jp/2013/08/fatestay-night-rn-heavens-feel.html"
+    }
+   ],
+   "freeware": true,
+   "has_ero": true,
+   "id": "r28240",
+   "images": [],
+   "languages": [
+    {
+     "lang": "en",
+     "latin": null,
+     "main": true,
+     "mtl": false,
+     "title": "Fate/Stay Night [Realta Nua] -Heaven's Feel-"
+    }
+   ],
+   "media": [
+    {
+     "medium": "in",
+     "qty": 0
+    }
+   ],
+   "minage": 18,
+   "official": false,
+   "patch": true,
+   "platforms": [
+    "win"
+   ],
+   "producers": [
+    {
+     "developer": false,
+     "id": "p7",
+     "name": "mirror moon",
+     "original": null,
+     "publisher": true
+    },
+    {
+     "developer": false,
+     "id": "p3522",
+     "name": "MeruP",
+     "original": null,
+     "publisher": true
+    }
+   ],
+   "released": "2014-07-07",
+   "title": "Fate/Stay Night [Realta Nua] -Heaven's Feel-",
+   "uncensored": false,
+   "vns": [
+    {
+     "id": "v11",
+     "rtype": "partial"
+    }
+   ],
+   "voiced": null
+  },
+  {
+   "alttitle": null,
+   "extlinks": [
+    {
+     "id": "http://forums.nrvnqsr.com/showthread.php/4745",
+     "label": "Official website",
+     "name": "website",
+     "url": "http://forums.nrvnqsr.com/showthread.php/4745"
+    }
+   ],
+   "freeware": true,
+   "has_ero": true,
+   "id": "r34896",
+   "images": [],
+   "languages": [
+    {
+     "lang": "en",
+     "latin": null,
+     "main": true,
+     "mtl": false,
+     "title": "Fate/Stay Night [Realta Nua]"
+    }
+   ],
+   "media": [
+    {
+     "medium": "in",
+     "qty": 0
+    }
+   ],
+   "minage": 18,
+   "official": false,
+   "patch": true,
+   "platforms": [
+    "win"
+   ],
+   "producers": [
+    {
+     "developer": false,
+     "id": "p7",
+     "name": "mirror moon",
+     "original": null,
+     "publisher": true
+    },
+    {
+     "developer": false,
+     "id": "p3522",
+     "name": "MeruP",
+     "original": null,
+     "publisher": true
+    },
+    {
+     "developer": false,
+     "id": "p3523",
+     "name": "Waku Waku",
+     "original": null,
+     "publisher": true
+    },
+    {
+     "developer": false,
+     "id": "p4477",
+     "name": "Jacktheinfinite101",
+     "original": null,
+     "publisher": true
+    },
+    {
+     "developer": false,
+     "id": "p4530",
+     "name": "Kotonoha",
+     "original": null,
+     "publisher": true
+    }
+   ],
+   "released": "2014-07-14",
+   "title": "Fate/Stay Night [Realta Nua]",
+   "uncensored": true,
+   "vns": [
+    {
+     "id": "v11",
+     "rtype": "complete"
+    }
+   ],
+   "voiced": null
+  },
+  {
+   "alttitle": null,
+   "extlinks": [
+    {
+     "id": "http://realtapatch.tumblr.com/",
+     "label": "Official website",
+     "name": "website",
+     "url": "http://realtapatch.tumblr.com/"
+    }
+   ],
+   "freeware": true,
+   "has_ero": false,
+   "id": "r35204",
+   "images": [],
+   "languages": [
+    {
+     "lang": "en",
+     "latin": null,
+     "main": true,
+     "mtl": false,
+     "title": "Fate/Stay Night [Realta Nua]"
+    }
+   ],
+   "media": [
+    {
+     "medium": "in",
+     "qty": 0
+    }
+   ],
+   "minage": 15,
+   "official": false,
+   "patch": true,
+   "platforms": [
+    "win"
+   ],
+   "producers": [
+    {
+     "developer": false,
+     "id": "p7",
+     "name": "mirror moon",
+     "original": null,
+     "publisher": true
+    },
+    {
+     "developer": false,
+     "id": "p3522",
+     "name": "MeruP",
+     "original": null,
+     "publisher": true
+    },
+    {
+     "developer": false,
+     "id": "p3523",
+     "name": "Waku Waku",
+     "original": null,
+     "publisher": true
+    },
+    {
+     "developer": false,
+     "id": "p4477",
+     "name": "Jacktheinfinite101",
+     "original": null,
+     "publisher": true
+    },
+    {
+     "developer": false,
+     "id": "p4530",
+     "name": "Kotonoha",
+     "original": null,
+     "publisher": true
+    }
+   ],
+   "released": "2014-07-14",
+   "title": "Fate/Stay Night [Realta Nua]",
+   "uncensored": null,
+   "vns": [
+    {
+     "id": "v11",
+     "rtype": "complete"
+    }
+   ],
+   "voiced": null
+  },
+  {
+   "alttitle": "Судьба/Ночь схватки",
+   "extlinks": [
+    {
+     "id": "https://vk.com/@rus_moon-rusifikatory",
+     "label": "Official website",
+     "name": "website",
+     "url": "https://vk.com/@rus_moon-rusifikatory"
+    }
+   ],
+   "freeware": true,
+   "has_ero": true,
+   "id": "r1807",
+   "images": [],
+   "languages": [
+    {
+     "lang": "ru",
+     "latin": "Sud'ba/Noch' Shvatki",
+     "main": true,
+     "mtl": false,
+     "title": "Судьба/Ночь схватки"
+    }
+   ],
+   "media": [
+    {
+     "medium": "in",
+     "qty": 0
+    }
+   ],
+   "minage": 18,
+   "official": false,
+   "patch": true,
+   "platforms": [
+    "win"
+   ],
+   "producers": [
+    {
+     "developer": false,
+     "id": "p5448",
+     "name": "Rus'-moon",
+     "original": "Русь-moon",
+     "publisher": true
+    },
+    {
+     "developer": false,
+     "id": "p626",
+     "name": "Honyaku-Subs",
+     "original": null,
+     "publisher": true
+    }
+   ],
+   "released": "2014-08-30",
+   "title": "Sud'ba/Noch' Shvatki",
+   "uncensored": false,
+   "vns": [
+    {
+     "id": "v11",
+     "rtype": "complete"
+    }
+   ],
+   "voiced": null
+  },
+  {
+   "alttitle": null,
+   "extlinks": [
+    {
+     "id": "http://4pda.to/forum/index.php?showtopic=322044&st=300#entry33972044",
+     "label": "Official website",
+     "name": "website",
+     "url": "http://4pda.to/forum/index.php?showtopic=322044&st=300#entry33972044"
+    }
+   ],
+   "freeware": true,
+   "has_ero": true,
+   "id": "r63646",
+   "images": [],
+   "languages": [
+    {
+     "lang": "ru",
+     "latin": null,
+     "main": true,
+     "mtl": false,
+     "title": "Fate/Stay Night"
+    }
+   ],
+   "media": [],
+   "minage": 18,
+   "official": false,
+   "patch": false,
+   "platforms": [
+    "vnd"
+   ],
+   "producers": [
+    {
+     "developer": false,
+     "id": "p20935",
+     "name": "Retro_Paladin",
+     "original": null,
+     "publisher": true
+    }
+   ],
+   "released": "2014-09-02",
+   "title": "Fate/Stay Night",
+   "uncensored": false,
+   "vns": [
+    {
+     "id": "v11",
+     "rtype": "complete"
+    }
+   ],
+   "voiced": null
+  },
+  {
+   "alttitle": "フェイト/ステイナイト [レアルタ・ヌア] (Playstation Vita the Best) PSカード版",
+   "extlinks": [
+    {
+     "id": "https://www.typemoon.com/products/fatevita/",
+     "label": "Official website",
+     "name": "website",
+     "url": "https://www.typemoon.com/products/fatevita/"
+    },
+    {
+     "id": "17335",
+     "label": "ErogameScape",
+     "name": "egs",
+     "url": "https://erogamescape.dyndns.org/~ap2/ero/toukei_kaiseki/game.php?game=17335"
+    },
+    {
+     "id": "7zzr",
+     "label": "PlayAsia",
+     "name": "playasia",
+     "url": "https://www.play-asia.com/13/707zzr"
+    }
+   ],
+   "freeware": false,
+   "has_ero": false,
+   "id": "r36304",
+   "images": [
+    {
+     "dims": [
+      1156,
+      1451
+     ],
+     "id": "cv84345",
+     "languages": null,
+     "sexual": 0,
+     "type": "pkgfront",
+     "url": "https://t.vndb.org/cv/45/84345.jpg",
+     "violence": 0
+    }
+   ],
+   "languages": [
+    {
+     "lang": "ja",
+     "latin": "Fate/Stay Night [Realta Nua] (Playstation Vita the Best) - PS Card Edition",
+     "main": true,
+     "mtl": false,
+     "title": "フェイト/ステイナイト [レアルタ・ヌア] (Playstation Vita the Best) PSカード版"
+    }
+   ],
+   "media": [
+    {
+     "medium": "mem",
+     "qty": 1
+    }
+   ],
+   "minage": 15,
+   "official": true,
+   "patch": false,
+   "platforms": [
+    "psv"
+   ],
+   "producers": [
+    {
+     "developer": true,
+     "id": "p6",
+     "name": "TYPE-MOON",
+     "original": null,
+     "publisher": false
+    },
+    {
+     "developer": false,
+     "id": "p6167",
+     "name": "Kadokawa Games",
+     "original": "角川ゲームス",
+     "publisher": true
+    }
+   ],
+   "released": "2014-09-18",
+   "title": "Fate/Stay Night [Realta Nua] (Playstation Vita the Best) - PS Card Edition",
+   "uncensored": null,
+   "vns": [
+    {
+     "id": "v11",
+     "rtype": "complete"
+    }
+   ],
+   "voiced": 4
+  },
+  {
+   "alttitle": "フェイト/ステイナイト [レアルタ・ヌア] (Playstation Vita the Best) ダウンロード版",
+   "extlinks": [
+    {
+     "id": "https://web.archive.org/web/20150318065035/http://www.jp.playstation.com/software/title/jp0117pcsg00122_00fate000000000000.html",
+     "label": "Official website",
+     "name": "website",
+     "url": "https://web.archive.org/web/20150318065035/http://www.jp.playstation.com/software/title/jp0117pcsg00122_00fate000000000000.html"
+    }
+   ],
+   "freeware": false,
+   "has_ero": false,
+   "id": "r170027",
+   "images": [],
+   "languages": [
+    {
+     "lang": "ja",
+     "latin": "Fate/Stay Night [Realta Nua] (Playstation Vita the Best) - Download Edition",
+     "main": true,
+     "mtl": false,
+     "title": "フェイト/ステイナイト [レアルタ・ヌア] (Playstation Vita the Best) ダウンロード版"
+    }
+   ],
+   "media": [
+    {
+     "medium": "in",
+     "qty": 0
+    }
+   ],
+   "minage": 15,
+   "official": true,
+   "patch": false,
+   "platforms": [
+    "psv"
+   ],
+   "producers": [
+    {
+     "developer": true,
+     "id": "p6",
+     "name": "TYPE-MOON",
+     "original": null,
+     "publisher": false
+    },
+    {
+     "developer": false,
+     "id": "p6167",
+     "name": "Kadokawa Games",
+     "original": "角川ゲームス",
+     "publisher": true
+    }
+   ],
+   "released": "2014-09-18",
+   "title": "Fate/Stay Night [Realta Nua] (Playstation Vita the Best) - Download Edition",
+   "uncensored": null,
+   "vns": [
+    {
+     "id": "v11",
+     "rtype": "complete"
+    }
+   ],
+   "voiced": 4
+  },
+  {
+   "alttitle": null,
+   "extlinks": [
+    {
+     "id": "http://www.fate-sn.jp/",
+     "label": "Official website",
+     "name": "website",
+     "url": "http://www.fate-sn.jp/"
+    },
+    {
+     "id": "967898020",
+     "label": "App Store",
+     "name": "appstore",
+     "url": "https://apps.apple.com/jp/app/id967898020"
+    }
+   ],
+   "freeware": false,
+   "has_ero": false,
+   "id": "r35585",
+   "images": [],
+   "languages": [
+    {
+     "lang": "ja",
+     "latin": null,
+     "main": true,
+     "mtl": false,
+     "title": "Fate/Stay Night [Realta Nua] Fate"
+    }
+   ],
+   "media": [
+    {
+     "medium": "in",
+     "qty": 0
+    }
+   ],
+   "minage": 12,
+   "official": true,
+   "patch": false,
+   "platforms": [
+    "ios"
+   ],
+   "producers": [
+    {
+     "developer": false,
+     "id": "p5691",
+     "name": "Notes Co., Ltd.",
+     "original": "有限会社ノーツ",
+     "publisher": true
+    },
+    {
+     "developer": true,
+     "id": "p6",
+     "name": "TYPE-MOON",
+     "original": null,
+     "publisher": false
+    }
+   ],
+   "released": "2015-04-18",
+   "title": "Fate/Stay Night [Realta Nua] Fate",
+   "uncensored": null,
+   "vns": [
+    {
+     "id": "v11",
+     "rtype": "complete"
+    }
+   ],
+   "voiced": 4
+  },
+  {
+   "alttitle": "Судьба/Ночь Схватки",
+   "extlinks": [
+    {
+     "id": "https://vk.com/wall-69564393_2716",
+     "label": "Official website",
+     "name": "website",
+     "url": "https://vk.com/wall-69564393_2716"
+    }
+   ],
+   "freeware": true,
+   "has_ero": true,
+   "id": "r118818",
+   "images": [],
+   "languages": [
+    {
+     "lang": "ru",
+     "latin": "Sud'ba/Noch' Shvatki",
+     "main": true,
+     "mtl": false,
+     "title": "Судьба/Ночь Схватки"
+    }
+   ],
+   "media": [
+    {
+     "medium": "in",
+     "qty": 0
+    }
+   ],
+   "minage": 18,
+   "official": false,
+   "patch": true,
+   "platforms": [
+    "and"
+   ],
+   "producers": [],
+   "released": "2015-04-30",
+   "title": "Sud'ba/Noch' Shvatki",
+   "uncensored": false,
+   "vns": [
+    {
+     "id": "v11",
+     "rtype": "complete"
+    }
+   ],
+   "voiced": null
+  },
+  {
+   "alttitle": null,
+   "extlinks": [
+    {
+     "id": "http://www.fate-sn.jp/",
+     "label": "Official website",
+     "name": "website",
+     "url": "http://www.fate-sn.jp/"
+    },
+    {
+     "id": "com.typemoon.fsn2",
+     "label": "Google Play",
+     "name": "googplay",
+     "url": "https://play.google.com/store/apps/details?id=com.typemoon.fsn2"
+    }
+   ],
+   "freeware": false,
+   "has_ero": false,
+   "id": "r39937",
+   "images": [],
+   "languages": [
+    {
+     "lang": "ja",
+     "latin": null,
+     "main": true,
+     "mtl": false,
+     "title": "Fate/stay night [Realta Nua]"
+    }
+   ],
+   "media": [
+    {
+     "medium": "in",
+     "qty": 0
+    }
+   ],
+   "minage": 12,
+   "official": true,
+   "patch": false,
+   "platforms": [
+    "and"
+   ],
+   "producers": [
+    {
+     "developer": true,
+     "id": "p6",
+     "name": "TYPE-MOON",
+     "original": null,
+     "publisher": true
+    }
+   ],
+   "released": "2015-05-29",
+   "title": "Fate/stay night [Realta Nua]",
+   "uncensored": null,
+   "vns": [
+    {
+     "id": "v11",
+     "rtype": "complete"
+    }
+   ],
+   "voiced": 4
+  },
+  {
+   "alttitle": null,
+   "extlinks": [
+    {
+     "id": "http://fateprojecttranslation.blogspot.com.ar/2016/11/al-parecer-alguien-ha-completado-la.html",
+     "label": "Official website",
+     "name": "website",
+     "url": "http://fateprojecttranslation.blogspot.com.ar/2016/11/al-parecer-alguien-ha-completado-la.html"
+    }
+   ],
+   "freeware": true,
+   "has_ero": true,
+   "id": "r23009",
+   "images": [],
+   "languages": [
+    {
+     "lang": "es",
+     "latin": null,
+     "main": true,
+     "mtl": false,
+     "title": "Fate/Stay Night"
+    }
+   ],
+   "media": [
+    {
+     "medium": "in",
+     "qty": 0
+    }
+   ],
+   "minage": 18,
+   "official": false,
+   "patch": true,
+   "platforms": [
+    "win"
+   ],
+   "producers": [
+    {
+     "developer": false,
+     "id": "p3034",
+     "name": "Fate Project Translation",
+     "original": null,
+     "publisher": true
+    }
+   ],
+   "released": "2016-11-11",
+   "title": "Fate/Stay Night",
+   "uncensored": false,
+   "vns": [
+    {
+     "id": "v11",
+     "rtype": "complete"
+    }
+   ],
+   "voiced": null
+  },
+  {
+   "alttitle": "Fate/Stay Night [Realta Nua] PC版简体汉化补丁Alpha 3",
+   "extlinks": [
+    {
+     "id": "https://blog.kugeek.com/fate-stay-night-realta-nua-pcdl-zh-patch.html",
+     "label": "Official website",
+     "name": "website",
+     "url": "https://blog.kugeek.com/fate-stay-night-realta-nua-pcdl-zh-patch.html"
+    }
+   ],
+   "freeware": true,
+   "has_ero": false,
+   "id": "r116139",
+   "images": [],
+   "languages": [
+    {
+     "lang": "zh-Hans",
+     "latin": "Fate/Stay Night [Realta Nua] PC SChinese Localization Patch (Alpha 3)",
+     "main": true,
+     "mtl": false,
+     "title": "Fate/Stay Night [Realta Nua] PC版简体汉化补丁Alpha 3"
+    }
+   ],
+   "media": [
+    {
+     "medium": "in",
+     "qty": 0
+    }
+   ],
+   "minage": null,
+   "official": false,
+   "patch": true,
+   "platforms": [
+    "win"
+   ],
+   "producers": [
+    {
+     "developer": false,
+     "id": "p45",
+     "name": "Beast's Lair / Lunacy",
+     "original": null,
+     "publisher": true
+    },
+    {
+     "developer": false,
+     "id": "p20415",
+     "name": "Lunar Maria Works",
+     "original": "月海工房",
+     "publisher": true
+    }
+   ],
+   "released": "2017-08-23",
+   "title": "Fate/Stay Night [Realta Nua] PC SChinese Localization Patch (Alpha 3)",
+   "uncensored": null,
+   "vns": [
+    {
+     "id": "v11",
+     "rtype": "partial"
+    }
+   ],
+   "voiced": null
+  },
+  {
+   "alttitle": null,
+   "extlinks": [
+    {
+     "id": "https://riffourtranslations.wordpress.com/2017/10/14/fatestay-night-traduzione-italiana-ver-1-00/",
+     "label": "Official website",
+     "name": "website",
+     "url": "https://riffourtranslations.wordpress.com/2017/10/14/fatestay-night-traduzione-italiana-ver-1-00/"
+    }
+   ],
+   "freeware": true,
+   "has_ero": true,
+   "id": "r68614",
+   "images": [],
+   "languages": [
+    {
+     "lang": "it",
+     "latin": null,
+     "main": true,
+     "mtl": false,
+     "title": "Fate/Stay Night"
+    }
+   ],
+   "media": [],
+   "minage": 18,
+   "official": false,
+   "patch": true,
+   "platforms": [
+    "win"
+   ],
+   "producers": [
+    {
+     "developer": false,
+     "id": "p10074",
+     "name": "Riffour",
+     "original": null,
+     "publisher": true
+    }
+   ],
+   "released": "2017-10-14",
+   "title": "Fate/Stay Night",
+   "uncensored": false,
+   "vns": [
+    {
+     "id": "v11",
+     "rtype": "complete"
+    }
+   ],
+   "voiced": null
+  },
+  {
+   "alttitle": null,
+   "extlinks": [
+    {
+     "id": "https://forums.nrvnqsr.com/showthread.php/9101",
+     "label": "Official website",
+     "name": "website",
+     "url": "https://forums.nrvnqsr.com/showthread.php/9101"
+    }
+   ],
+   "freeware": true,
+   "has_ero": true,
+   "id": "r62346",
+   "images": [],
+   "languages": [
+    {
+     "lang": "en",
+     "latin": null,
+     "main": false,
+     "mtl": false,
+     "title": null
+    },
+    {
+     "lang": "ja",
+     "latin": null,
+     "main": true,
+     "mtl": false,
+     "title": "Fate/Stay Night [Realta Nua] - Ultimate Edition"
+    }
+   ],
+   "media": [
+    {
+     "medium": "in",
+     "qty": 0
+    }
+   ],
+   "minage": 18,
+   "official": false,
+   "patch": true,
+   "platforms": [
+    "win",
+    "and",
+    "psv"
+   ],
+   "producers": [
+    {
+     "developer": false,
+     "id": "p7",
+     "name": "mirror moon",
+     "original": null,
+     "publisher": true
+    },
+    {
+     "developer": false,
+     "id": "p4477",
+     "name": "Jacktheinfinite101",
+     "original": null,
+     "publisher": true
+    },
+    {
+     "developer": false,
+     "id": "p4530",
+     "name": "Kotonoha",
+     "original": null,
+     "publisher": true
+    },
+    {
+     "developer": false,
+     "id": "p8891",
+     "name": "Quibi",
+     "original": null,
+     "publisher": true
+    },
+    {
+     "developer": false,
+     "id": "p12458",
+     "name": "Alyinghood",
+     "original": null,
+     "publisher": true
+    }
+   ],
+   "released": "2019-02-18",
+   "title": "Fate/Stay Night [Realta Nua] - Ultimate Edition",
+   "uncensored": true,
+   "vns": [
+    {
+     "id": "v11",
+     "rtype": "complete"
+    }
+   ],
+   "voiced": null
+  },
+  {
+   "alttitle": null,
+   "extlinks": [
+    {
+     "id": "https://vk.com/wall-122858626_736",
+     "label": "Official website",
+     "name": "website",
+     "url": "https://vk.com/wall-122858626_736"
+    }
+   ],
+   "freeware": true,
+   "has_ero": true,
+   "id": "r122314",
+   "images": [],
+   "languages": [
+    {
+     "lang": "ru",
+     "latin": null,
+     "main": true,
+     "mtl": false,
+     "title": "Fate/Stay Night"
+    }
+   ],
+   "media": [],
+   "minage": 18,
+   "official": false,
+   "patch": false,
+   "platforms": [
+    "vnd"
+   ],
+   "producers": [
+    {
+     "developer": false,
+     "id": "p9801",
+     "name": "FaceOff",
+     "original": null,
+     "publisher": true
+    }
+   ],
+   "released": "2019-06-27",
+   "title": "Fate/Stay Night",
+   "uncensored": false,
+   "vns": [
+    {
+     "id": "v11",
+     "rtype": "complete"
+    }
+   ],
+   "voiced": null
+  },
+  {
+   "alttitle": "Fate/stay night＋hollow ataraxiaセット 復刻版",
+   "extlinks": [
+    {
+     "id": "http://typemoon.com/news/2019/RoHjWQ",
+     "label": "Official website",
+     "name": "website",
+     "url": "http://typemoon.com/news/2019/RoHjWQ"
+    },
+    {
+     "id": "1051182",
+     "label": "Getchu",
+     "name": "getchu",
+     "url": "http://www.getchu.com/item/1051182"
+    }
+   ],
+   "freeware": false,
+   "has_ero": true,
+   "id": "r64699",
+   "images": [
+    {
+     "dims": [
+      415,
+      500
+     ],
+     "id": "cv89275",
+     "languages": null,
+     "sexual": 0,
+     "type": "pkgfront",
+     "url": "https://t.vndb.org/cv/75/89275.jpg",
+     "violence": 0
+    }
+   ],
+   "languages": [
+    {
+     "lang": "ja",
+     "latin": "Fate/Stay Night + Fate/Hollow Ataraxia Set - Reprint Edition",
+     "main": true,
+     "mtl": false,
+     "title": "Fate/stay night＋hollow ataraxiaセット 復刻版"
+    }
+   ],
+   "media": [
+    {
+     "medium": "dc",
+     "qty": 0
+    }
+   ],
+   "minage": 18,
+   "official": true,
+   "patch": false,
+   "platforms": [
+    "win"
+   ],
+   "producers": [
+    {
+     "developer": true,
+     "id": "p6",
+     "name": "TYPE-MOON",
+     "original": null,
+     "publisher": true
+    }
+   ],
+   "released": "2019-06-28",
+   "title": "Fate/Stay Night + Fate/Hollow Ataraxia Set - Reprint Edition",
+   "uncensored": false,
+   "vns": [
+    {
+     "id": "v11",
+     "rtype": "complete"
+    },
+    {
+     "id": "v50",
+     "rtype": "complete"
+    }
+   ],
+   "voiced": 1
+  },
+  {
+   "alttitle": null,
+   "extlinks": [
+    {
+     "id": "https://realtanuaesp.blogspot.com/",
+     "label": "Official website",
+     "name": "website",
+     "url": "https://realtanuaesp.blogspot.com/"
+    }
+   ],
+   "freeware": true,
+   "has_ero": true,
+   "id": "r72665",
+   "images": [],
+   "languages": [
+    {
+     "lang": "es",
+     "latin": null,
+     "main": true,
+     "mtl": false,
+     "title": "Fate/Stay Night [Realta Nua]"
+    }
+   ],
+   "media": [
+    {
+     "medium": "in",
+     "qty": 0
+    }
+   ],
+   "minage": 18,
+   "official": false,
+   "patch": true,
+   "platforms": [
+    "win"
+   ],
+   "producers": [],
+   "released": "2020-03-28",
+   "title": "Fate/Stay Night [Realta Nua]",
+   "uncensored": true,
+   "vns": [
+    {
+     "id": "v11",
+     "rtype": "complete"
+    }
+   ],
+   "voiced": null
+  },
+  {
+   "alttitle": null,
+   "extlinks": [
+    {
+     "id": "https://fatestaynight.vnovel.org/",
+     "label": "Official website",
+     "name": "website",
+     "url": "https://fatestaynight.vnovel.org/"
+    }
+   ],
+   "freeware": true,
+   "has_ero": false,
+   "id": "r83965",
+   "images": [],
+   "languages": [
+    {
+     "lang": "en",
+     "latin": null,
+     "main": false,
+     "mtl": false,
+     "title": null
+    },
+    {
+     "lang": "ja",
+     "latin": null,
+     "main": true,
+     "mtl": false,
+     "title": "Fate/Stay Night [Realta Nua]"
+    }
+   ],
+   "media": [],
+   "minage": null,
+   "official": false,
+   "patch": false,
+   "platforms": [
+    "web"
+   ],
+   "producers": [],
+   "released": "2021-10-19",
+   "title": "Fate/Stay Night [Realta Nua]",
+   "uncensored": null,
+   "vns": [
+    {
+     "id": "v11",
+     "rtype": "complete"
+    }
+   ],
+   "voiced": 4
+  },
+  {
+   "alttitle": null,
+   "extlinks": [
+    {
+     "id": "https://meowworks.gitlab.io/page/fatestaynight/",
+     "label": "Official website",
+     "name": "website",
+     "url": "https://meowworks.gitlab.io/page/fatestaynight/"
+    }
+   ],
+   "freeware": true,
+   "has_ero": true,
+   "id": "r49839",
+   "images": [],
+   "languages": [
+    {
+     "lang": "pt-br",
+     "latin": null,
+     "main": true,
+     "mtl": false,
+     "title": "Fate/Stay Night [Realta Nua]"
+    }
+   ],
+   "media": [],
+   "minage": 18,
+   "official": false,
+   "patch": true,
+   "platforms": [
+    "win"
+   ],
+   "producers": [
+    {
+     "developer": false,
+     "id": "p6539",
+     "name": "Meow Works",
+     "original": null,
+     "publisher": true
+    }
+   ],
+   "released": "2022-06-18",
+   "title": "Fate/Stay Night [Realta Nua]",
+   "uncensored": true,
+   "vns": [
+    {
+     "id": "v11",
+     "rtype": "complete"
+    }
+   ],
+   "voiced": null
+  },
+  {
+   "alttitle": "فيت/ستاي نايت [ريلتا نوا] - ألتيميت أديشن",
+   "extlinks": [
+    {
+     "id": "https://sites.google.com/view/ataraxiatl/fsn/fate-stay-night?authuser=0",
+     "label": "Official website",
+     "name": "website",
+     "url": "https://sites.google.com/view/ataraxiatl/fsn/fate-stay-night?authuser=0"
+    }
+   ],
+   "freeware": true,
+   "has_ero": false,
+   "id": "r85584",
+   "images": [],
+   "languages": [
+    {
+     "lang": "ar",
+     "latin": "Fate/Stay Night [Realta Nua] - Ultimate Edition",
+     "main": true,
+     "mtl": false,
+     "title": "فيت/ستاي نايت [ريلتا نوا] - ألتيميت أديشن"
+    }
+   ],
+   "media": [
+    {
+     "medium": "in",
+     "qty": 0
+    }
+   ],
+   "minage": 15,
+   "official": false,
+   "patch": true,
+   "platforms": [
+    "win",
+    "ios",
+    "and",
+    "psv"
+   ],
+   "producers": [
+    {
+     "developer": false,
+     "id": "p12903",
+     "name": "Team Ataraxia",
+     "original": null,
+     "publisher": true
+    },
+    {
+     "developer": false,
+     "id": "p22690",
+     "name": "Eternal Dream Arabization",
+     "original": null,
+     "publisher": true
+    }
+   ],
+   "released": "2022-08-16",
+   "title": "Fate/Stay Night [Realta Nua] - Ultimate Edition",
+   "uncensored": null,
+   "vns": [
+    {
+     "id": "v11",
+     "rtype": "complete"
+    }
+   ],
+   "voiced": null
+  },
+  {
+   "alttitle": "Судьба/Ночь Схватки",
+   "extlinks": [
+    {
+     "id": "https://web.archive.org/web/20230705072242/https://otorh.in/post/fate/#PC",
+     "label": "Official website",
+     "name": "website",
+     "url": "https://web.archive.org/web/20230705072242/https://otorh.in/post/fate/#PC"
+    }
+   ],
+   "freeware": true,
+   "has_ero": true,
+   "id": "r99153",
+   "images": [],
+   "languages": [
+    {
+     "lang": "ru",
+     "latin": "Sud'ba/Noch' Shvatki",
+     "main": true,
+     "mtl": false,
+     "title": "Судьба/Ночь Схватки"
+    }
+   ],
+   "media": [
+    {
+     "medium": "in",
+     "qty": 0
+    }
+   ],
+   "minage": 18,
+   "official": false,
+   "patch": false,
+   "platforms": [
+    "win",
+    "lin",
+    "mac",
+    "ios",
+    "and",
+    "swi"
+   ],
+   "producers": [
+    {
+     "developer": false,
+     "id": "p7446",
+     "name": "Otorhin",
+     "original": null,
+     "publisher": true
+    }
+   ],
+   "released": "2022-09-19",
+   "title": "Sud'ba/Noch' Shvatki",
+   "uncensored": false,
+   "vns": [
+    {
+     "id": "v11",
+     "rtype": "complete"
+    }
+   ],
+   "voiced": 4
+  },
+  {
+   "alttitle": null,
+   "extlinks": [
+    {
+     "id": "https://rapidgator.net/file/61e4fd9996687c360ff3651eb23dc7e9/Fate_stay_night.rar.html",
+     "label": "Official website",
+     "name": "website",
+     "url": "https://rapidgator.net/file/61e4fd9996687c360ff3651eb23dc7e9/Fate_stay_night.rar.html"
+    }
+   ],
+   "freeware": true,
+   "has_ero": true,
+   "id": "r139010",
+   "images": [],
+   "languages": [
+    {
+     "lang": "ja",
+     "latin": null,
+     "main": true,
+     "mtl": false,
+     "title": "Fate/stay night"
+    }
+   ],
+   "media": [
+    {
+     "medium": "in",
+     "qty": 0
+    }
+   ],
+   "minage": 18,
+   "official": false,
+   "patch": true,
+   "platforms": [
+    "win"
+   ],
+   "producers": [
+    {
+     "developer": false,
+     "id": "p24514",
+     "name": "Kuroneko Hashimoto",
+     "original": null,
+     "publisher": true
+    }
+   ],
+   "released": "2023-01-28",
+   "title": "Fate/stay night",
+   "uncensored": true,
+   "vns": [
+    {
+     "id": "v11",
+     "rtype": "complete"
+    }
+   ],
+   "voiced": null
+  },
+  {
+   "alttitle": null,
+   "extlinks": [
+    {
+     "id": "https://drive.google.com/file/d/1DHDHpmHUNU10ndYmS2Ky_bY-sA-Sj3P6/view",
+     "label": "Official website",
+     "name": "website",
+     "url": "https://drive.google.com/file/d/1DHDHpmHUNU10ndYmS2Ky_bY-sA-Sj3P6/view"
+    }
+   ],
+   "freeware": true,
+   "has_ero": false,
+   "id": "r85579",
+   "images": [],
+   "languages": [
+    {
+     "lang": "en",
+     "latin": null,
+     "main": true,
+     "mtl": false,
+     "title": "Fate/Stay Night - A New Translation"
+    }
+   ],
+   "media": [
+    {
+     "medium": "in",
+     "qty": 0
+    }
+   ],
+   "minage": null,
+   "official": false,
+   "patch": true,
+   "platforms": [
+    "win"
+   ],
+   "producers": [
+    {
+     "developer": false,
+     "id": "p12902",
+     "name": "FBates",
+     "original": null,
+     "publisher": true
+    }
+   ],
+   "released": "2023-12-24",
+   "title": "Fate/Stay Night - A New Translation",
+   "uncensored": null,
+   "vns": [
+    {
+     "id": "v11",
+     "rtype": "partial"
+    }
+   ],
+   "voiced": null
+  },
+  {
+   "alttitle": null,
+   "extlinks": [
+    {
+     "id": "https://typemoon.com/products/f-sn/",
+     "label": "Official website",
+     "name": "website",
+     "url": "https://typemoon.com/products/f-sn/"
+    },
+    {
+     "id": "36838",
+     "label": "ErogameScape",
+     "name": "egs",
+     "url": "https://erogamescape.dyndns.org/~ap2/ero/toukei_kaiseki/game.php?game=36838"
+    },
+    {
+     "id": "2396980",
+     "label": "Steam",
+     "name": "steam",
+     "url": "https://store.steampowered.com/app/2396980/"
+    },
+    {
+     "id": "2396980",
+     "label": "SteamDB",
+     "name": "steamdb",
+     "url": "https://steamdb.info/app/2396980/info/"
+    }
+   ],
+   "freeware": false,
+   "has_ero": false,
+   "id": "r118913",
+   "images": [
+    {
+     "dims": [
+      600,
+      900
+     ],
+     "id": "cv89071",
+     "languages": [
+      "en"
+     ],
+     "sexual": 0,
+     "type": "dig",
+     "url": "https://t.vndb.org/cv/71/89071.jpg",
+     "violence": 0
+    },
+    {
+     "dims": [
+      600,
+      900
+     ],
+     "id": "cv89072",
+     "languages": [
+      "ja"
+     ],
+     "sexual": 0,
+     "type": "dig",
+     "url": "https://t.vndb.org/cv/72/89072.jpg",
+     "violence": 0
+    }
+   ],
+   "languages": [
+    {
+     "lang": "en",
+     "latin": null,
+     "main": false,
+     "mtl": false,
+     "title": "Fate/stay night REMASTERED"
+    },
+    {
+     "lang": "ja",
+     "latin": null,
+     "main": true,
+     "mtl": false,
+     "title": "Fate/stay night REMASTERED"
+    },
+    {
+     "lang": "zh-Hans",
+     "latin": null,
+     "main": false,
+     "mtl": false,
+     "title": "Fate/stay night REMASTERED"
+    }
+   ],
+   "media": [
+    {
+     "medium": "in",
+     "qty": 0
+    }
+   ],
+   "minage": 16,
+   "official": true,
+   "patch": false,
+   "platforms": [
+    "win"
+   ],
+   "producers": [
+    {
+     "developer": false,
+     "id": "p11317",
+     "name": "Aniplex Inc.",
+     "original": "株式会社アニプレックス",
+     "publisher": true
+    },
+    {
+     "developer": true,
+     "id": "p6",
+     "name": "TYPE-MOON",
+     "original": null,
+     "publisher": false
+    }
+   ],
+   "released": "2024-08-07",
+   "title": "Fate/stay night REMASTERED",
+   "uncensored": null,
+   "vns": [
+    {
+     "id": "v11",
+     "rtype": "complete"
+    }
+   ],
+   "voiced": 4
+  },
+  {
+   "alttitle": null,
+   "extlinks": [
+    {
+     "id": "http://typemoon.com/products/f-sn/",
+     "label": "Official website",
+     "name": "website",
+     "url": "http://typemoon.com/products/f-sn/"
+    },
+    {
+     "id": "36839",
+     "label": "ErogameScape",
+     "name": "egs",
+     "url": "https://erogamescape.dyndns.org/~ap2/ero/toukei_kaiseki/game.php?game=36839"
+    },
+    {
+     "id": "fate-stay-night-remastered-switch",
+     "label": "Nintendo",
+     "name": "nintendo",
+     "url": "https://www.nintendo.com/store/products/fate-stay-night-remastered-switch/"
+    },
+    {
+     "id": "70010000077808",
+     "label": "Nintendo (JP)",
+     "name": "nintendo_jp",
+     "url": "https://store-jp.nintendo.com/item/software/D70010000077808"
+    }
+   ],
+   "freeware": false,
+   "has_ero": false,
+   "id": "r118914",
+   "images": [
+    {
+     "dims": [
+      2400,
+      1350
+     ],
+     "id": "cv89104",
+     "languages": null,
+     "sexual": 0,
+     "type": "dig",
+     "url": "https://t.vndb.org/cv/04/89104.jpg",
+     "violence": 0
+    }
+   ],
+   "languages": [
+    {
+     "lang": "en",
+     "latin": null,
+     "main": false,
+     "mtl": false,
+     "title": null
+    },
+    {
+     "lang": "ja",
+     "latin": null,
+     "main": true,
+     "mtl": false,
+     "title": "Fate/stay night REMASTERED"
+    },
+    {
+     "lang": "zh-Hans",
+     "latin": null,
+     "main": false,
+     "mtl": false,
+     "title": null
+    }
+   ],
+   "media": [
+    {
+     "medium": "in",
+     "qty": 0
+    }
+   ],
+   "minage": 16,
+   "official": true,
+   "patch": false,
+   "platforms": [
+    "swi"
+   ],
+   "producers": [
+    {
+     "developer": false,
+     "id": "p11317",
+     "name": "Aniplex Inc.",
+     "original": "株式会社アニプレックス",
+     "publisher": true
+    },
+    {
+     "developer": true,
+     "id": "p6",
+     "name": "TYPE-MOON",
+     "original": null,
+     "publisher": false
+    }
+   ],
+   "released": "2024-08-07",
+   "title": "Fate/stay night REMASTERED",
+   "uncensored": null,
+   "vns": [
+    {
+     "id": "v11",
+     "rtype": "complete"
+    }
+   ],
+   "voiced": null
+  },
+  {
+   "alttitle": null,
+   "extlinks": [
+    {
+     "id": "https://www.nexusmods.com/fatesstaynightremastered/mods/1",
+     "label": "Official website",
+     "name": "website",
+     "url": "https://www.nexusmods.com/fatesstaynightremastered/mods/1"
+    }
+   ],
+   "freeware": true,
+   "has_ero": false,
+   "id": "r126779",
+   "images": [],
+   "languages": [
+    {
+     "lang": "en",
+     "latin": null,
+     "main": true,
+     "mtl": false,
+     "title": "Fate/stay night REMASTERED Original Music Restoration"
+    },
+    {
+     "lang": "ja",
+     "latin": null,
+     "main": false,
+     "mtl": false,
+     "title": null
+    },
+    {
+     "lang": "zh-Hans",
+     "latin": null,
+     "main": false,
+     "mtl": false,
+     "title": null
+    }
+   ],
+   "media": [
+    {
+     "medium": "in",
+     "qty": 0
+    }
+   ],
+   "minage": null,
+   "official": false,
+   "patch": true,
+   "platforms": [
+    "win",
+    "swi"
+   ],
+   "producers": [],
+   "released": "2024-08-21",
+   "title": "Fate/stay night REMASTERED Original Music Restoration",
+   "uncensored": null,
+   "vns": [
+    {
+     "id": "v11",
+     "rtype": "complete"
+    }
+   ],
+   "voiced": null
+  },
+  {
+   "alttitle": "Судьба/Ночь Схватки",
+   "extlinks": [
+    {
+     "id": "https://t.me/visual_novels_for_android/1595",
+     "label": "Official website",
+     "name": "website",
+     "url": "https://t.me/visual_novels_for_android/1595"
+    }
+   ],
+   "freeware": true,
+   "has_ero": false,
+   "id": "r128266",
+   "images": [],
+   "languages": [
+    {
+     "lang": "ru",
+     "latin": "Sud'ba/Noch' Shvatki",
+     "main": true,
+     "mtl": false,
+     "title": "Судьба/Ночь Схватки"
+    }
+   ],
+   "media": [
+    {
+     "medium": "in",
+     "qty": 0
+    }
+   ],
+   "minage": null,
+   "official": false,
+   "patch": false,
+   "platforms": [
+    "ios",
+    "and",
+    "swi"
+   ],
+   "producers": [
+    {
+     "developer": false,
+     "id": "p7446",
+     "name": "Otorhin",
+     "original": null,
+     "publisher": true
+    }
+   ],
+   "released": "2024-09-23",
+   "title": "Sud'ba/Noch' Shvatki",
+   "uncensored": null,
+   "vns": [
+    {
+     "id": "v11",
+     "rtype": "complete"
+    }
+   ],
+   "voiced": 4
+  },
+  {
+   "alttitle": null,
+   "extlinks": [
+    {
+     "id": "https://gall.dcinside.com/mgallery/board/view/?id=takashitakeuchi&no=2340914",
+     "label": "Official website",
+     "name": "website",
+     "url": "https://gall.dcinside.com/mgallery/board/view/?id=takashitakeuchi&no=2340914"
+    }
+   ],
+   "freeware": true,
+   "has_ero": false,
+   "id": "r130568",
+   "images": [],
+   "languages": [
+    {
+     "lang": "ko",
+     "latin": null,
+     "main": true,
+     "mtl": false,
+     "title": "Fate/stay night REMASTERED"
+    }
+   ],
+   "media": [
+    {
+     "medium": "in",
+     "qty": 0
+    }
+   ],
+   "minage": 16,
+   "official": false,
+   "patch": true,
+   "platforms": [
+    "win"
+   ],
+   "producers": [],
+   "released": "2024-12-25",
+   "title": "Fate/stay night REMASTERED",
+   "uncensored": null,
+   "vns": [
+    {
+     "id": "v11",
+     "rtype": "complete"
+    }
+   ],
+   "voiced": null
+  },
+  {
+   "alttitle": null,
+   "extlinks": [
+    {
+     "id": "https://mega.nz/folder/6ZcGlbzC#HQEI3Ovmy2es-YeWtWD1yA",
+     "label": "Official website",
+     "name": "website",
+     "url": "https://mega.nz/folder/6ZcGlbzC#HQEI3Ovmy2es-YeWtWD1yA"
+    }
+   ],
+   "freeware": true,
+   "has_ero": false,
+   "id": "r133936",
+   "images": [],
+   "languages": [
+    {
+     "lang": "en",
+     "latin": null,
+     "main": true,
+     "mtl": false,
+     "title": "Fate/Stay Night [Realta Nua]"
+    }
+   ],
+   "media": [
+    {
+     "medium": "in",
+     "qty": 0
+    }
+   ],
+   "minage": 15,
+   "official": false,
+   "patch": true,
+   "platforms": [
+    "ps2"
+   ],
+   "producers": [
+    {
+     "developer": false,
+     "id": "p45",
+     "name": "Beast's Lair / Lunacy",
+     "original": null,
+     "publisher": true
+    }
+   ],
+   "released": "2025-01-18",
+   "title": "Fate/Stay Night [Realta Nua]",
+   "uncensored": null,
+   "vns": [
+    {
+     "id": "v11",
+     "rtype": "complete"
+    }
+   ],
+   "voiced": null
+  },
+  {
+   "alttitle": null,
+   "extlinks": [
+    {
+     "id": "https://fsn-trad.holofield.fr/patch",
+     "label": "Official website",
+     "name": "website",
+     "url": "https://fsn-trad.holofield.fr/patch"
+    }
+   ],
+   "freeware": true,
+   "has_ero": true,
+   "id": "r82211",
+   "images": [],
+   "languages": [
+    {
+     "lang": "fr",
+     "latin": null,
+     "main": true,
+     "mtl": false,
+     "title": "Fate/stay night [Réalta Nua] - Ultimate Edition"
+    }
+   ],
+   "media": [
+    {
+     "medium": "in",
+     "qty": 0
+    }
+   ],
+   "minage": 18,
+   "official": false,
+   "patch": true,
+   "platforms": [
+    "win"
+   ],
+   "producers": [
+    {
+     "developer": false,
+     "id": "p28197",
+     "name": "FSN-TRAD",
+     "original": null,
+     "publisher": true
+    }
+   ],
+   "released": "2025-04-06",
+   "title": "Fate/stay night [Réalta Nua] - Ultimate Edition",
+   "uncensored": true,
+   "vns": [
+    {
+     "id": "v11",
+     "rtype": "partial"
+    }
+   ],
+   "voiced": null
+  },
+  {
+   "alttitle": null,
+   "extlinks": [
+    {
+     "id": "https://fsn-trad.holofield.fr/patch",
+     "label": "Official website",
+     "name": "website",
+     "url": "https://fsn-trad.holofield.fr/patch"
+    }
+   ],
+   "freeware": false,
+   "has_ero": false,
+   "id": "r131328",
+   "images": [],
+   "languages": [
+    {
+     "lang": "fr",
+     "latin": null,
+     "main": true,
+     "mtl": false,
+     "title": "Fate/stay night REMASTERED"
+    }
+   ],
+   "media": [
+    {
+     "medium": "in",
+     "qty": 0
+    }
+   ],
+   "minage": null,
+   "official": false,
+   "patch": true,
+   "platforms": [
+    "win"
+   ],
+   "producers": [
+    {
+     "developer": false,
+     "id": "p28197",
+     "name": "FSN-TRAD",
+     "original": null,
+     "publisher": true
+    }
+   ],
+   "released": "2025-04-06",
+   "title": "Fate/stay night REMASTERED",
+   "uncensored": null,
+   "vns": [
+    {
+     "id": "v11",
+     "rtype": "partial"
+    }
+   ],
+   "voiced": null
+  },
+  {
+   "alttitle": null,
+   "extlinks": [
+    {
+     "id": "https://t.me/FSNR_ru/48",
+     "label": "Official website",
+     "name": "website",
+     "url": "https://t.me/FSNR_ru/48"
+    }
+   ],
+   "freeware": true,
+   "has_ero": false,
+   "id": "r130259",
+   "images": [],
+   "languages": [
+    {
+     "lang": "ru",
+     "latin": null,
+     "main": true,
+     "mtl": false,
+     "title": "Fate/stay night REMASTERED"
+    }
+   ],
+   "media": [
+    {
+     "medium": "in",
+     "qty": 0
+    }
+   ],
+   "minage": null,
+   "official": false,
+   "patch": true,
+   "platforms": [
+    "win",
+    "swi"
+   ],
+   "producers": [
+    {
+     "developer": false,
+     "id": "p23398",
+     "name": "Unlimited Silly Works",
+     "original": null,
+     "publisher": true
+    },
+    {
+     "developer": false,
+     "id": "p5448",
+     "name": "Rus'-moon",
+     "original": "Русь-moon",
+     "publisher": true
+    }
+   ],
+   "released": "2025-07-25",
+   "title": "Fate/stay night REMASTERED",
+   "uncensored": null,
+   "vns": [
+    {
+     "id": "v11",
+     "rtype": "complete"
+    }
+   ],
+   "voiced": null
+  },
+  {
+   "alttitle": null,
+   "extlinks": [
+    {
+     "id": "https://drive.google.com/drive/folders/1SndRB0qHPSUusWi_l02n4svEb12xonlA?usp=sharing",
+     "label": "Official website",
+     "name": "website",
+     "url": "https://drive.google.com/drive/folders/1SndRB0qHPSUusWi_l02n4svEb12xonlA?usp=sharing"
+    }
+   ],
+   "freeware": true,
+   "has_ero": false,
+   "id": "r148430",
+   "images": [],
+   "languages": [
+    {
+     "lang": "tr",
+     "latin": null,
+     "main": true,
+     "mtl": true,
+     "title": "Fate/stay night REMASTERED"
+    }
+   ],
+   "media": [
+    {
+     "medium": "in",
+     "qty": 0
+    }
+   ],
+   "minage": null,
+   "official": false,
+   "patch": true,
+   "platforms": [
+    "swi"
+   ],
+   "producers": [
+    {
+     "developer": false,
+     "id": "p28055",
+     "name": "hayirsever",
+     "original": null,
+     "publisher": true
+    }
+   ],
+   "released": "2025-12-01",
+   "title": "Fate/stay night REMASTERED",
+   "uncensored": null,
+   "vns": [
+    {
+     "id": "v11",
+     "rtype": "complete"
+    }
+   ],
+   "voiced": null
+  },
+  {
+   "alttitle": null,
+   "extlinks": [],
+   "freeware": true,
+   "has_ero": false,
+   "id": "r158118",
+   "images": [],
+   "languages": [
+    {
+     "lang": "es",
+     "latin": null,
+     "main": true,
+     "mtl": true,
+     "title": "Fate/stay night REMASTERED"
+    }
+   ],
+   "media": [
+    {
+     "medium": "in",
+     "qty": 0
+    }
+   ],
+   "minage": 16,
+   "official": false,
+   "patch": false,
+   "platforms": [
+    "win"
+   ],
+   "producers": [],
+   "released": "2026-06-13",
+   "title": "Fate/stay night REMASTERED",
+   "uncensored": null,
+   "vns": [
+    {
+     "id": "v11",
+     "rtype": "complete"
+    }
+   ],
+   "voiced": null
+  },
+  {
+   "alttitle": null,
+   "extlinks": [
+    {
+     "id": "https://hiyu-viethoa.pages.dev/#fsn-remastered",
+     "label": "Official website",
+     "name": "website",
+     "url": "https://hiyu-viethoa.pages.dev/#fsn-remastered"
+    }
+   ],
+   "freeware": true,
+   "has_ero": false,
+   "id": "r162087",
+   "images": [],
+   "languages": [
+    {
+     "lang": "vi",
+     "latin": null,
+     "main": true,
+     "mtl": true,
+     "title": "Fate/stay night REMASTERED"
+    }
+   ],
+   "media": [
+    {
+     "medium": "in",
+     "qty": 0
+    }
+   ],
+   "minage": null,
+   "official": false,
+   "patch": true,
+   "platforms": [
+    "win"
+   ],
+   "producers": [
+    {
+     "developer": false,
+     "id": "p30617",
+     "name": "hiyu",
+     "original": null,
+     "publisher": true
+    }
+   ],
+   "released": "2026-07-29",
+   "title": "Fate/stay night REMASTERED",
+   "uncensored": null,
+   "vns": [
+    {
+     "id": "v11",
+     "rtype": "complete"
+    }
+   ],
+   "voiced": null
+  },
+  {
+   "alttitle": null,
+   "extlinks": [
+    {
+     "id": "https://mao-tls.github.io/fate-stay-night/",
+     "label": "Official website",
+     "name": "website",
+     "url": "https://mao-tls.github.io/fate-stay-night/"
+    }
+   ],
+   "freeware": true,
+   "has_ero": true,
+   "id": "r165563",
+   "images": [],
+   "languages": [
+    {
+     "lang": "en",
+     "latin": null,
+     "main": true,
+     "mtl": true,
+     "title": "Fate/Stay Night [Realta Nua] - Ultimate Edition"
+    }
+   ],
+   "media": [
+    {
+     "medium": "in",
+     "qty": 0
+    }
+   ],
+   "minage": 18,
+   "official": false,
+   "patch": true,
+   "platforms": [
+    "win"
+   ],
+   "producers": [
+    {
+     "developer": false,
+     "id": "p30638",
+     "name": "MAO Translations",
+     "original": null,
+     "publisher": true
+    }
+   ],
+   "released": "2026-09-11",
+   "title": "Fate/Stay Night [Realta Nua] - Ultimate Edition",
+   "uncensored": false,
+   "vns": [
+    {
+     "id": "v11",
+     "rtype": "complete"
+    }
+   ],
+   "voiced": null
+  },
+  {
+   "alttitle": null,
+   "extlinks": [
+    {
+     "id": "https://github.com/Take00C/FSN-Remastered-Restoration",
+     "label": "Official website",
+     "name": "website",
+     "url": "https://github.com/Take00C/FSN-Remastered-Restoration"
+    }
+   ],
+   "freeware": false,
+   "has_ero": true,
+   "id": "r167565",
+   "images": [],
+   "languages": [
+    {
+     "lang": "en",
+     "latin": null,
+     "main": true,
+     "mtl": false,
+     "title": "Fate/stay night REMASTERED: Cut Content Restoration"
+    }
+   ],
+   "media": [
+    {
+     "medium": "in",
+     "qty": 0
+    }
+   ],
+   "minage": 18,
+   "official": false,
+   "patch": true,
+   "platforms": [
+    "win"
+   ],
+   "producers": [],
+   "released": "2026-10-08",
+   "title": "Fate/stay night REMASTERED: Cut Content Restoration",
+   "uncensored": false,
+   "vns": [
+    {
+     "id": "v11",
+     "rtype": "complete"
+    }
+   ],
+   "voiced": 3
+  },
+  {
+   "alttitle": null,
+   "extlinks": [
+    {
+     "id": "https://fatecafe.com/visualnovels/fate-stay-night",
+     "label": "Official website",
+     "name": "website",
+     "url": "https://fatecafe.com/visualnovels/fate-stay-night"
+    }
+   ],
+   "freeware": true,
+   "has_ero": false,
+   "id": "r170045",
+   "images": [],
+   "languages": [
+    {
+     "lang": "pt-br",
+     "latin": null,
+     "main": true,
+     "mtl": false,
+     "title": "Fate/stay night REMASTERED"
+    }
+   ],
+   "media": [
+    {
+     "medium": "in",
+     "qty": 0
+    }
+   ],
+   "minage": null,
+   "official": false,
+   "patch": true,
+   "platforms": [
+    "win",
+    "swi"
+   ],
+   "producers": [
+    {
+     "developer": false,
+     "id": "p32041",
+     "name": "Fate Café",
+     "original": null,
+     "publisher": true
+    }
+   ],
+   "released": "2026-10-20",
+   "title": "Fate/stay night REMASTERED",
+   "uncensored": null,
+   "vns": [
+    {
+     "id": "v11",
+     "rtype": "complete"
+    }
+   ],
+   "voiced": null
+  },
+  {
+   "alttitle": null,
+   "extlinks": [
+    {
+     "id": "https://github.com/KaRm3/Traduzione-Italiana-Fate-stay-Night-REMASTERED/releases/latest",
+     "label": "Official website",
+     "name": "website",
+     "url": "https://github.com/KaRm3/Traduzione-Italiana-Fate-stay-Night-REMASTERED/releases/latest"
+    }
+   ],
+   "freeware": false,
+   "has_ero": false,
+   "id": "r171119",
+   "images": [],
+   "languages": [
+    {
+     "lang": "it",
+     "latin": null,
+     "main": true,
+     "mtl": false,
+     "title": "Fate/stay Night REMASTERED patch italiana"
+    }
+   ],
+   "media": [
+    {
+     "medium": "in",
+     "qty": 0
+    }
+   ],
+   "minage": 16,
+   "official": false,
+   "patch": true,
+   "platforms": [
+    "win"
+   ],
+   "producers": [],
+   "released": "2026-11",
+   "title": "Fate/stay Night REMASTERED patch italiana",
+   "uncensored": null,
+   "vns": [
+    {
+     "id": "v11",
+     "rtype": "complete"
+    }
+   ],
+   "voiced": 4
+  },
+  {
+   "alttitle": null,
+   "extlinks": [],
+   "freeware": false,
+   "has_ero": false,
+   "id": "r149811",
+   "images": [],
+   "languages": [
+    {
+     "lang": "ko",
+     "latin": null,
+     "main": true,
+     "mtl": false,
+     "title": "Fate/stay night REMASTERED"
+    }
+   ],
+   "media": [],
+   "minage": null,
+   "official": true,
+   "patch": false,
+   "platforms": [
+    "win",
+    "swi"
+   ],
+   "producers": [
+    {
+     "developer": false,
+     "id": "p641",
+     "name": "Arc System Works Co., Ltd.",
+     "original": "アークシステムワークス株式会社",
+     "publisher": true
+    }
+   ],
+   "released": "TBA",
+   "title": "Fate/stay night REMASTERED",
+   "uncensored": null,
+   "vns": [
+    {
+     "id": "v11",
+     "rtype": "complete"
+    }
+   ],
+   "voiced": null
+  }
+ ]
+}
