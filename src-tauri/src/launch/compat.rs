@@ -29,6 +29,8 @@ pub struct DepCheck {
     pub fix: Option<String>,
     /// Missing optional tools are a note, not a problem.
     pub optional: bool,
+    /// Shown when missing: where to get it (for tools that aren't in the distribution's repos).
+    pub link: Option<&'static str>,
 }
 
 /// Runs a command and returns its stdout+stderr, or None if it can't start or
@@ -88,16 +90,25 @@ fn tool_check(
     match find_tool(tool) {
         Some(p) => {
             let v = capture(&p, version_args, Duration::from_secs(15)).map(|o| first_line(&o)).unwrap_or_default();
-            DepCheck { id, name, ok: true, detail: format!("{} · {}", if v.is_empty() { "found" } else { &v }, p.display()), fix: None, optional }
+            DepCheck { id, name, ok: true, detail: format!("{} · {}", if v.is_empty() { "found" } else { &v }, p.display()), fix: None, optional, link: None }
         }
-        None => DepCheck { id, name, ok: false, detail: "Not found".into(), fix: Some(fix.into()), optional },
+        None => DepCheck { id, name, ok: false, detail: "Not found".into(), fix: Some(fix.into()), optional, link: None },
     }
+}
+
+/// umu-launcher isn't in Fedora's repos: the fix is its zipapp, with a link to umu's releases.
+fn umu_check() -> DepCheck {
+    let mut c = tool_check("umu", "umu-launcher (Proton)", "umu-run", &["--version"], runners::UMU_INSTALL, false);
+    if !c.ok {
+        c.link = Some(runners::UMU_RELEASES);
+    }
+    c
 }
 
 pub fn status() -> Vec<DepCheck> {
     let mut out = vec![
         tool_check("wine", "Wine", "wine", &["--version"], "sudo dnf install wine", false),
-        tool_check("umu", "umu-launcher (Proton)", "umu-run", &["--version"], "sudo dnf install umu-launcher", false),
+        umu_check(),
         tool_check("winetricks", "winetricks", "winetricks", &["--version"], "sudo dnf install winetricks", true),
     ];
     let locale = find_tool("locale").and_then(|l| capture(&l, &["-a"], Duration::from_secs(5))).unwrap_or_default();
@@ -109,6 +120,7 @@ pub fn status() -> Vec<DepCheck> {
         detail: if ja { "Installed".into() } else { "Not installed: the Japanese locale toggle won't take effect".into() },
         fix: (!ja).then(|| "sudo dnf install glibc-langpack-ja".into()),
         optional: false,
+        link: None,
     });
     let fonts = find_tool("fc-list").and_then(|f| capture(&f, &[":lang=ja", "family"], Duration::from_secs(10))).unwrap_or_default();
     let families: Vec<&str> = fonts.lines().map(str::trim).filter(|l| !l.is_empty()).collect();
@@ -123,6 +135,7 @@ pub fn status() -> Vec<DepCheck> {
         },
         fix: families.is_empty().then(|| "sudo dnf install google-noto-sans-cjk-fonts".into()),
         optional: false,
+        link: None,
     });
     let display = super::desktop_env::current();
     out.push(DepCheck {
@@ -140,6 +153,7 @@ pub fn status() -> Vec<DepCheck> {
         },
         fix: None,
         optional: false,
+        link: None,
     });
     out
 }

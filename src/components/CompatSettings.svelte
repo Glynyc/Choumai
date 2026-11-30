@@ -51,6 +51,9 @@
     {#if missing.length}
       <p class="hint">To install what's missing, run in a terminal:</p>
       <pre class="mono cmd">{missing.map((c) => c.fix).join("\n")}</pre>
+      {#each missing.filter((c) => c.link) as c (c.id)}
+        <p class="hint">{c.name}: <a href={c.link} data-ext>{c.link}</a></p>
+      {/each}
     {/if}
   {:else if !error}
     <p class="hint">Checking…</p>
@@ -58,6 +61,9 @@
 </section>
 
 <style>
+  .hint a {
+    color: var(--accent-strong);
+  }
   .head {
     display: flex;
     align-items: center;

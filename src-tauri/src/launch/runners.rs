@@ -22,7 +22,25 @@ pub const UMU_GAMEID: &str = "umu-0";
 pub const JA_LOCALE: &str = "ja_JP.UTF-8";
 
 pub const WINE_MISSING: &str = "Wine isn't installed (no `wine` on PATH). Install it with:\n  sudo dnf install wine\n\nor switch this install's Compatibility layer to Proton (umu-launcher).";
-pub const UMU_MISSING: &str = "umu-launcher wasn't found (no `umu-run` on PATH, in /usr/local/bin or ~/.local/bin). Install it with:\n  sudo dnf install umu-launcher\n\nor switch this install's Compatibility layer to Wine.";
+/// umu-launcher's releases page: its zipapp is the way to install it on Fedora (no package).
+pub const UMU_RELEASES: &str = "https://github.com/Open-Wine-Components/umu-launcher/releases";
+
+/// How to install umu-launcher from its zipapp (Settings → Wine / Proton and the LAUNCH error).
+/// A macro so both texts can be built with `concat!`.
+macro_rules! umu_install {
+    () => {
+        "# umu-launcher isn't in Fedora's repos: download umu-launcher-<version>-zipapp.tar from\n\
+         # https://github.com/Open-Wine-Components/umu-launcher/releases, then:\n\
+         tar -xf umu-launcher-*-zipapp.tar\n\
+         sudo install -m 755 umu/umu-run /usr/local/bin/umu-run"
+    };
+}
+pub const UMU_INSTALL: &str = umu_install!();
+pub const UMU_MISSING: &str = concat!(
+    "umu-launcher wasn't found (no `umu-run` on PATH, in /usr/local/bin or ~/.local/bin). Install it from its zipapp:\n",
+    umu_install!(),
+    "\n\nor switch this install's Compatibility layer to Wine."
+);
 
 pub struct Ctx<'a> {
     /// `<data>/prefixes`
@@ -192,7 +210,8 @@ mod tests {
         std::fs::write(d.path().join("Game.exe"), "MZ").unwrap();
         let none = |_: &str| None;
         let e = build(&install(d.path(), "Game.exe", "umu"), "m", None, &ctx(&none)).unwrap_err().to_string();
-        assert!(e.contains("sudo dnf install umu-launcher"), "{e}");
+        assert!(e.contains("umu-launcher-*-zipapp.tar") && e.contains("sudo install -m 755 umu/umu-run /usr/local/bin/umu-run"), "{e}");
+        assert!(e.contains(UMU_RELEASES) && !e.contains("dnf install umu"), "{e}");
         let e = build(&install(d.path(), "Game.exe", "wine"), "m", None, &ctx(&none)).unwrap_err().to_string();
         assert!(e.contains("sudo dnf install wine"), "{e}");
         let e = build(&install(d.path(), "Game.exe", "native"), "m", None, &ctx(&tools)).unwrap_err().to_string();

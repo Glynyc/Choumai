@@ -384,7 +384,9 @@ export function installMockBackend() {
       case "compat_status":
         return [
           { id: "wine", name: "Wine", ok: true, detail: "wine-11.21 (Staging) · /usr/bin/wine", fix: null, optional: false },
-          { id: "umu", name: "umu-launcher (Proton)", ok: true, detail: "umu-launcher version 1.4.4 · /usr/local/bin/umu-run", fix: null, optional: false },
+          new URLSearchParams(location.search).has("umumissing")
+            ? { id: "umu", name: "umu-launcher (Proton)", ok: false, detail: "Not found", fix: "# umu-launcher isn't in Fedora's repos: download umu-launcher-<version>-zipapp.tar from\n# https://github.com/Open-Wine-Components/umu-launcher/releases, then:\ntar -xf umu-launcher-*-zipapp.tar\nsudo install -m 755 umu/umu-run /usr/local/bin/umu-run", optional: false, link: "https://github.com/Open-Wine-Components/umu-launcher/releases" }
+            : { id: "umu", name: "umu-launcher (Proton)", ok: true, detail: "umu-launcher version 1.4.4 · /usr/local/bin/umu-run", fix: null, optional: false, link: null },
           { id: "winetricks", name: "winetricks", ok: false, detail: "Not found", fix: "sudo dnf install winetricks", optional: true },
           { id: "ja-locale", name: "Japanese locale (ja_JP.UTF-8)", ok: false, detail: "Not installed: the Japanese locale toggle won't take effect", fix: "sudo dnf install glibc-langpack-ja", optional: false },
           { id: "cjk-fonts", name: "Japanese fonts", ok: true, detail: "2 font families, e.g. Noto Sans CJK JP", fix: null, optional: false },

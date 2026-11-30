@@ -230,6 +230,8 @@ export interface DepCheck {
   /** Command to run when missing */
   fix: string | null;
   optional: boolean;
+  /** Where to get it when missing (tools without a distribution package, e.g. umu-launcher) */
+  link: string | null;
 }
 
 export interface ProtonOption {
