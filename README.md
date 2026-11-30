@@ -4,12 +4,7 @@ A visual novel library and launcher for Linux. Choumai keeps track of your VNs a
 
 **Status:** 0.1.2, Linux only (built and tested on Fedora KDE Plasma). Windows support is planned.
 
-<!-- Screenshots (SFW covers only) go here:
-     docs/screenshots/library.png  – the library grid
-     docs/screenshots/detail.png   – a game's detail view
-     docs/screenshots/stats.png    – My Stats
--->
-_Screenshots coming soon._
+![The Choumai library: a grid of VN covers with filters, search and sort](docs/screenshots/library.png)
 
 ## Features
 
@@ -23,6 +18,21 @@ _Screenshots coming soon._
 - **Friends:** compare your list with other VNDB users' public lists: taste match, VNs in common and recommendations.
 - **Route checklists** per game.
 - **Backups:** the library database is backed up automatically before every update to its format and once a day, with restore from Settings.
+
+### Screenshots
+
+<table>
+  <tr>
+    <td width="33%"><a href="docs/screenshots/detail.png"><img src="docs/screenshots/detail.png" alt="A game's detail view: description, tags, staff, and the launch panel with playtime and runner settings"></a></td>
+    <td width="33%"><a href="docs/screenshots/releases.png"><img src="docs/screenshots/releases.png" alt="The Releases tab: releases grouped by language, with platforms, age ratings, ownership and install status"></a></td>
+    <td width="33%"><a href="docs/screenshots/stats.png"><img src="docs/screenshots/stats.png" alt="My Stats: library totals, score distribution and playtime per month"></a></td>
+  </tr>
+  <tr>
+    <td align="center">Game details</td>
+    <td align="center">Releases and installs</td>
+    <td align="center">My Stats</td>
+  </tr>
+</table>
 
 ## Install
 
