@@ -52,14 +52,28 @@ The RPM pulls in its own dependencies (WebKitGTK 4.1, GTK 3). For running Window
 | What | Fedora package | Needed for |
 |---|---|---|
 | Wine | `wine` | Windows games with the Wine runner |
-| umu-launcher | `umu-launcher` | Windows games through Proton (recommended); it downloads GE-Proton on first use |
+| umu-launcher | not in Fedora's repos; install the zipapp (see below) | Windows games through Proton (recommended); it downloads GE-Proton on first use |
 | winetricks | `winetricks` | optional, installing runtimes into a prefix |
 | Japanese locale | `glibc-langpack-ja` | running games with `LANG=ja_JP.UTF-8` (many untranslated or older VNs need it) |
 | Japanese fonts | `google-noto-sans-cjk-fonts` (Noto CJK) | Japanese text in games and in Choumai |
 | A Secret Service keyring | KWallet (`kf6-kwallet`) or GNOME Keyring | keeping your VNDB API token safe |
 
 ```sh
-sudo dnf install wine umu-launcher winetricks glibc-langpack-ja google-noto-sans-cjk-fonts
+sudo dnf install wine winetricks glibc-langpack-ja google-noto-sans-cjk-fonts
+```
+
+**umu-launcher** isn't packaged for Fedora. Install the self-contained zipapp from [its releases](https://github.com/Open-Wine-Components/umu-launcher/releases) (replace `1.4.4` with the latest version):
+
+```sh
+curl -fLO https://github.com/Open-Wine-Components/umu-launcher/releases/download/1.4.4/umu-launcher-1.4.4-zipapp.tar
+tar xf umu-launcher-1.4.4-zipapp.tar
+sudo install -m 755 umu/umu-run /usr/local/bin/umu-run
+```
+
+Older 32-bit VNs under Proton may also need the 32-bit graphics drivers:
+
+```sh
+sudo dnf install mesa-vulkan-drivers.i686 vulkan-loader.i686 mesa-dri-drivers.i686 mesa-libGL.i686
 ```
 
 ## VNDB account (optional)
