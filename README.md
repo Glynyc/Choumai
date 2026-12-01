@@ -1,8 +1,8 @@
 # Choumai
 
-A visual novel library and launcher for Linux. Choumai keeps track of your VNs and their installs, pulls metadata from [VNDB](https://vndb.org), syncs your VNDB list, launches games natively or through Wine/Proton, and tracks how long you play.
+A visual novel library and launcher for Linux and Windows. Choumai keeps track of your VNs and their installs, pulls metadata from [VNDB](https://vndb.org), syncs your VNDB list, launches games natively or through Wine/Proton, and tracks how long you play.
 
-**Status:** 0.1.2, Linux only (built and tested on Fedora KDE Plasma). Windows support is planned.
+**Status:** 0.2.0, for Linux (built and tested on Fedora KDE Plasma) and Windows 11. 0.2.0 is the first Windows release.
 
 ![The Choumai library: a grid of VN covers with filters, search and sort](docs/screenshots/library.png)
 
@@ -12,8 +12,8 @@ A visual novel library and launcher for Linux. Choumai keeps track of your VNs a
 - **VNDB metadata:** match a game by title or VNDB ID, or add VNs straight from VNDB. Description, tags, releases, characters, staff and images are cached locally, so the library works offline.
 - **Releases and installs:** one game can have several installs (editions, languages, patches), each linked to a VNDB release. You can track which releases you own, where from, and whether they have DRM.
 - **Your VNDB list:** import your score, dates and labels with a preview before anything changes. Writing changes back to VNDB is opt-in, and every write is shown and confirmed first.
-- **Launching:** native Linux games (including `.sh` launchers), or Windows games through Wine or Proton (via [umu-launcher](https://github.com/Open-Wine-Components/umu-launcher)). Prefix, Proton version, Japanese locale, environment variables and wrapper commands (e.g. `gamemoderun`) can be set per install.
-- **Playtime tracking:** follows the whole process tree, so launchers that hand off to the real game are counted correctly. Sessions survive closing Choumai, and crashes are recognised.
+- **Launching:** on Linux, native games (including `.sh` launchers), or Windows games through Wine or Proton (via [umu-launcher](https://github.com/Open-Wine-Components/umu-launcher)). Prefix, Proton version, Japanese locale, environment variables and wrapper commands (e.g. `gamemoderun`) can be set per install. On Windows, games run directly, with an optional Japanese locale through [Locale Emulator](https://github.com/xupefei/Locale-Emulator).
+- **Playtime tracking:** follows the whole process tree, so launchers that hand off to the real game are counted correctly. Sessions survive closing Choumai, and crashes are recognised. Stop asks the game to quit the normal way, so it can show its own "Quit?" dialog; Force close is there if it doesn't respond.
 - **My Stats:** scores, tags, playtime per month, a play calendar, backlog estimate, favourite writers and artists, a year in review, and more.
 - **Friends:** compare your list with other VNDB users' public lists: taste match, VNs in common and recommendations.
 - **Route checklists** per game.
@@ -36,12 +36,14 @@ A visual novel library and launcher for Linux. Choumai keeps track of your VNs a
 
 ## Install
 
-Download the RPM or the AppImage from the [Releases](https://github.com/Glynyc/Choumai/releases) page.
+Download Choumai from the [Releases](https://github.com/Glynyc/Choumai/releases) page.
+
+### Linux
 
 **RPM (Fedora and similar):**
 
 ```sh
-sudo dnf install ./Choumai-0.1.2-1.x86_64.rpm
+sudo dnf install ./Choumai-0.2.0-1.x86_64.rpm
 ```
 
 This adds Choumai to your application menu (under Games).
@@ -49,13 +51,26 @@ This adds Choumai to your application menu (under Games).
 **AppImage (any distribution):**
 
 ```sh
-chmod +x Choumai_0.1.2_amd64.AppImage
-./Choumai_0.1.2_amd64.AppImage
+chmod +x Choumai_0.2.0_amd64.AppImage
+./Choumai_0.2.0_amd64.AppImage
 ```
 
 Your library is stored in `~/.local/share/app.choumai.launcher/`.
 
+### Windows 11
+
+Download `Choumai_0.2.0_x64-setup.exe` and run it. It installs for your user account only, so it doesn't need administrator rights, and adds Choumai to the Start menu. If Microsoft Edge WebView2 is missing (it comes with Windows 11), the installer downloads it.
+
+- **SmartScreen:** the installer isn't code-signed, so Windows may show "Windows protected your PC". Click **More info**, then **Run anyway**. You can compare the file's SHA-256 with the one listed in the release notes first (`Get-FileHash .\Choumai_0.2.0_x64-setup.exe` in PowerShell).
+- **Japanese locale:** many older or untranslated VNs need a Japanese system locale. Choumai uses [Locale Emulator](https://github.com/xupefei/Locale-Emulator/releases) for this instead of changing your system settings. Unpack it anywhere and pick its `LEProc.exe` in Settings → Compatibility (Choumai also finds it in `Program Files` or next to Choumai). Then turn on "Japanese locale" for an install.
+- **Your library** is stored in `%APPDATA%\app.choumai.launcher\`. Your VNDB token goes into the Windows Credential Manager.
+- **Coming from Linux:** on Linux, use Settings → Backups → "Back up now" and copy the `.sqlite` file from the `backups` folder. On Windows, choose Settings → Backups → "Import a backup file…". Covers download again, installs that only run on Linux are archived (their playtime is kept), and Settings → Fix install paths moves the remaining installs to their new folders.
+
+Uninstall Choumai from Windows Settings → Apps. Your library in `%APPDATA%` is kept unless you tick "Delete the application data" in the uninstaller.
+
 ## Requirements
+
+These are for Linux. On Windows, Choumai needs nothing else (Locale Emulator is optional, see above).
 
 The RPM pulls in its own dependencies (WebKitGTK 4.1, GTK 3). For running Windows games and Japanese VNs you'll also want the following. Fedora package names are shown; Choumai's Settings → Wine / Proton page checks for them and shows the commands for anything missing.
 
@@ -101,7 +116,7 @@ See [CONTRIBUTING.md](CONTRIBUTING.md) for the development setup and [ARCHITECTU
 ```sh
 npm ci
 npm run tauri dev    # development build, data in ./dev-data
-npm run release      # RPM + AppImage in src-tauri/target/release/bundle/
+npm run release      # Linux: RPM + AppImage; Windows: setup.exe + MSI (in src-tauri/target/release/bundle/)
 ```
 
 ## Credits and notes

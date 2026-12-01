@@ -5,11 +5,16 @@ import type { RunningInfo, SessionEvent } from "../types";
 import { library } from "./library.svelte";
 import { ui } from "./ui.svelte";
 
+/** How long after Stop the UI offers "Force close". */
+export const FORCE_AFTER_MS = 5000;
+
 class Sessions {
   /** By game id. */
   running = $state<Record<number, RunningInfo>>({});
   /** Why the last launch of a game failed (shown under LAUNCH until the next try). */
   failures = $state<Record<number, string>>({});
+  /** By session id: when Stop was pressed (ms). Cleared when the session ends. */
+  stopping = $state<Record<number, number>>({});
   /** Bumped when a session ends, so open views reload playtime. */
   version = $state(0);
   /** Ticks every second while something runs, for elapsed-time displays. */
@@ -46,6 +51,7 @@ class Sessions {
       };
     } else {
       delete this.running[e.gameId];
+      delete this.stopping[e.sessionId];
       if (e.status === "failed" && e.message) {
         this.failures[e.gameId] = e.message;
         ui.toast(e.message.split("\n")[0], "error");
@@ -76,13 +82,37 @@ class Sessions {
     }
   }
 
+  /** Asks the game to close (Windows and Wine/Proton: WM_CLOSE; native Linux: SIGTERM). It may
+   * show its own "Quit?" dialog, so nothing is forced on any platform: after FORCE_AFTER_MS the
+   * UI offers Force close (`waitingToClose`). */
   async stop(sessionId: number) {
     try {
       await api.stopSession(sessionId);
-      ui.toast("Asked the game to close. It will be forced to quit in 5 seconds if it doesn't.");
+      this.stopping[sessionId] = Date.now();
+      this.#syncTimer();
     } catch (e) {
       ui.toast(errorText(e), "error");
     }
+  }
+
+  /** Ends the game at once (after Stop didn't close it). */
+  async forceStop(sessionId: number) {
+    try {
+      await api.stopSession(sessionId, true);
+    } catch (e) {
+      ui.toast(errorText(e), "error");
+    }
+  }
+
+  /** Stop was pressed and the game is still running. */
+  isStopping(r: RunningInfo): boolean {
+    return r.sessionId in this.stopping;
+  }
+
+  /** Stop was pressed over FORCE_AFTER_MS ago and the game is still running: offer Force close. */
+  waitingToClose(r: RunningInfo): boolean {
+    const t = this.stopping[r.sessionId];
+    return t != null && this.now - t >= FORCE_AFTER_MS;
   }
 }
 

@@ -1,6 +1,6 @@
 <script lang="ts">
   import { onMount } from "svelte";
-  import { api, errorText } from "../lib/api";
+  import { api, errorText, pickBackupFile } from "../lib/api";
   import { formatBytes, formatDateTime } from "../lib/format";
   import { ui } from "../lib/stores/ui.svelte";
   import type { BackupInfo } from "../lib/types";
@@ -34,6 +34,36 @@
       ui.toast(`Couldn't list backups: ${errorText(e)}`, "error");
     } finally {
       loading = false;
+    }
+  }
+
+  /** Phase 6: a backup file from another computer (e.g. Fedora → Windows) replaces this library. */
+  async function importBackupFile() {
+    const path = await pickBackupFile();
+    if (!path) return;
+    const ok = await ui.confirm({
+      title: "Replace your library with this backup?",
+      message:
+        `Your library here will be replaced with the one in\n${path}\n\n` +
+        'Your current library is backed up first ("Before restore"). Images aren\'t in a backup: they download again from VNDB.',
+      confirmLabel: "Import backup",
+      danger: true,
+    });
+    if (!ok) return;
+    busy = true;
+    try {
+      const r = await api.importBackupFile(path);
+      const lines = [`${r.games} ${r.games === 1 ? "game" : "games"} imported. Covers and other images are downloading again.`];
+      if (r.archivedLinux)
+        lines.push(`${r.archivedLinux} Linux-only ${r.archivedLinux === 1 ? "install was" : "installs were"} archived; ${r.archivedLinux === 1 ? "its" : "their"} playtime still counts.`);
+      if (r.missingInstalls)
+        lines.push(`${r.missingInstalls} ${r.missingInstalls === 1 ? "install points" : "installs point"} to a launcher that isn't on this computer. Fix them in Settings → Fix install paths.`);
+      await ui.confirm({ title: "Library imported", message: lines.join("\n\n"), confirmLabel: "Reload" });
+      window.location.reload();
+    } catch (e) {
+      ui.toast(errorText(e), "error");
+    } finally {
+      busy = false;
     }
   }
 
@@ -75,6 +105,11 @@
   <p class="hint import">
     Moving from another Choumai data folder (e.g. the development build's <span class="mono">dev-data</span>)?
     <button class="link" onclick={() => (importing = true)}>Import a library…</button> (only while your library here is empty)
+  </p>
+  <p class="hint import">
+    Moving from another computer? Make a backup there with “Back up now”, copy the file over, then
+    <button class="link" onclick={importBackupFile} disabled={busy}>Import a backup file…</button> Images download again
+    from VNDB.
   </p>
 
   {#if loading}

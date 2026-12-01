@@ -25,6 +25,7 @@ const ALLOWED: &[&str] = &[
     "tile_size",        // grid card minimum width in px (120..=280, default 168)
     "continue_collapsed", // "true" | "false" (default false): Continue playing collapsed (Phase 7)
     "dim_uninstalled",    // "true" | "false" (default true): dim covers of games with no active install
+    "locale_emulator_path", // Windows (Phase 6): Locale Emulator's LEProc.exe; empty = look in the usual places
 ];
 
 /// Keys only the backend writes (VNDB account info: never the token itself).

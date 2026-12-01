@@ -140,6 +140,9 @@ pub struct GameSummary {
     /// Route checklist (Phase 7): routes ticked off / all routes.
     pub routes_done: i64,
     pub routes_total: i64,
+    /// Active installs whose launcher isn't found on this computer (Phase 6). When it equals
+    /// `install_count`, the game can't start: the grid shows "Missing".
+    pub missing_installs: i64,
 }
 
 #[derive(Debug, Clone, Serialize)]
@@ -271,7 +274,8 @@ WITH play AS (
             LEFT JOIN release_ownership o ON o.release_id = r.id AND o.status IN (1, 2, 3)
            WHERE rv.vn_id = g.vndb_id) AS min_age,
          (SELECT COUNT(*) FROM routes ro WHERE ro.game_id = g.id AND ro.done = 1) AS routes_done,
-         (SELECT COUNT(*) FROM routes ro WHERE ro.game_id = g.id) AS routes_total
+         (SELECT COUNT(*) FROM routes ro WHERE ro.game_id = g.id) AS routes_total,
+         (SELECT json_group_array(i.exe_path) FROM installs i WHERE i.game_id = g.id AND i.archived = 0) AS exe_paths
   FROM games g
   LEFT JOIN vndb_vns v ON v.id = g.vndb_id
   LEFT JOIN vndb_images img ON img.id = v.image_id
@@ -280,7 +284,7 @@ WITH play AS (
 SELECT id, title, original_title, vndb_id, developer, release_date, rating, labels_json,
        install_count, playtime_s, last_played, play_count, date_added,
        cover_id, cover_url, cover_path, cover_sexual, cover_violence, cover_error, min_age,
-       routes_done, routes_total
+       routes_done, routes_total, exe_paths
 FROM base";
 
 fn summary_from_row(r: &Row) -> rusqlite::Result<GameSummary> {
@@ -315,6 +319,10 @@ fn summary_from_row(r: &Row) -> rusqlite::Result<GameSummary> {
         min_age: r.get(19)?,
         routes_done: r.get(20)?,
         routes_total: r.get(21)?,
+        missing_installs: {
+            let paths: Vec<String> = r.get::<_, Option<String>>(22)?.and_then(|j| serde_json::from_str(&j).ok()).unwrap_or_default();
+            paths.iter().filter(|p| !std::path::Path::new(p).is_file()).count() as i64
+        },
     })
 }
 

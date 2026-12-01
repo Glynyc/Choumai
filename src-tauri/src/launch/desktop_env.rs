@@ -195,6 +195,8 @@ mod tests {
         assert_eq!(get(&v, "XAUTHORITY"), Some("/x/auth"));
     }
 
+    // Linux desktop sessions only (Unix paths: `/run/user/1000`).
+    #[cfg(unix)]
     #[test]
     fn detects_everything_from_the_running_session() {
         let d = tempfile::tempdir().unwrap();

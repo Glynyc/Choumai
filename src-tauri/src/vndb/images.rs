@@ -153,7 +153,7 @@ mod tests {
         let paths: Vec<Option<String>> = db
             .with(|c| Ok(c.prepare("SELECT local_path FROM vndb_images ORDER BY id")?.query_map([], |r| r.get(0))?.collect::<Result<_, _>>()?))
             .unwrap();
-        assert_eq!(paths, vec![Some(images.join("cv/cv1.jpg").to_string_lossy().into_owned()), None]);
+        assert_eq!(paths, vec![Some(images.join("cv").join("cv1.jpg").to_string_lossy().into_owned()), None]);
         assert_eq!(repair_paths(&db, &images).unwrap(), 0, "idempotent");
     }
 

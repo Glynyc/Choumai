@@ -3,6 +3,7 @@
   import { formatPlaytime, formatRelative } from "../lib/format";
   import { installLabel } from "../lib/releases";
   import { sessions } from "../lib/stores/sessions.svelte";
+  import { appPlatform } from "../lib/stores/platform.svelte";
   import { ui } from "../lib/stores/ui.svelte";
   import type { GameDetail } from "../lib/types";
   import Icon from "./Icon.svelte";
@@ -103,9 +104,23 @@
             <span class="pulse"></span> Running · {formatPlaytime(sessions.elapsed(running))}
           {/if}
         </div>
-        <button class="btn danger-ghost stop" onclick={() => sessions.stop(running.sessionId)} title="Ask the game to quit">Stop</button>
+        {#if sessions.waitingToClose(running)}
+          <button class="btn danger stop" onclick={() => sessions.forceStop(running.sessionId)} title="End the game now (unsaved progress is lost)">
+            Force close
+          </button>
+        {:else}
+          <button
+            class="btn danger-ghost stop"
+            onclick={() => sessions.stop(running.sessionId)}
+            disabled={sessions.isStopping(running)}
+            title="Ask the game to quit">{sessions.isStopping(running) ? "Closing…" : "Stop"}</button
+          >
+        {/if}
       </div>
-      {#if running.waiting && runningInstall?.runner !== "native"}
+      {#if sessions.waitingToClose(running)}
+        <p class="note" role="status">Waiting for the game to close… If it asks whether to quit, answer it in the game's window.</p>
+      {/if}
+      {#if running.waiting && runningInstall?.runner !== "native" && appPlatform.os !== "windows"}
         <p class="note">
           {runningInstall?.runner === "umu" ? "Proton" : "Wine"} is getting ready. The first start can take a few minutes
           ({runningInstall?.runner === "umu" ? "umu downloads Proton and " : ""}a new prefix is set up). Playtime starts when the game appears.
@@ -115,6 +130,13 @@
       <button class="launch-btn" onclick={() => launch()} disabled={starting || !selected}>
         <Icon name="play" size={20} /> {starting ? "STARTING…" : "LAUNCH"}
       </button>
+      {#if selected?.exeMissing}
+        <p class="note missing">
+          Missing: the launcher isn't on this computer.
+          <button class="linkish" onclick={() => (editingId = selected?.id ?? null)}>Edit install</button> or use Settings → Fix install
+          paths.
+        </p>
+      {/if}
     {/if}
     {#if failure && !running}
       <div class="failure" role="alert">
@@ -308,6 +330,17 @@
     color: var(--muted);
     font-size: 12px;
     text-align: center;
+  }
+  .note.missing {
+    color: #f3b574;
+  }
+  .linkish {
+    padding: 0;
+    border: none;
+    background: none;
+    color: var(--accent-strong);
+    font-size: inherit;
+    text-decoration: underline;
   }
   .stats {
     display: grid;

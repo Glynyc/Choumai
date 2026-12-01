@@ -14,6 +14,12 @@ npm ci
 npm run tauri dev
 ```
 
+## Development setup (Windows 11)
+
+Install Git, Node.js, Rust (the `stable-msvc` toolchain from rustup) and the Visual Studio 2022 Build Tools with the "Desktop development with C++" workload. Then `npm ci` and `npm run tauri dev` as above. The first `npm run tauri build` / `npm run release` downloads NSIS and WiX to `%LOCALAPPDATA%\tauri`.
+
+## Notes
+
 - Debug builds keep all data in `./dev-data/` (gitignored). Set `VNL_DATA_DIR` to use another folder.
 - `npm run tauri dev` also writes its whole output to `dev-data/dev.log` (the previous run is in `dev.prev.log`). Please attach it to bug reports about the dev setup.
 - In the dev window, F5 or Ctrl+R reloads the page.

@@ -226,7 +226,8 @@ mod tests {
         assert_eq!(en.playtime_s, 125 * 60, "remainder seconds are not lost");
         let old = d.installs.iter().find(|i| i.name == "Old").unwrap();
         assert!(old.archived && old.japanese_locale);
-        assert_eq!(old.prefix_path.as_deref(), Some(format!("/data/prefixes/install-{}", old.id).as_str()));
+        let want = std::path::Path::new("/data/prefixes").join(format!("install-{}", old.id));
+        assert_eq!(old.prefix_path.as_deref(), Some(want.to_string_lossy().as_ref()));
 
         // A second seed is refused.
         assert!(db.with(|c| seed(c, &games_in, std::path::Path::new("/p"))).is_err());

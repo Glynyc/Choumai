@@ -39,6 +39,8 @@ function build(): GameDetail[] {
       playtimeS: s.playtimeMinutes * 60,
       lastPlayed: s.lastPlayedDaysAgo == null ? null : iso(s.lastPlayedDaysAgo),
       playCount: s.sessions,
+      // `&missing`: the first game's launchers aren't found (Phase 6, Fix install paths).
+      exeMissing: gi === 0 && new URLSearchParams(location.search).has("missing"),
       release: null,
       patches: [],
     }));
@@ -86,6 +88,7 @@ function build(): GameDetail[] {
       vnPlatforms: ["win", "lin", "mac"],
       routesDone: 0,
       routesTotal: 0,
+      missingInstalls: active.filter((i) => i.exeMissing).length,
     };
   });
 }
@@ -352,7 +355,28 @@ export function installMockBackend() {
             .map((kv) => kv.split(":") as [string, string]),
         );
       case "app_info":
-        return { dataDir: "/mock", dbPath: "/mock/library.sqlite", backupsDir: "/mock/backups", schemaVersion: 1, devBuild: true };
+        // `&os=windows`: the Windows UI (Phase 6).
+        return {
+          dataDir: "/mock", dbPath: "/mock/library.sqlite", backupsDir: "/mock/backups", schemaVersion: 1, devBuild: true,
+          platform: new URLSearchParams(location.search).get("os") === "windows" ? "windows" : "linux",
+        };
+      // `&missing`: two installs whose launcher isn't found (Fix install paths).
+      case "installs_missing":
+      case "installs_remap_preview": {
+        if (!new URLSearchParams(location.search).has("missing")) return [];
+        const rules = (a.rules as { from: string; to: string }[] | undefined) ?? [];
+        const rows = [
+          { installId: 901, gameId: 1, gameTitle: games[0]?.title ?? "Game", name: "English", exePath: "/mnt/games/Hoshimi Bay/HoshimiBay.exe" },
+          { installId: 902, gameId: 2, gameTitle: games[1]?.title ?? "Game", name: "Steam", exePath: "/home/you/vn/Clockwork/game.exe" },
+        ];
+        return rows.map((r) => {
+          const rule = rules.find((x) => x.from && x.to && r.exePath.startsWith(x.from.replace(/\/$/, "") + "/"));
+          const newExePath = rule ? rule.to.replace(/[\\/]$/, "") + "\\" + r.exePath.slice(rule.from.replace(/\/$/, "").length + 1).replaceAll("/", "\\") : null;
+          return { ...r, newExePath, found: newExePath !== null && r.installId === 901 };
+        });
+      }
+      case "installs_remap_apply":
+        return 1;
       case "list_backups":
         return [];
       // `&importoffer`: the first-start offer to import the dev library.
@@ -384,6 +408,8 @@ export function installMockBackend() {
           { value: "/mock/compatibilitytools.d/GE-Proton10-4", label: "GE-Proton10-4" },
         ];
       case "compat_status":
+        if (new URLSearchParams(location.search).get("os") === "windows")
+          return [{ id: "locale-emulator", name: "Locale Emulator (Japanese locale)", ok: false, detail: "Not found: installs with \"Japanese locale\" on won't start", fix: "Download Locale Emulator, unpack it anywhere, then pick its LEProc.exe below.", optional: true, link: "https://github.com/xupefei/Locale-Emulator/releases" }];
         return [
           { id: "wine", name: "Wine", ok: true, detail: "wine-11.21 (Staging) · /usr/bin/wine", fix: null, optional: false },
           new URLSearchParams(location.search).has("umumissing")

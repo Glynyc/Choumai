@@ -105,6 +105,27 @@ fn umu_check() -> DepCheck {
     c
 }
 
+/// Windows (Phase 6): games run natively, so the only dependency is Locale Emulator for
+/// installs with "Japanese locale" on. Windows 11 ships Japanese fonts.
+pub fn windows_status(configured_le: Option<&str>) -> Vec<DepCheck> {
+    let le = runners::find_locale_emulator(configured_le);
+    let stale = configured_le.map(str::trim).filter(|p| !p.is_empty()).filter(|p| le.as_deref() != Some(Path::new(p)));
+    vec![DepCheck {
+        id: "locale-emulator",
+        name: "Locale Emulator (Japanese locale)",
+        ok: le.is_some(),
+        detail: match (&le, stale) {
+            (Some(p), None) => p.display().to_string(),
+            (Some(p), Some(s)) => format!("{} (the picked {s} doesn't exist any more)", p.display()),
+            (None, Some(s)) => format!("The picked {s} doesn't exist any more"),
+            (None, None) => "Not found: installs with \"Japanese locale\" on won't start".into(),
+        },
+        fix: le.is_none().then(|| "Download Locale Emulator, unpack it anywhere, then pick its LEProc.exe below.".into()),
+        optional: true,
+        link: le.is_none().then_some(runners::LE_RELEASES),
+    }]
+}
+
 pub fn status() -> Vec<DepCheck> {
     let mut out = vec![
         tool_check("wine", "Wine", "wine", &["--version"], "sudo dnf install wine", false),
@@ -159,10 +180,15 @@ pub fn status() -> Vec<DepCheck> {
 }
 
 #[tauri::command]
-pub async fn compat_status() -> AppResult<Vec<DepCheck>> {
+pub async fn compat_status(state: State<'_, AppState>) -> AppResult<Vec<DepCheck>> {
+    if cfg!(windows) {
+        let configured = state.db.with(|c| Ok(crate::db::settings::all(c)?.remove(super::LOCALE_EMULATOR_KEY)))?;
+        return tokio::task::spawn_blocking(move || windows_status(configured.as_deref()))
+            .await
+            .map_err(|e| AppError::msg(e.to_string()));
+    }
     tokio::task::spawn_blocking(status).await.map_err(|e| AppError::msg(e.to_string()))
 }
-
 #[derive(Debug, Clone, Serialize, PartialEq)]
 #[serde(rename_all = "camelCase")]
 pub struct ProtonOption {
@@ -267,16 +293,13 @@ pub fn run_prefix_tool(state: State<AppState>, install_id: i64, tool: String) ->
     Ok(())
 }
 
-/// Program, args and runner env.
-type ToolCommand = (PathBuf, Vec<String>, Vec<(String, String)>);
-
 /// Program, args and runner env for a prefix tool.
 pub fn tool_command(
     install: &installs::InstallInfo,
     tool: &str,
     prefix: &Path,
     find: &dyn Fn(&str) -> Option<PathBuf>,
-) -> AppResult<ToolCommand> {
+) -> AppResult<runners::ToolCommand> {
     let pfx = ("WINEPREFIX".to_string(), prefix.to_string_lossy().into_owned());
     match (install.runner.as_str(), tool) {
         ("native", _) => Err(AppError::msg("This install runs natively, so it has no Wine prefix.")),

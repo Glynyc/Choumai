@@ -48,12 +48,27 @@
             <span class="text">
               <span class="title">{g.title}</span>
               <span class="meta">{formatRelative(g.lastPlayed)} · {formatPlaytime(g.playtimeS)}</span>
-              {#if g.resumeInstallName && g.installCount > 1}<span class="meta install">{g.resumeInstallName}</span>{/if}
+              {#if g.installCount === 0}<span class="meta install">Not installed</span>
+              {:else if g.missingInstalls === g.installCount}<span class="meta install missing">Missing</span>
+              {:else if g.resumeInstallName && g.installCount > 1}<span class="meta install">{g.resumeInstallName}</span>{/if}
             </span>
           </button>
-          {#if running}
-            <button class="btn small playing" onclick={() => sessions.stop(running.sessionId)} title="Stop the game">
-              {running.waiting ? "Starting…" : "● Playing"} · Stop
+          {#if running && sessions.waitingToClose(running)}
+            <button class="btn small danger" onclick={() => sessions.forceStop(running.sessionId)} title="The game hasn't closed: end it now (unsaved progress is lost)">
+              Force close
+            </button>
+          {:else if running}
+            <button
+              class="btn small playing"
+              onclick={() => sessions.stop(running.sessionId)}
+              disabled={sessions.isStopping(running)}
+              title="Stop the game"
+            >
+              {sessions.isStopping(running) ? "Closing…" : `${running.waiting ? "Starting…" : "● Playing"} · Stop`}
+            </button>
+          {:else if g.installCount > 0 && g.missingInstalls === g.installCount}
+            <button class="btn small" onclick={() => library.open(g.id)} title="The launcher isn't on this computer: edit the install or use Settings → Fix install paths">
+              Fix install…
             </button>
           {:else if g.resumeInstallId != null}
             <button
@@ -65,8 +80,8 @@
               <Icon name="play" size={13} /> Resume
             </button>
           {:else}
-            <button class="btn small" onclick={() => library.open(g.id, "releases")} title="No active install: set one in Releases">
-              Not installed
+            <button class="btn small" onclick={() => library.open(g.id, "releases")} title="Not installed: set an install location in Releases">
+              Go to Releases
             </button>
           {/if}
         </div>
@@ -170,6 +185,9 @@
   }
   .btn {
     flex: none;
+  }
+  .meta.missing {
+    color: #f3b574;
   }
   .btn.playing {
     border-color: rgba(127, 207, 159, 0.6);

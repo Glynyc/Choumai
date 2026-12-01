@@ -26,6 +26,8 @@ const INFRA: &[&str] = &[
     "conhost.exe", "start.exe", "wineboot.exe", "winemenubuilder.exe", "mscorsvw.exe", "steam.exe", "tabtip.exe",
     "umu-run", "umu_run.py", "proton", "pv-bwrap", "pv-adverb", "pressure-vessel-wrap", "pressure-vessel-adverb",
     "steam-runtime-launcher-service", "srt-bwrap", "srt-logger", "reaper", "wine64-preloader", "wine-preloader",
+    // Windows: Locale Emulator's loader exits once the game runs; COM surrogates.
+    "leproc.exe", "dllhost.exe",
 ];
 
 /// Interpreters whose script (argv[1]) names the process better than they do:
@@ -61,6 +63,10 @@ const HELPERS: &[&str] = &[
     "falkon", "midori", "zen", "zen-bin", "iexplore.exe", "msedge",
     // document viewers, crash handlers
     "okular", "evince", "drkonqi", "winedbg", "winedbg.exe",
+    // Windows: browsers, viewers and crash reporters a game may open
+    "msedge.exe", "chrome.exe", "firefox.exe", "brave.exe", "opera.exe", "vivaldi.exe", "iexplore.exe",
+    "werfault.exe", "werfaultsecure.exe", "acrord32.exe", "acrobat.exe", "sumatrapdf.exe", "mspaint.exe",
+    "photos.exe", "applicationframehost.exe", "openwith.exe",
 ];
 
 pub fn is_infra(p: &Proc) -> bool {
@@ -118,6 +124,19 @@ pub fn classify(procs: &[Proc], marker: &str, host_pid: Option<u32>) -> (Vec<u32
     all.sort_unstable();
     let real = all.iter().copied().filter(|pid| !is_infra(by_pid[pid])).collect();
     (real, all)
+}
+
+/// Windows image names (`game.exe`) of these processes, as Wine's `taskkill /IM` wants
+/// them: the longest `.exe` name of each (`comm` is cut at 15 chars, argv[0] isn't), deduplicated.
+pub fn wine_image_names(procs: &[Proc], pids: &[u32]) -> Vec<String> {
+    let mut out: Vec<String> = procs
+        .iter()
+        .filter(|p| pids.contains(&p.pid) && !is_infra(p) && !is_helper(p))
+        .filter_map(|p| p.names.iter().filter(|n| n.ends_with(".exe")).max_by_key(|n| n.len()).cloned())
+        .collect();
+    out.sort();
+    out.dedup();
+    out
 }
 
 /// Status and counted duration of an ended session.
@@ -314,9 +333,10 @@ pub fn recover(db: &Db, procs: &[Proc], now: DateTime<Utc>) -> AppResult<(Vec<Ac
 
 // ── /proc ────────────────────────────────────────────────────────────────────
 
-/// Our user's processes (Linux).
+/// Our user's processes (Linux). `markers` is used on Windows only: Linux reads every
+/// process's marker from its environment.
 #[cfg(target_os = "linux")]
-pub fn scan() -> Vec<Proc> {
+pub fn scan(_markers: &[&str]) -> Vec<Proc> {
     use std::os::unix::fs::MetadataExt;
     let uid = unsafe { libc::getuid() };
     let me = std::process::id();
@@ -374,8 +394,15 @@ pub fn arg_names(cmdline: &[u8]) -> Vec<String> {
     out
 }
 
-#[cfg(not(target_os = "linux"))]
-pub fn scan() -> Vec<Proc> {
+/// Every process (Toolhelp snapshot), with the processes of each session's Job Object
+/// (`markers`) carrying that session's marker.
+#[cfg(windows)]
+pub fn scan(markers: &[&str]) -> Vec<Proc> {
+    super::tracker_windows::scan(markers)
+}
+
+#[cfg(not(any(target_os = "linux", windows)))]
+pub fn scan(_markers: &[&str]) -> Vec<Proc> {
     vec![]
 }
 
@@ -440,7 +467,9 @@ mod tests {
         assert!(is_infra(&umu));
     }
 
+    #[cfg(unix)]
     struct KillOnDrop(u32);
+    #[cfg(unix)]
     impl Drop for KillOnDrop {
         fn drop(&mut self) {
             // SAFETY: kill(2) on the test's own child.
@@ -450,6 +479,7 @@ mod tests {
 
     /// First Proton run: umu downloads Proton for minutes before the game starts.
     /// The session waits (not "failed"), and playtime starts when the game appears.
+    #[cfg(unix)]
     #[test]
     fn waits_while_wine_prepares_then_counts_from_the_game() {
         let (db, install) = setup();
@@ -496,6 +526,22 @@ mod tests {
         let (real, all) = classify(&procs, "m", Some(10));
         assert_eq!(real, vec![21]);
         assert_eq!(all, vec![20, 21, 22]);
+    }
+
+    #[test]
+    fn wine_image_names_for_taskkill() {
+        let long = Proc { pid: 30, ppid: 20, names: vec!["somelongerganam".into(), "somelongergamename.exe".into()], marker: None };
+        let procs = vec![
+            p(20, 10, "umu-run", Some("m")),
+            p(21, 20, "game.exe", Some("m")),
+            p(22, 21, "game.exe", Some("m")),
+            p(23, 20, "wineserver", Some("m")),
+            p(24, 21, "notepad.exe", Some("m")),
+            p(25, 21, "native-helper", Some("m")),
+            long,
+        ];
+        assert_eq!(wine_image_names(&procs, &[20, 21, 22, 23, 24, 25, 30]), ["game.exe", "somelongergamename.exe"]);
+        assert!(wine_image_names(&procs, &[20, 23]).is_empty(), "infrastructure is never asked to close");
     }
 
     #[test]
@@ -612,7 +658,7 @@ mod tests {
         let mut ended = vec![];
         for _ in 0..40 {
             std::thread::sleep(std::time::Duration::from_millis(250));
-            ended = tick(&db, &mut list, &scan(), Utc::now()).unwrap();
+            ended = tick(&db, &mut list, &scan(&[&marker]), Utc::now()).unwrap();
             if !ended.is_empty() {
                 break;
             }
@@ -632,7 +678,7 @@ mod tests {
         let marker = format!("test-{}", std::process::id());
         let mut child = std::process::Command::new("sleep").arg("5").env(super::super::MARKER_ENV, &marker).spawn().unwrap();
         std::thread::sleep(std::time::Duration::from_millis(100));
-        let found = members(&scan(), &marker, None);
+        let found = members(&scan(&[&marker]), &marker, None);
         child.kill().ok();
         child.wait().ok();
         assert_eq!(found, vec![child.id()]);

@@ -28,6 +28,9 @@ pub struct InstallInfo {
     pub date_added: String,
     /// VNDB platform code the install is built for: `win`, `lin`, `mac` or `oth`.
     pub platform: String,
+    /// The launcher isn't found on this computer (e.g. a library brought over from Linux):
+    /// shown as "Missing", fixed with Edit install or Settings → Fix install paths.
+    pub exe_missing: bool,
     pub playtime_s: i64,
     pub last_played: Option<String>,
     pub play_count: i64,
@@ -135,12 +138,14 @@ LEFT JOIN sessions s ON s.install_id = i.id AND s.status IN ('ok', 'recovered')"
 
 fn from_row(r: &Row) -> rusqlite::Result<InstallInfo> {
     let env_json: String = r.get(11)?;
+    let exe_path: String = r.get(4)?;
     Ok(InstallInfo {
+        exe_missing: !Path::new(&exe_path).is_file(),
         id: r.get(0)?,
         game_id: r.get(1)?,
         name: r.get(2)?,
         release_id: r.get(3)?,
-        exe_path: r.get(4)?,
+        exe_path,
         working_dir: r.get(5)?,
         launch_args: r.get(6)?,
         runner: r.get(7)?,
@@ -359,6 +364,145 @@ pub fn exe_paths(conn: &Connection) -> AppResult<Vec<String>> {
     Ok(rows.collect::<Result<_, _>>()?)
 }
 
+// ── Moving a library to another computer (Phase 6) ───────────────────────────
+
+/// A folder rule for "Fix install paths": paths under `from` move under `to`.
+#[derive(Debug, Clone, Deserialize, PartialEq)]
+#[serde(rename_all = "camelCase")]
+pub struct RemapRule {
+    pub from: String,
+    pub to: String,
+}
+
+/// One active install whose launcher isn't found, and where the rules would put it.
+#[derive(Debug, Clone, Serialize, PartialEq)]
+#[serde(rename_all = "camelCase")]
+pub struct RemapRow {
+    pub install_id: i64,
+    pub game_id: i64,
+    pub game_title: String,
+    pub name: String,
+    pub exe_path: String,
+    /// Where the rules put it (None: no rule matches).
+    pub new_exe_path: Option<String>,
+    /// The launcher exists at `new_exe_path`; only these are changed by Apply.
+    pub found: bool,
+}
+
+/// `/mnt/games/` and `D:\Games` alike: forward slashes, no trailing slash.
+fn norm(p: &str) -> String {
+    let s = p.trim().replace('\\', "/");
+    let t = s.trim_end_matches('/');
+    if t.is_empty() && s.starts_with('/') { "/".into() } else { t.to_owned() }
+}
+
+/// A Windows path (`C:\…`, `C:/…` or `\\server\…`) compares without case.
+fn looks_windows(p: &str) -> bool {
+    let b = p.as_bytes();
+    (b.len() >= 2 && b[0].is_ascii_alphabetic() && b[1] == b':') || p.starts_with("\\\\") || p.starts_with("//")
+}
+
+/// `path` moved by the first matching rule, with `sep` between the parts below the
+/// rule's folder. None when no rule matches.
+pub fn remap_path(path: &str, rules: &[RemapRule], sep: char) -> Option<String> {
+    let p = norm(path);
+    rules.iter().find_map(|r| {
+        let from = norm(&r.from);
+        if from.is_empty() || r.to.trim().is_empty() {
+            return None;
+        }
+        let same = |a: &str, b: &str| if looks_windows(&from) { a.eq_ignore_ascii_case(b) } else { a == b };
+        let prefix = if from == "/" { from.clone() } else { format!("{from}/") };
+        let rest = if same(&p, &from) {
+            ""
+        } else if p.get(..prefix.len()).is_some_and(|head| same(head, &prefix)) {
+            &p[prefix.len()..]
+        } else {
+            return None;
+        };
+        let to = r.to.trim().trim_end_matches(['/', '\\']);
+        let mut out = to.to_owned();
+        for part in rest.split('/').filter(|s| !s.is_empty()) {
+            out.push(sep);
+            out.push_str(part);
+        }
+        Some(out)
+    })
+}
+
+/// Active installs whose launcher doesn't exist on this computer.
+pub fn missing(conn: &Connection) -> AppResult<Vec<RemapRow>> {
+    let mut stmt = conn.prepare(
+        "SELECT i.id, i.game_id, g.title, i.name, i.exe_path FROM installs i JOIN games g ON g.id = i.game_id
+         WHERE i.archived = 0 ORDER BY g.title COLLATE NOCASE, i.id",
+    )?;
+    let rows: Vec<RemapRow> = stmt
+        .query_map([], |r| {
+            Ok(RemapRow {
+                install_id: r.get(0)?,
+                game_id: r.get(1)?,
+                game_title: r.get(2)?,
+                name: r.get(3)?,
+                exe_path: r.get(4)?,
+                new_exe_path: None,
+                found: false,
+            })
+        })?
+        .collect::<Result<_, _>>()?;
+    Ok(rows.into_iter().filter(|r| !Path::new(&r.exe_path).is_file()).collect())
+}
+
+/// What "Fix install paths" would do with these rules: every missing install, with its new
+/// path and whether the launcher is there.
+pub fn remap_preview(conn: &Connection, rules: &[RemapRule]) -> AppResult<Vec<RemapRow>> {
+    let sep = std::path::MAIN_SEPARATOR;
+    Ok(missing(conn)?
+        .into_iter()
+        .map(|mut r| {
+            r.new_exe_path = remap_path(&r.exe_path, rules, sep);
+            r.found = r.new_exe_path.as_deref().is_some_and(|p| Path::new(p).is_file());
+            r
+        })
+        .collect())
+}
+
+/// Moves every missing install whose launcher the rules find; the working folder moves by the
+/// same rules (or is cleared, so it defaults to the launcher's folder). Returns how many moved.
+pub fn remap_apply(conn: &Connection, rules: &[RemapRule]) -> AppResult<usize> {
+    let sep = std::path::MAIN_SEPARATOR;
+    let mut moved = 0;
+    for r in remap_preview(conn, rules)?.into_iter().filter(|r| r.found) {
+        let Some(exe) = r.new_exe_path else { continue };
+        let old_dir: String = conn.query_row("SELECT working_dir FROM installs WHERE id = ?1", [r.install_id], |x| x.get(0))?;
+        let dir = remap_path(&old_dir, rules, sep).filter(|d| Path::new(d).is_dir()).unwrap_or_default();
+        conn.execute("UPDATE installs SET exe_path = ?2, working_dir = ?3 WHERE id = ?1", params![r.install_id, exe, dir])?;
+        touch_game(conn, r.game_id)?;
+        moved += 1;
+    }
+    Ok(moved)
+}
+
+/// A launcher only Linux can run: platform `lin`, or a Linux launcher by its name (the file
+/// itself is usually on the other computer).
+fn is_linux_only(platform: &str, exe_path: &str) -> bool {
+    if platform == "lin" {
+        return true;
+    }
+    let name = exe_path.rsplit(['/', '\\']).next().unwrap_or_default().to_lowercase();
+    [".sh", ".x86", ".x86_64", ".appimage", ".run"].iter().any(|e| name.ends_with(e))
+}
+
+/// Archives (playtime kept) every active install that can't run on Windows. Returns their IDs.
+pub fn archive_linux_only(conn: &Connection) -> AppResult<Vec<i64>> {
+    let mut stmt = conn.prepare("SELECT id, platform, exe_path FROM installs WHERE archived = 0")?;
+    let rows: Vec<(i64, String, String)> = stmt.query_map([], |r| Ok((r.get(0)?, r.get(1)?, r.get(2)?)))?.collect::<Result<_, _>>()?;
+    let ids: Vec<i64> = rows.into_iter().filter(|(_, p, e)| is_linux_only(p, e)).map(|(id, ..)| id).collect();
+    for id in &ids {
+        archive(conn, *id)?;
+    }
+    Ok(ids)
+}
+
 fn touch_game(conn: &Connection, game_id: i64) -> AppResult<()> {
     conn.execute("UPDATE games SET local_modified_at = ?2 WHERE id = ?1", params![game_id, now()])?;
     Ok(())
@@ -387,12 +531,93 @@ mod tests {
             archived,
             date_added: String::new(),
             platform: "lin".into(),
+            exe_missing: false,
             playtime_s: 0,
             last_played: None,
             play_count: 0,
             release: None,
             patches: vec![],
         }
+    }
+
+    fn rules(pairs: &[(&str, &str)]) -> Vec<RemapRule> {
+        pairs.iter().map(|(f, t)| RemapRule { from: (*f).into(), to: (*t).into() }).collect()
+    }
+
+    #[test]
+    fn remap_moves_paths_under_a_folder() {
+        let r = rules(&[("/mnt/games/", r"D:\Games"), ("/home/u/VN", r"E:\VN\")]);
+        assert_eq!(remap_path("/mnt/games/Kite Story/Game.exe", &r, '\\').as_deref(), Some(r"D:\Games\Kite Story\Game.exe"));
+        assert_eq!(remap_path("/home/u/VN/a/b.exe", &r, '\\').as_deref(), Some(r"E:\VN\a\b.exe"), "trailing separators don't double");
+        assert_eq!(remap_path("/mnt/games", &r, '\\').as_deref(), Some(r"D:\Games"), "the folder itself");
+        assert_eq!(remap_path("/mnt/gamesX/a.exe", &r, '\\'), None, "only whole folder names match");
+        assert_eq!(remap_path("/MNT/games/a.exe", &r, '\\'), None, "Linux paths keep their case");
+        assert_eq!(remap_path("/opt/x.exe", &r, '\\'), None);
+        // The first matching rule wins; Windows paths match without case; any direction works.
+        let w = rules(&[(r"c:\games", "/mnt/games"), ("/", r"Z:\")]);
+        assert_eq!(remap_path(r"C:\Games\A\a.exe", &w, '/').as_deref(), Some("/mnt/games/A/a.exe"));
+        assert_eq!(remap_path("/srv/a.exe", &w, '\\').as_deref(), Some(r"Z:\srv\a.exe"), "a root rule");
+        assert_eq!(remap_path("/srv/a.exe", &rules(&[("", r"D:\"), ("/srv", "")]), '\\'), None, "empty rules are ignored");
+    }
+
+    #[test]
+    fn fix_install_paths_previews_then_moves_only_found_launchers() {
+        let tmp = tempfile::tempdir().unwrap();
+        let new_root = tmp.path().join("Games");
+        std::fs::create_dir_all(new_root.join("Kite Story")).unwrap();
+        std::fs::write(new_root.join("Kite Story").join("Game.exe"), "MZ").unwrap();
+        let db = Db::open_in_memory();
+        db.with(|c| {
+            let g = games::create(c, "Kite Story", None)?;
+            let found = add(c, g, &NewInstall { exe_path: "/mnt/games/Kite Story/Game.exe".into(), name: None })?;
+            let gone = add(c, g, &NewInstall { exe_path: "/mnt/games/Gone/Game.exe".into(), name: None })?;
+            let other = add(c, g, &NewInstall { exe_path: "/elsewhere/x.exe".into(), name: None })?;
+            assert!(get(c, found)?.exe_missing);
+            let r = rules(&[("/mnt/games", &new_root.to_string_lossy())]);
+            let preview = remap_preview(c, &r)?;
+            assert_eq!(preview.len(), 3, "every missing install is listed");
+            let row = |id: i64| preview.iter().find(|p| p.install_id == id).unwrap().clone();
+            assert!(row(found).found && row(found).new_exe_path.unwrap().ends_with("Game.exe"));
+            assert!(!row(gone).found && row(gone).new_exe_path.is_some(), "mapped, but not there");
+            assert_eq!(row(other).new_exe_path, None);
+
+            assert_eq!(remap_apply(c, &r)?, 1);
+            let moved = get(c, found)?;
+            assert_eq!(Path::new(&moved.exe_path), new_root.join("Kite Story").join("Game.exe"));
+            assert_eq!(Path::new(&moved.working_dir), new_root.join("Kite Story"), "working folder moved too");
+            assert!(!moved.exe_missing);
+            assert_eq!(get(c, gone)?.exe_path, "/mnt/games/Gone/Game.exe", "not found: unchanged, still Missing");
+            assert_eq!(missing(c)?.len(), 2);
+            Ok(())
+        })
+        .unwrap();
+    }
+
+    #[test]
+    fn linux_only_installs_are_archived_with_their_playtime() {
+        let db = Db::open_in_memory();
+        db.with(|c| {
+            let g = games::create(c, "G", None)?;
+            let sh = add(c, g, &NewInstall { exe_path: "/vn/g/start.sh".into(), name: None })?;
+            let elf = add(c, g, &NewInstall { exe_path: "/vn/g/game".into(), name: None })?;
+            c.execute("UPDATE installs SET platform = 'lin' WHERE id = ?1", [elf])?; // detected when it was added on Linux
+            let exe = add(c, g, &NewInstall { exe_path: "/vn/g/Game.exe".into(), name: None })?;
+            c.execute(
+                "INSERT INTO sessions (install_id, started_at, last_heartbeat, duration_s, status) VALUES (?1, '2026-01-01T00:00:00Z', '2026-01-01T01:00:00Z', 3600, 'ok')",
+                [sh],
+            )?;
+            set_default(c, g, Some(sh))?;
+            let mut archived = archive_linux_only(c)?;
+            archived.sort();
+            assert_eq!(archived, vec![sh, elf]);
+            assert!(get(c, sh)?.archived && !get(c, exe)?.archived);
+            assert_eq!(games::summary(c, g)?.playtime_s, 3600, "playtime kept");
+            let default: Option<i64> = c.query_row("SELECT default_install_id FROM games WHERE id = ?1", [g], |r| r.get(0))?;
+            assert_eq!(default, None, "an archived install isn't the default any more");
+            assert!(archive_linux_only(c)?.is_empty(), "idempotent");
+            Ok(())
+        })
+        .unwrap();
     }
 
     #[test]
@@ -488,6 +713,8 @@ mod tests {
         .unwrap();
     }
 
+    // Wine prefixes are Linux-only (custom prefixes must be absolute Unix paths here).
+    #[cfg(unix)]
     #[test]
     fn separate_prefix_gets_stable_path() {
         let db = Db::open_in_memory();
@@ -510,7 +737,8 @@ mod tests {
             };
             update(c, i, &u, Path::new("/data/prefixes"))?;
             let got = get(c, i)?;
-            assert_eq!(got.prefix_path.as_deref(), Some(format!("/data/prefixes/install-{i}").as_str()));
+            let want = Path::new("/data/prefixes").join(format!("install-{i}"));
+            assert_eq!(got.prefix_path.as_deref(), Some(want.to_string_lossy().as_ref()));
             assert!(got.japanese_locale);
             u.prefix_mode = PrefixMode::Shared;
             update(c, i, &u, Path::new("/data/prefixes"))?;

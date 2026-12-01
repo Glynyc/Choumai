@@ -1,12 +1,37 @@
 <script lang="ts">
-  import { api, errorText } from "../lib/api";
+  import { api, errorText, pickLocaleEmulator } from "../lib/api";
+  import { appPlatform } from "../lib/stores/platform.svelte";
+  import { ui } from "../lib/stores/ui.svelte";
   import type { DepCheck } from "../lib/types";
 
-  // Settings → Wine / Proton: what's installed, and the dnf command for what isn't.
-  // Choumai never installs packages itself.
+  // Settings → Wine / Proton (Linux): what's installed, and the dnf command for what isn't.
+  // Settings → Compatibility (Windows, Phase 6): Locale Emulator for the Japanese locale.
+  // Choumai never installs anything itself.
+  const onWindows = appPlatform.os === "windows";
   let checks = $state<DepCheck[] | null>(null);
   let error = $state("");
   let checking = $state(false);
+  let lePath = $state("");
+
+  $effect(() => {
+    if (!onWindows) return;
+    api.getSettings().then((s) => (lePath = s.locale_emulator_path ?? "")).catch(() => {});
+  });
+
+  async function setLePath(path: string) {
+    try {
+      await api.setSetting("locale_emulator_path", path);
+      lePath = path;
+      await check();
+    } catch (e) {
+      ui.toast(errorText(e), "error");
+    }
+  }
+
+  async function pickLe() {
+    const p = await pickLocaleEmulator();
+    if (p) await setLePath(p);
+  }
 
   async function check() {
     checking = true;
@@ -29,14 +54,27 @@
 
 <section class="card">
   <div class="head">
-    <h2>Wine / Proton</h2>
+    <h2>{onWindows ? "Compatibility" : "Wine / Proton"}</h2>
     <button class="btn small" onclick={check} disabled={checking}>{checking ? "Checking…" : "Check again"}</button>
   </div>
-  <p class="hint">
-    Windows games run through Proton (umu-launcher) or Wine, chosen per install in its Runner settings. New
-    <span class="mono">.exe</span> installs use Proton when umu-launcher is installed, else Wine. Prefixes are shared by
-    default.
-  </p>
+  {#if onWindows}
+    <p class="hint">
+      Games run natively. An install with “Japanese locale” on starts through Locale Emulator's default profile
+      (Japanese), for games that show garbled text or won't start on a non-Japanese system.
+    </p>
+    <div class="le">
+      <span class="le-label">LEProc.exe</span>
+      <span class="mono le-path" title={lePath}>{lePath || "Not picked (looks next to Choumai and in Program Files)"}</span>
+      <button class="btn small" onclick={pickLe}>Choose…</button>
+      {#if lePath}<button class="btn small" onclick={() => setLePath("")}>Clear</button>{/if}
+    </div>
+  {:else}
+    <p class="hint">
+      Windows games run through Proton (umu-launcher) or Wine, chosen per install in its Runner settings. New
+      <span class="mono">.exe</span> installs use Proton when umu-launcher is installed, else Wine. Prefixes are shared by
+      default.
+    </p>
+  {/if}
   {#if error}<p class="error-box">{error}</p>{/if}
   {#if checks}
     <ul class="checks">
@@ -48,9 +86,13 @@
         </li>
       {/each}
     </ul>
-    {#if missing.length}
+    {#if missing.length && onWindows}
+      {#each missing as c (c.id)}<p class="hint">{c.fix}</p>{/each}
+    {:else if missing.length}
       <p class="hint">To install what's missing, run in a terminal:</p>
       <pre class="mono cmd">{missing.map((c) => c.fix).join("\n")}</pre>
+    {/if}
+    {#if missing.length}
       {#each missing.filter((c) => c.link) as c (c.id)}
         <p class="hint">{c.name}: <a href={c.link} data-ext>{c.link}</a></p>
       {/each}
@@ -63,6 +105,24 @@
 <style>
   .hint a {
     color: var(--accent-strong);
+  }
+  .le {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    margin: 4px 0 8px;
+    font-size: 13px;
+  }
+  .le-label {
+    color: var(--muted);
+  }
+  .le-path {
+    flex: 1 1 200px;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
   }
   .head {
     display: flex;

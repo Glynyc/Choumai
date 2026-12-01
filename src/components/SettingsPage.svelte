@@ -7,6 +7,7 @@
   import type { AppInfo } from "../lib/types";
   import Backups from "./Backups.svelte";
   import CompatSettings from "./CompatSettings.svelte";
+  import FixInstallPaths from "./FixInstallPaths.svelte";
   import VndbAccount from "./VndbAccount.svelte";
   import VndbSettings from "./VndbSettings.svelte";
 
@@ -92,6 +93,8 @@
         full colour and only the “Not installed” badge marks them.
       </p>
     </section>
+
+    <FixInstallPaths />
 
     <Backups backupsDir={info.backupsDir} schemaVersion={info.schemaVersion} />
 

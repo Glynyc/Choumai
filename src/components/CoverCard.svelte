@@ -17,6 +17,8 @@
       <span class="badge playing">● Playing</span>
     {:else if game.installCount === 0}
       <span class="badge">Not installed</span>
+    {:else if game.missingInstalls === game.installCount}
+      <span class="badge missing" title="The launcher isn't on this computer: edit the install or use Settings → Fix install paths">Missing</span>
     {/if}
     {#if routes}
       <span class="badge routes" class:complete={routes.complete} data-testid="routes-badge">{routes.complete ? "✓ " : ""}{routes.text}</span>
@@ -103,5 +105,9 @@
   .badge.playing {
     border-color: rgba(127, 207, 159, 0.6);
     color: #9fe0b8;
+  }
+  .badge.missing {
+    border-color: rgba(243, 181, 116, 0.6);
+    color: #f3b574;
   }
 </style>

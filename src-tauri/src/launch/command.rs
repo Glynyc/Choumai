@@ -210,6 +210,7 @@ pub mod tests {
             archived: false,
             date_added: String::new(),
             platform: "lin".into(),
+            exe_missing: false,
             playtime_s: 0,
             last_played: None,
             play_count: 0,
@@ -218,9 +219,11 @@ pub mod tests {
         }
     }
 
+    #[cfg(unix)]
     fn build_native(i: &InstallInfo, marker: &str, log: Option<PathBuf>) -> AppResult<LaunchSpec> {
         let find = |n: &str| crate::util::find_in_path(n);
-        super::super::runners::build(i, marker, log, &super::super::runners::Ctx { prefixes_dir: "/p".into(), find: &find })
+        let ctx = super::super::runners::Ctx { prefixes_dir: "/p".into(), find: &find, locale_emulator: None };
+        super::super::runners::build_for(i, marker, log, &ctx, false)
     }
 
     #[cfg(unix)]

@@ -8,9 +8,12 @@
 //!
 //! The main app decides when the *session* ends by scanning /proc (see tracker.rs).
 
+#[cfg(target_os = "linux")]
 use std::fs::OpenOptions;
+#[cfg(target_os = "linux")]
 use std::process::{Command, Stdio};
 
+#[cfg(target_os = "linux")]
 use super::command::LaunchSpec;
 
 pub const ARG: &str = "--session-host";
@@ -91,8 +94,14 @@ pub fn run() -> i32 {
     code
 }
 
-#[cfg(not(target_os = "linux"))]
+/// Windows: the host owns the session's named Job Object (`host_windows.rs`).
+#[cfg(windows)]
 pub fn run() -> i32 {
-    eprintln!("choumai session host is Linux-only (Windows uses Job Objects, Phase 6)");
+    super::host_windows::run()
+}
+
+#[cfg(not(any(target_os = "linux", windows)))]
+pub fn run() -> i32 {
+    eprintln!("choumai session host isn't supported on this platform");
     120
 }

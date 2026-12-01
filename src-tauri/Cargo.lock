@@ -532,7 +532,7 @@ dependencies = [
 
 [[package]]
 name = "choumai"
-version = "0.1.2"
+version = "0.2.0"
 dependencies = [
  "chrono",
  "futures-util",
@@ -550,6 +550,7 @@ dependencies = [
  "tempfile",
  "tokio",
  "uuid",
+ "windows-sys 0.59.0",
 ]
 
 [[package]]

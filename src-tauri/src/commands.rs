@@ -211,6 +211,20 @@ pub struct AppInfo {
     backups_dir: String,
     schema_version: u32,
     dev_build: bool,
+    /// "linux" or "windows": the frontend hides Wine/Proton settings on Windows (Phase 6).
+    platform: &'static str,
+}
+
+/// The frontend has mounted and painted: show the main window (created hidden, see
+/// `lib.rs::main_window`). Showing an already visible window does nothing.
+#[tauri::command]
+pub fn app_ready(window: tauri::WebviewWindow) -> AppResult<()> {
+    if !window.is_visible().unwrap_or(false) {
+        eprintln!("[choumai] page ready: showing the window");
+        window.show().map_err(|e| AppError::msg(e.to_string()))?;
+        let _ = window.set_focus();
+    }
+    Ok(())
 }
 
 #[tauri::command]
@@ -221,6 +235,7 @@ pub fn app_info(state: S) -> AppResult<AppInfo> {
         backups_dir: state.db.backups_dir.to_string_lossy().into_owned(),
         schema_version: state.db.with(|c| migrations::user_version(c))?,
         dev_build: cfg!(debug_assertions),
+        platform: if cfg!(windows) { "windows" } else { "linux" },
     })
 }
 
@@ -239,7 +254,45 @@ pub fn backup_now(state: S) -> AppResult<String> {
 
 #[tauri::command]
 pub fn restore_backup(state: S, file_name: String) -> AppResult<()> {
-    state.db.restore(&file_name)
+    state.db.restore(&file_name)?;
+    // A backup copied over from the other system needs the same fixes as an import.
+    state.db.with(|c| crate::migrate::adapt_for_this_os(c, cfg!(windows)))?;
+    Ok(())
+}
+
+// ── Moving a library between computers (Phase 6) ─────────────────────────────
+
+/// Replaces this library with a backup file (e.g. made with "Back up now" on Fedora), then
+/// downloads the images again (a backup holds only the database). The frontend reloads.
+#[tauri::command]
+pub async fn import_backup_file(app: tauri::AppHandle, path: String) -> AppResult<crate::migrate::BackupImport> {
+    let result = blocking(app.clone(), move |st| crate::migrate::import_backup_file(&st.db, std::path::Path::new(&path))).await?;
+    if let Err(e) = crate::vndb_commands::vndb_retry_images(app) {
+        eprintln!("[choumai] can't start the image download after the import: {e}");
+    }
+    Ok(result)
+}
+
+/// Active installs whose launcher isn't found on this computer.
+#[tauri::command]
+pub fn installs_missing(state: S) -> AppResult<Vec<installs::RemapRow>> {
+    state.db.with(|c| installs::missing(c))
+}
+
+#[tauri::command]
+pub fn installs_remap_preview(state: S, rules: Vec<installs::RemapRule>) -> AppResult<Vec<installs::RemapRow>> {
+    state.db.with(|c| installs::remap_preview(c, &rules))
+}
+
+/// Moves the missing installs the rules find. Returns how many moved.
+#[tauri::command]
+pub fn installs_remap_apply(state: S, rules: Vec<installs::RemapRule>) -> AppResult<usize> {
+    state.db.with(|c| {
+        let tx = c.transaction()?;
+        let n = installs::remap_apply(&tx, &rules)?;
+        tx.commit()?;
+        Ok(n)
+    })
 }
 
 // ── Importing a library from another data folder (first start of a release build) ─────
@@ -260,10 +313,12 @@ pub async fn import_inspect(app: tauri::AppHandle, path: String) -> AppResult<cr
 #[tauri::command]
 pub async fn import_library(app: tauri::AppHandle, path: String, prefixes: bool) -> AppResult<crate::import::Summary> {
     blocking(app, move |st| {
-        let summary = crate::import::import(&st.db, &st.data_dir, std::path::Path::new(&path), prefixes)?;
+        let mut summary = crate::import::import(&st.db, &st.data_dir, std::path::Path::new(&path), prefixes)?;
         if let Err(e) = crate::vndb::images::repair_paths(&st.db, &st.images_dir()) {
             eprintln!("[choumai] can't repair image paths after the import: {e}");
         }
+        // A library from the other system (Linux ↔ Windows).
+        summary.adapted = st.db.with(|c| crate::migrate::adapt_for_this_os(c, cfg!(windows)))?;
         Ok(summary)
     })
     .await

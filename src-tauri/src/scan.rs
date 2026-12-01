@@ -48,8 +48,9 @@ fn is_candidate(path: &Path) -> bool {
     if SKIP_PREFIXES.iter().any(|p| name.starts_with(p)) {
         return false;
     }
-    ["exe", "x86_64", "x86", "appimage", "sh"].iter().any(|e| name.ends_with(&format!(".{e}")))
-        || (path.extension().is_none() && is_native_binary(path))
+    // Windows (Phase 6) runs only Windows programs, natively.
+    let exts: &[&str] = if cfg!(windows) { &["exe", "bat"] } else { &["exe", "x86_64", "x86", "appimage", "sh"] };
+    exts.iter().any(|e| name.ends_with(&format!(".{e}"))) || (path.extension().is_none() && is_native_binary(path))
 }
 
 /// An extensionless Linux executable (many native games ship one): executable bit + ELF header.
@@ -163,6 +164,21 @@ mod tests {
         fs::write(p, vec![0u8; size]).unwrap();
     }
 
+    #[cfg(windows)]
+    #[test]
+    fn windows_finds_exe_and_bat_only() {
+        let d = tempfile::tempdir().unwrap();
+        let r = d.path();
+        touch(r, "Hoshimi Bay/HoshimiBay.exe", 10);
+        touch(r, "Hoshimi Bay/unins000.exe", 5);
+        touch(r, "Kite/Kite Story.sh", 1);
+        touch(r, "Kite/start.bat", 1);
+        let c = scan(r, &HashSet::new()).unwrap();
+        let rels: Vec<_> = c.iter().map(|c| c.relative_path.replace('\\', "/")).collect();
+        assert_eq!(rels, vec!["Hoshimi Bay/HoshimiBay.exe", "Kite/start.bat"]);
+    }
+
+    #[cfg(unix)]
     #[test]
     fn finds_games_and_skips_helpers() {
         let d = tempfile::tempdir().unwrap();

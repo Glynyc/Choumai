@@ -4,8 +4,12 @@ pub mod command;
 pub mod compat;
 pub mod desktop_env;
 pub mod host;
+#[cfg(windows)]
+pub mod host_windows;
 pub mod runners;
 pub mod tracker;
+#[cfg(windows)]
+pub mod tracker_windows;
 
 use std::path::{Path, PathBuf};
 use std::process::{Command, Stdio};
@@ -24,6 +28,8 @@ use tracker::Active;
 /// Every process of a session carries `VNL_SESSION=<uuid>`.
 pub const MARKER_ENV: &str = "VNL_SESSION";
 pub const SESSION_EVENT: &str = "session-changed";
+/// Setting: Locale Emulator's `LEProc.exe` (Windows).
+pub const LOCALE_EMULATOR_KEY: &str = "locale_emulator_path";
 const KEEP_LOGS: usize = 30;
 
 /// Sessions being tracked right now.
@@ -83,11 +89,12 @@ pub fn launch_install(app: AppHandle, install_id: i64) -> AppResult<RunningInfo>
     if launcher.is_tracking_game(install.game_id) || state.db.with(|c| sessions::running_for_game(c, install.game_id))?.is_some() {
         return Err(AppError::msg("This game is already running."));
     }
-    if !cfg!(target_os = "linux") {
-        return Err(AppError::msg("Launching on this platform arrives in Phase 6."));
+    if !cfg!(any(target_os = "linux", windows)) {
+        return Err(AppError::msg("Launching isn't supported on this platform."));
     }
 
     // Without a display the game can't open a window: say so instead of launching.
+    // (Windows: nothing to resolve.)
     let desktop = desktop_env::current().map_err(AppError::msg)?;
     let marker = uuid::Uuid::new_v4().to_string();
     let logs = logs_dir(&state);
@@ -105,9 +112,15 @@ pub fn launch_install(app: AppHandle, install_id: i64) -> AppResult<RunningInfo>
     let log = logs.join(format!("session-{session_id}.log"));
     let prefixes = state.data_dir.join("prefixes");
     let find = |n: &str| crate::util::find_tool(n);
-    let ctx = runners::Ctx { prefixes_dir: prefixes.clone(), find: &find };
+    let locale_emulator = if cfg!(windows) && install.japanese_locale {
+        let configured = state.db.with(|c| Ok(crate::db::settings::all(c)?.remove(LOCALE_EMULATOR_KEY)))?;
+        runners::find_locale_emulator(configured.as_deref())
+    } else {
+        None
+    };
+    let ctx = runners::Ctx { prefixes_dir: prefixes.clone(), find: &find, locale_emulator };
     let spawned = runners::build(&install, &marker, Some(log.clone()), &ctx).and_then(|mut spec| {
-        if install.runner != "native" {
+        if cfg!(not(windows)) && install.runner != "native" {
             // Wine/Proton set up a missing prefix themselves, but its folder's parent must exist.
             let prefix = runners::prefix_for(&install, &prefixes);
             std::fs::create_dir_all(&prefix)
@@ -167,6 +180,19 @@ fn spawn_host(spec: &command::LaunchSpec) -> AppResult<std::process::Child> {
             cmd.env_remove(k);
         }
     }
+    #[cfg(windows)]
+    {
+        use std::os::windows::process::CommandExt;
+        use windows_sys::Win32::System::Threading::{CREATE_BREAKAWAY_FROM_JOB, CREATE_NEW_PROCESS_GROUP, CREATE_NO_WINDOW};
+        // Its own process group and no console window; out of Choumai's own job (if it was
+        // started inside one, e.g. from a terminal) so closing Choumai never ends the game.
+        // Breakaway is refused when that job doesn't allow it: then start without it.
+        cmd.creation_flags(CREATE_NEW_PROCESS_GROUP | CREATE_NO_WINDOW | CREATE_BREAKAWAY_FROM_JOB);
+        if let Ok(child) = cmd.spawn() {
+            return Ok(child);
+        }
+        cmd.creation_flags(CREATE_NEW_PROCESS_GROUP | CREATE_NO_WINDOW);
+    }
     cmd.spawn().map_err(|e| AppError::msg(format!("Couldn't start the game: {e}")))
 }
 
@@ -187,29 +213,98 @@ pub fn running_sessions(launcher: State<Launcher>) -> Vec<RunningInfo> {
         .collect()
 }
 
-/// Asks the game to quit (SIGTERM to every process of the session, Wine/umu
-/// included, helpers like an open editor excluded), then forces it after 5 s.
+/// Asks the game to quit; `force` ends it at once. Every process of the session counts
+/// (Wine/umu included); helpers like an open editor or browser are left alone.
+///
+/// - Windows: closes the game's windows (like clicking ✕). Nothing is forced
+///   automatically: a game may answer with its own "Quit?" dialog, so the UI offers
+///   "Force close" after a few seconds instead (Phase 6 fixes).
+/// - Linux, Wine/Proton: the same as Windows, through Wine's `taskkill` (no `/F`) in the
+///   install's prefix and runner; SIGTERM would end a Wine process without a dialog.
+/// - Linux, native: SIGTERM.
+///
+/// Both platforms: nothing is forced automatically; `force` is SIGKILL / TerminateProcess.
 #[tauri::command]
-pub fn stop_session(launcher: State<Launcher>, session_id: i64) -> AppResult<()> {
-    let (marker, host) = {
+pub fn stop_session(state: State<AppState>, launcher: State<Launcher>, session_id: i64, force: Option<bool>) -> AppResult<()> {
+    let force = force.unwrap_or(false);
+    let (marker, host, install_id, log) = {
         let list = launcher.active.lock().unwrap();
         let a = list.iter().find(|a| a.session_id == session_id).ok_or_else(|| AppError::msg("That session isn't running."))?;
-        (a.marker.clone(), a.host.as_ref().map(|h| h.id()))
+        (a.marker.clone(), a.host.as_ref().map(|h| h.id()), a.install_id, a.log.clone())
     };
+    #[cfg(windows)]
+    {
+        let _ = (&state, install_id, log);
+        let targets = tracker::classify(&tracker::scan(&[&marker]), &marker, host).1;
+        if force {
+            tracker_windows::terminate(&targets);
+        } else {
+            tracker_windows::close_windows(&targets);
+        }
+    }
     #[cfg(unix)]
     {
-        let signal_all = move |sig: i32| {
-            for pid in tracker::classify(&tracker::scan(), &marker, host).1 {
+        let procs = tracker::scan(&[&marker]);
+        let (real, all) = tracker::classify(&procs, &marker, host);
+        let signal = |pids: &[u32], sig: i32| {
+            for &pid in pids {
                 // SAFETY: kill(2) on PIDs that belong to this session.
                 unsafe { libc::kill(pid as i32, sig) };
             }
         };
-        signal_all(libc::SIGTERM);
-        std::thread::spawn(move || {
-            std::thread::sleep(Duration::from_secs(5));
-            signal_all(libc::SIGKILL);
-        });
+        if force {
+            signal(&all, libc::SIGKILL);
+            return Ok(());
+        }
+        let install = state.db.with(|c| installs::get(c, install_id))?;
+        if install.runner != "native" {
+            match close_through_wine(&state, &install, &tracker::wine_image_names(&procs, &real), log.as_deref()) {
+                Ok(()) => return Ok(()),
+                // E.g. nothing Windows-like seen yet (Proton still preparing): end it like a native game.
+                Err(e) => eprintln!("[choumai] graceful Wine close not possible ({e}); sending SIGTERM"),
+            }
+        }
+        signal(&all, libc::SIGTERM);
     }
+    Ok(())
+}
+
+/// Runs Wine's `taskkill` (no `/F`) for the game's programs in the install's prefix, in the
+/// background; its output goes to the session's log. See `runners::close_command`.
+#[cfg(unix)]
+fn close_through_wine(state: &AppState, install: &installs::InstallInfo, images: &[String], log: Option<&Path>) -> AppResult<()> {
+    let find = |n: &str| crate::util::find_tool(n);
+    let ctx = runners::Ctx { prefixes_dir: state.data_dir.join("prefixes"), find: &find, locale_emulator: None };
+    let (program, args, mut env) = runners::close_command(install, images, &ctx)?;
+    env.splice(0..0, desktop_env::current().unwrap_or_default());
+    let mut cmd = Command::new(&program);
+    cmd.args(&args).envs(env).env_remove(MARKER_ENV).stdin(Stdio::null()).stdout(Stdio::null()).stderr(Stdio::null());
+    if std::env::var_os("APPIMAGE").is_some() {
+        for k in APPIMAGE_ENV {
+            cmd.env_remove(k);
+        }
+    }
+    if let Some(f) = log.and_then(|p| std::fs::OpenOptions::new().append(true).open(p).ok()) {
+        use std::io::Write;
+        let mut f = f;
+        let _ = writeln!(f, "[choumai] Stop: {} {}", program.display(), args.join(" "));
+        if let Ok(f2) = f.try_clone() {
+            cmd.stdout(f2);
+        }
+        cmd.stderr(f);
+    }
+    let mut child = cmd.spawn().map_err(|e| AppError::msg(format!("Couldn't run taskkill: {e}")))?;
+    // Reap it; don't let a stuck one linger forever.
+    std::thread::spawn(move || {
+        for _ in 0..120 {
+            if !matches!(child.try_wait(), Ok(None)) {
+                return;
+            }
+            std::thread::sleep(Duration::from_millis(500));
+        }
+        let _ = child.kill();
+        let _ = child.wait();
+    });
     Ok(())
 }
 
@@ -217,7 +312,14 @@ pub fn stop_session(launcher: State<Launcher>, session_id: i64) -> AppResult<()>
 pub fn start_tracking(app: &AppHandle) {
     let state = app.state::<AppState>();
     let launcher = app.state::<Launcher>();
-    match tracker::recover(&state.db, &tracker::scan(), Utc::now()) {
+    // Windows finds a session's processes through its job, named after the marker.
+    let markers: Vec<String> = state
+        .db
+        .with(|c| sessions::running(c))
+        .map(|rows| rows.into_iter().filter_map(|r| r.marker).collect())
+        .unwrap_or_default();
+    let marker_refs: Vec<&str> = markers.iter().map(String::as_str).collect();
+    match tracker::recover(&state.db, &tracker::scan(&marker_refs), Utc::now()) {
         Ok((reattached, closed)) => {
             if !reattached.is_empty() {
                 eprintln!("[choumai] reattached {} running session(s)", reattached.len());
@@ -240,7 +342,10 @@ pub fn start_tracking(app: &AppHandle) {
             if list.is_empty() {
                 continue;
             }
-            let procs = tracker::scan();
+            let procs = {
+                let markers: Vec<&str> = list.iter().map(|a| a.marker.as_str()).collect();
+                tracker::scan(&markers)
+            };
             match tracker::tick(&state.db, &mut list, &procs, Utc::now()) {
                 Ok(events) => {
                     drop(list);

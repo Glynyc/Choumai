@@ -63,6 +63,9 @@ export interface GameSummary {
   /** Route checklist (Phase 7): ticked off / all */
   routesDone: number;
   routesTotal: number;
+  /** Active installs whose launcher isn't found on this computer (Phase 6). Equal to
+   * installCount (and > 0): the game can't start, the grid shows "Missing". */
+  missingInstalls: number;
 }
 
 /** A route to tick off (Phase 7, local only). */
@@ -140,6 +143,8 @@ export interface Install {
   archived: boolean;
   dateAdded: string;
   platform: InstallPlatform;
+  /** The launcher isn't found on this computer (e.g. a library brought over from Linux) */
+  exeMissing: boolean;
   playtimeS: number;
   lastPlayed: string | null;
   playCount: number;
@@ -273,6 +278,42 @@ export interface AppInfo {
   backupsDir: string;
   schemaVersion: number;
   devBuild: boolean;
+  /** Phase 6: Wine/Proton settings exist only on Linux */
+  platform: AppPlatform;
+}
+
+export type AppPlatform = "linux" | "windows";
+
+// ── Moving a library between computers (Phase 6) ─────────────────────────────
+
+/** What an import changed to fit this system (src-tauri/src/migrate.rs). */
+export interface Adapted {
+  /** Linux-only installs archived on Windows (playtime kept) */
+  archivedLinux: number;
+  /** Active installs whose launcher isn't found here */
+  missingInstalls: number;
+}
+
+export interface BackupImport extends Adapted {
+  games: number;
+}
+
+/** "Fix install paths": paths under `from` move under `to`. */
+export interface RemapRule {
+  from: string;
+  to: string;
+}
+
+export interface RemapRow {
+  installId: number;
+  gameId: number;
+  gameTitle: string;
+  name: string;
+  exePath: string;
+  /** Where the rules put it; null: no rule matches */
+  newExePath: string | null;
+  /** The launcher exists there; only these move */
+  found: boolean;
 }
 
 // ── VNDB (Phase 3a) ───────────────────────────────────────────────────────────
@@ -637,7 +678,7 @@ export interface LibraryImportSource {
   prefixesBytes: number;
 }
 
-export interface LibraryImportSummary {
+export interface LibraryImportSummary extends Adapted {
   games: number;
   files: number;
   bytes: number;

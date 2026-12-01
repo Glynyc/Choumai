@@ -3,6 +3,7 @@ mod db;
 mod error;
 mod import;
 pub mod launch;
+mod migrate;
 mod paths;
 mod net;
 mod scan;
@@ -13,6 +14,42 @@ mod vndb_commands;
 
 use tauri::Manager;
 use tauri_plugin_dialog::{DialogExt, MessageDialogKind};
+
+/// The main window stays hidden until the frontend has painted (`app_ready`), at most this long.
+const SHOW_FALLBACK: std::time::Duration = std::time::Duration::from_secs(5);
+
+/// Builds the main window from its tauri.conf.json entry: hidden, with the theme's background
+/// on the window and the webview, so there's no white flash while the page loads. The
+/// frontend shows it (`commands::app_ready`); a fallback shows it anyway after
+/// `SHOW_FALLBACK`, so a page that never signals still appears.
+///
+/// Windows dev builds keep WebView2's browser profile with the dev library (`<data>\webview`)
+/// instead of `%LOCALAPPDATA%\app.choumai.launcher`; release builds keep WebView2's default there.
+fn main_window(app: &tauri::App, data_dir: &std::path::Path) -> tauri::Result<()> {
+    let config = app
+        .config()
+        .app
+        .windows
+        .iter()
+        .find(|w| w.label == "main")
+        .cloned()
+        .expect("tauri.conf.json defines the main window");
+    let builder = tauri::WebviewWindowBuilder::from_config(app.handle(), &config)?;
+    #[cfg(all(windows, debug_assertions))]
+    let builder = builder.data_directory(data_dir.join("webview"));
+    #[cfg(not(all(windows, debug_assertions)))]
+    let _ = data_dir;
+    let window = builder.build()?;
+    std::thread::spawn(move || {
+        std::thread::sleep(SHOW_FALLBACK);
+        if !window.is_visible().unwrap_or(true) {
+            eprintln!("[choumai] the page didn't signal it was ready; showing the window anyway");
+            let _ = window.show();
+            let _ = window.set_focus();
+        }
+    });
+    Ok(())
+}
 
 #[cfg_attr(mobile, tauri::mobile_entry_point)]
 pub fn run() {
@@ -39,9 +76,13 @@ pub fn run() {
                     if let Err(e) = app.asset_protocol_scope().allow_directory(&images, true) {
                         eprintln!("[choumai] can't allow image directory: {e}");
                     }
+                    let data_dir = state.data_dir.clone();
                     app.manage(state);
                     app.manage(launch::Launcher::default());
                     launch::start_tracking(app.handle());
+                    // The window is created here, after the state exists (`"create": false` in
+                    // tauri.conf.json), so the page's first commands always find it.
+                    main_window(app, &data_dir)?;
                 }
                 Err(e) => {
                     // Don't start with a broken or half-migrated library: tell the user and quit.
@@ -74,6 +115,7 @@ pub fn run() {
             commands::get_settings,
             commands::set_setting,
             commands::app_info,
+            commands::app_ready,
             commands::list_backups,
             commands::backup_now,
             commands::restore_backup,
@@ -81,6 +123,10 @@ pub fn run() {
             commands::import_inspect,
             commands::import_library,
             commands::import_dismiss,
+            commands::import_backup_file,
+            commands::installs_missing,
+            commands::installs_remap_preview,
+            commands::installs_remap_apply,
             commands::delete_backup,
             commands::dev_seed,
             launch::launch_install,

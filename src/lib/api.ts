@@ -42,7 +42,11 @@ import type {
   SearchHit,
   LibraryImportSource,
   LibraryImportSummary,
+  BackupImport,
+  RemapRule,
+  RemapRow,
 } from "./types";
+import { appPlatform } from "./stores/platform.svelte";
 
 export const api = {
   listGames: (query: ListQuery) => invoke<GameSummary[]>("list_games", { query }),
@@ -80,6 +84,11 @@ export const api = {
   importInspect: (path: string) => invoke<LibraryImportSource>("import_inspect", { path }),
   importLibrary: (path: string, prefixes: boolean) => invoke<LibraryImportSummary>("import_library", { path, prefixes }),
   importDismiss: () => invoke<void>("import_dismiss"),
+  // Moving a library between computers (Phase 6)
+  importBackupFile: (path: string) => invoke<BackupImport>("import_backup_file", { path }),
+  installsMissing: () => invoke<RemapRow[]>("installs_missing"),
+  installsRemapPreview: (rules: RemapRule[]) => invoke<RemapRow[]>("installs_remap_preview", { rules }),
+  installsRemapApply: (rules: RemapRule[]) => invoke<number>("installs_remap_apply", { rules }),
 
   // Phase 7: route checklists (every change returns the game's routes in order) and Continue playing
   listRoutes: (gameId: number) => invoke<Route[]>("list_routes", { gameId }),
@@ -104,7 +113,8 @@ export const api = {
 
   // Launching (Phase 4)
   launchInstall: (installId: number) => invoke<RunningInfo>("launch_install", { installId }),
-  stopSession: (sessionId: number) => invoke<void>("stop_session", { sessionId }),
+  /** Asks the game to close; `force` ends it at once ("Force close"). */
+  stopSession: (sessionId: number, force = false) => invoke<void>("stop_session", { sessionId, force }),
   runningSessions: () => invoke<RunningInfo[]>("running_sessions"),
   // Phase 5: Wine/Proton
   compatStatus: () => invoke<DepCheck[]>("compat_status"),
@@ -159,9 +169,38 @@ export async function pickExecutable(): Promise<string | null> {
     directory: false,
     title: "Choose the game's executable",
     filters: [
-      { name: "Executables", extensions: ["exe", "bat", "sh", "x86_64", "AppImage"] },
+      {
+        name: "Executables",
+        // Windows runs Windows programs only (natively); shortcuts work too.
+        extensions: appPlatform.os === "windows" ? ["exe", "bat", "lnk"] : ["exe", "bat", "sh", "x86_64", "AppImage"],
+      },
       { name: "All files", extensions: ["*"] },
     ],
+  });
+  return typeof res === "string" ? res : null;
+}
+
+/** File picker for a Choumai backup (`.sqlite`), e.g. one copied over from another computer. */
+export async function pickBackupFile(): Promise<string | null> {
+  const res = await open({
+    multiple: false,
+    directory: false,
+    title: "Choose a Choumai backup file",
+    filters: [
+      { name: "Choumai backups", extensions: ["sqlite"] },
+      { name: "All files", extensions: ["*"] },
+    ],
+  });
+  return typeof res === "string" ? res : null;
+}
+
+/** File picker for Locale Emulator's LEProc.exe (Windows). */
+export async function pickLocaleEmulator(): Promise<string | null> {
+  const res = await open({
+    multiple: false,
+    directory: false,
+    title: "Choose Locale Emulator's LEProc.exe",
+    filters: [{ name: "LEProc.exe", extensions: ["exe"] }],
   });
   return typeof res === "string" ? res : null;
 }
