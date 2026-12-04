@@ -11,3 +11,7 @@ __pycache__/
 # Public export staging (npm run export:public) and personal patterns its leak scan uses
 .public-staging/
 .private-patterns
+
+# AppImage builds in the Ubuntu 22.04 container (scripts/appimage.mjs)
+.container/
+src-tauri/target-appimage/

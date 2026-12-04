@@ -2,7 +2,7 @@
 
 A visual novel library and launcher for Linux and Windows. Choumai keeps track of your VNs and their installs, pulls metadata from [VNDB](https://vndb.org), syncs your VNDB list, launches games natively or through Wine/Proton, and tracks how long you play.
 
-**Status:** 0.2.0, for Linux (built and tested on Fedora KDE Plasma) and Windows 11. 0.2.0 is the first Windows release.
+**Status:** 0.2.1 for Linux (built and tested on Fedora KDE Plasma) and 0.2.0 for Windows 11. 0.2.0 is the first Windows release; 0.2.1 fixes the AppImage on older Linux distributions and is Linux-only.
 
 ![The Choumai library: a grid of VN covers with filters, search and sort](docs/screenshots/library.png)
 
@@ -43,7 +43,7 @@ Download Choumai from the [Releases](https://github.com/Glynyc/Choumai/releases)
 **RPM (Fedora and similar):**
 
 ```sh
-sudo dnf install ./Choumai-0.2.0-1.x86_64.rpm
+sudo dnf install ./Choumai-0.2.1-1.x86_64.rpm
 ```
 
 This adds Choumai to your application menu (under Games).
@@ -51,9 +51,11 @@ This adds Choumai to your application menu (under Games).
 **AppImage (any distribution):**
 
 ```sh
-chmod +x Choumai_0.2.0_amd64.AppImage
-./Choumai_0.2.0_amd64.AppImage
+chmod +x Choumai_0.2.1_amd64.AppImage
+./Choumai_0.2.1_amd64.AppImage
 ```
+
+The AppImage needs glibc 2.35 or newer (Ubuntu 22.04, Debian 12, Fedora 36 and later distributions of about that age, current Void Linux and Arch).
 
 Your library is stored in `~/.local/share/app.choumai.launcher/`.
 
@@ -116,7 +118,7 @@ See [CONTRIBUTING.md](CONTRIBUTING.md) for the development setup and [ARCHITECTU
 ```sh
 npm ci
 npm run tauri dev    # development build, data in ./dev-data
-npm run release      # Linux: RPM + AppImage; Windows: setup.exe + MSI (in src-tauri/target/release/bundle/)
+npm run release      # Linux: RPM + AppImage (needs Podman); Windows: setup.exe + MSI
 ```
 
 ## Credits and notes

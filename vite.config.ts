@@ -121,7 +121,7 @@ export default defineConfig(({ command }) => ({
     strictPort: true,
     host: host || false,
     hmr: host ? { protocol: "ws", host, port: 1421 } : undefined,
-    watch: { ignored: ["**/src-tauri/**", "**/dev-data/**"] },
+    watch: { ignored: ["**/src-tauri/**", "**/dev-data/**", "**/.container/**"] },
   },
   envPrefix: ["VITE_", "TAURI_ENV_*"],
 }));

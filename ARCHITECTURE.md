@@ -111,4 +111,4 @@ Migrations live in `src-tauri/src/db/sql/`. Before any pending migration the dat
 
 ## Release builds
 
-`npm run release` builds the RPM and AppImage on Linux, or the NSIS installer and MSI on Windows, with `--remap-path-prefix`, so no build-machine path ends up in the binary, and then checks the binary for leftovers. The desktop entry template is `src-tauri/linux/choumai.desktop`. Its `StartupWMClass` matches the Wayland app id (`choumai`), so the task manager shows the right icon.
+`npm run release` builds the RPM and AppImage on Linux, or the NSIS installer and MSI on Windows, with `--remap-path-prefix`, so no build-machine path ends up in the binary, and then checks the binary for leftovers. The AppImage is built in an Ubuntu 22.04 Podman container (`scripts/appimage.mjs`) and must not need a glibc newer than 2.35 (`scripts/glibc-check.mjs` reads every bundled ELF file's version requirements). The desktop entry template is `src-tauri/linux/choumai.desktop`. Its `StartupWMClass` matches the Wayland app id (`choumai`), so the task manager shows the right icon.

@@ -18,6 +18,15 @@ npm run tauri dev
 
 Install Git, Node.js, Rust (the `stable-msvc` toolchain from rustup) and the Visual Studio 2022 Build Tools with the "Desktop development with C++" workload. Then `npm ci` and `npm run tauri dev` as above. The first `npm run tauri build` / `npm run release` downloads NSIS and WiX to `%LOCALAPPDATA%\tauri`.
 
+## Release builds
+
+`npm run release` builds the packages for publishing. On Linux:
+
+- The **RPM** is built on the machine itself (`src-tauri/target/release/bundle/rpm/`).
+- The **AppImage** is built in a rootless [Podman](https://podman.io) container running Ubuntu 22.04 (`container/appimage.Containerfile`, `scripts/appimage.mjs`), so it needs only glibc 2.35 instead of the build machine's. The first run builds the image (Rust, Node and Tauri's libraries; a few GB). Its caches live in `.container/` and its output in `src-tauri/target-appimage/release/bundle/appimage/` (both gitignored). Podman: `sudo dnf install podman`.
+- The build fails if the binary contains build-machine paths, or if any file in the AppImage needs a glibc newer than 2.35 (checked with `readelf` from binutils).
+- `npm run release -- --bundles rpm` builds only the RPM (no container).
+
 ## Notes
 
 - Debug builds keep all data in `./dev-data/` (gitignored). Set `VNL_DATA_DIR` to use another folder.
