@@ -11,6 +11,7 @@
   import InstallDialog from "./InstallDialog.svelte";
   import InstallSelector from "./InstallSelector.svelte";
   import RunnerSettings from "./RunnerSettings.svelte";
+  import SessionsDialog from "./SessionsDialog.svelte";
 
   let {
     game,
@@ -42,6 +43,10 @@
   let scrollHeight = $state(0);
   const compact = $derived(scrollHeight > 0 && scrollHeight < COMPACT_BELOW);
   let runnerOpen = $state(false);
+  /** The Sessions dialog: closed, open, or open straight on "Add session". */
+  // Dev: `&sessions` opens the dialog, `&sessions=add` on "Add session".
+  const devSessions = import.meta.env.DEV ? new URLSearchParams(location.search).get("sessions") : null;
+  let sessionsOpen = $state<false | "list" | "add">(devSessions === null ? false : devSessions === "add" ? "add" : "list");
 
   async function launch(id = selected?.id) {
     if (id == null) return;
@@ -164,8 +169,17 @@
 
   <!-- The panel's only scroll area: it takes the height left below the stats. -->
   <div class="scroll" bind:clientHeight={scrollHeight} data-compact={compact}>
-    {#if game.installs.length > 1}
-      <InstallBreakdown installs={game.installs} defaultId={game.defaultInstallId} />
+    <div class="session-links">
+      <button class="linkish" onclick={() => (sessionsOpen = "list")}>Sessions</button>
+      <span aria-hidden="true">·</span>
+      <button class="linkish" onclick={() => (sessionsOpen = "add")}>Add playtime</button>
+    </div>
+    {#if game.installs.length > 1 || (game.installs.length > 0 && game.unassignedPlayCount > 0)}
+      <InstallBreakdown
+        installs={game.installs}
+        defaultId={game.defaultInstallId}
+        unassigned={{ playtimeS: game.unassignedPlaytimeS, playCount: game.unassignedPlayCount }}
+      />
     {/if}
 
     {#if selected}
@@ -182,6 +196,10 @@
     {/if}
   </div>
 </div>
+
+{#if sessionsOpen}
+  <SessionsDialog {game} startAdding={sessionsOpen === "add"} onclose={() => (sessionsOpen = false)} onchanged={() => onchanged()} />
+{/if}
 
 {#if editing}
   <InstallDialog
@@ -333,6 +351,14 @@
   }
   .note.missing {
     color: #f3b574;
+  }
+  .session-links {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    margin-top: 10px;
+    color: var(--muted);
+    font-size: 12px;
   }
   .linkish {
     padding: 0;

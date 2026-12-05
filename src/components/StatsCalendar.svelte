@@ -138,7 +138,7 @@
           {/each}
           {#each detail.played as p (`p${p.gameId}`)}
             {@const g = games.get(p.gameId)}
-            {#if g}<li><button onclick={() => onopen(p.gameId)}><span class="th"><Cover title={g.title} image={g.cover} minAge={g.minAge} /></span><span><small>Played {formatPlaytime(p.seconds)}</small>{g.title}</span></button></li>{/if}
+            {#if g}<li><button onclick={() => onopen(p.gameId)}><span class="th"><Cover title={g.title} image={g.cover} minAge={g.minAge} /></span><span><small>Played {formatPlaytime(p.seconds)}{#if p.manualSeconds > 0} · {p.manualSeconds >= p.seconds ? "manual" : `incl. ${formatPlaytime(p.manualSeconds)} manual`}{/if}</small>{g.title}</span></button></li>{/if}
           {/each}
         </ul>
       {/if}

@@ -82,10 +82,11 @@ export function sessionDays(start: string, durationS: number): { day: string; se
   return out;
 }
 
-/** Seconds played per local day, per game. */
-export function playByDay(d: StatsData): Map<string, Map<number, number>> {
+/** Seconds played per local day, per game (`manualOnly`: only manual sessions). */
+export function playByDay(d: StatsData, manualOnly = false): Map<string, Map<number, number>> {
   const days = new Map<string, Map<number, number>>();
   for (const s of d.sessions) {
+    if (manualOnly && !s.manual) continue;
     for (const { day, seconds } of sessionDays(s.start, s.durationS)) {
       if (seconds <= 0) continue;
       const m = days.get(day) ?? new Map<number, number>();
@@ -104,6 +105,8 @@ export interface Overview {
   /** Releases on my list by rlist status (0 Unknown … 4 Deleted) */
   releasesByStatus: Record<number, number>;
   playtimeS: number;
+  /** The part of playtimeS entered by hand (manual sessions, 0.3.0) */
+  manualPlaytimeS: number;
   playCount: number;
   finished: number;
   scored: number;
@@ -120,6 +123,7 @@ export function overview(d: StatsData): Overview {
     installed: d.games.filter((g) => g.installCount > 0).length,
     releasesByStatus,
     playtimeS: d.games.reduce((n, g) => n + g.playtimeS, 0),
+    manualPlaytimeS: d.sessions.reduce((n, x) => n + (x.manual ? x.durationS : 0), 0),
     playCount: d.games.reduce((n, g) => n + g.playCount, 0),
     finished: d.games.filter((g) => isFinished(g, d)).length,
     scored: scores.length,
@@ -178,20 +182,34 @@ export function topTags(
 // ── Playtime ─────────────────────────────────────────────────────────────────
 
 /** Seconds per local month, every month from the first session to `now` (gaps as 0). */
-export function playtimeByMonth(d: StatsData): { month: string; seconds: number }[] {
+/** Manual seconds per game (the part of each game's playtime entered by hand). */
+export function manualByGame(d: StatsData): Map<number, number> {
+  const out = new Map<number, number>();
+  for (const s of d.sessions) if (s.manual) out.set(s.gameId, (out.get(s.gameId) ?? 0) + s.durationS);
+  return out;
+}
+
+function perMonth(days: Map<string, Map<number, number>>): Map<string, number> {
   const per = new Map<string, number>();
-  for (const [day, games] of playByDay(d)) {
+  for (const [day, games] of days) {
     const m = day.slice(0, 7);
     per.set(m, (per.get(m) ?? 0) + [...games.values()].reduce((a, b) => a + b, 0));
   }
+  return per;
+}
+
+/** Every month from the first played one to now; `manualSeconds` is the part entered by hand. */
+export function playtimeByMonth(d: StatsData): { month: string; seconds: number; manualSeconds: number }[] {
+  const per = perMonth(playByDay(d));
+  const manual = perMonth(playByDay(d, true));
   if (!per.size) return [];
   const months = [...per.keys()].sort();
-  const out: { month: string; seconds: number }[] = [];
+  const out: { month: string; seconds: number; manualSeconds: number }[] = [];
   const end = monthKey(new Date(d.now));
   const last = months.at(-1)! > end ? months.at(-1)! : end;
   for (let [y, m] = months[0].split("-").map(Number); ; ) {
     const key = `${y}-${pad(m)}`;
-    out.push({ month: key, seconds: per.get(key) ?? 0 });
+    out.push({ month: key, seconds: per.get(key) ?? 0, manualSeconds: manual.get(key) ?? 0 });
     if (key >= last) break;
     m++;
     if (m > 12) {
@@ -246,7 +264,8 @@ export function breakdown(d: StatsData, kind: BreakdownKind): Bucket[] {
 export interface DayInfo {
   started: number[];
   finished: number[];
-  played: { gameId: number; seconds: number }[];
+  /** `manualSeconds`: the part entered by hand */
+  played: { gameId: number; seconds: number; manualSeconds: number }[];
 }
 
 /** Everything that happened, by local day. Start/finish dates are already calendar days. */
@@ -261,8 +280,12 @@ export function calendar(d: StatsData): Map<string, DayInfo> {
     if (g.started) get(g.started).started.push(g.id);
     if (g.finished) get(g.finished).finished.push(g.id);
   }
+  const manual = playByDay(d, true);
   for (const [day, games] of playByDay(d)) {
-    get(day).played.push(...[...games].map(([gameId, seconds]) => ({ gameId, seconds })).sort((a, b) => b.seconds - a.seconds));
+    const m = manual.get(day);
+    get(day).played.push(
+      ...[...games].map(([gameId, seconds]) => ({ gameId, seconds, manualSeconds: m?.get(gameId) ?? 0 })).sort((a, b) => b.seconds - a.seconds),
+    );
   }
   return days;
 }

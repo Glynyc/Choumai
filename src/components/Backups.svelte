@@ -16,6 +16,8 @@
   let restoring = $state<BackupInfo | null>(null);
   let deleting = $state<BackupInfo | null>(null);
   let importing = $state(false);
+  /** An import or restore is replacing the library: every action here waits for it. */
+  let working = $state<"" | "import" | "restore">("");
 
   const total = $derived(backups.reduce((n, b) => n + b.sizeBytes, 0));
 
@@ -51,8 +53,10 @@
     });
     if (!ok) return;
     busy = true;
+    working = "import";
     try {
       const r = await api.importBackupFile(path);
+      working = "";
       const lines = [`${r.games} ${r.games === 1 ? "game" : "games"} imported. Covers and other images are downloading again.`];
       if (r.archivedLinux)
         lines.push(`${r.archivedLinux} Linux-only ${r.archivedLinux === 1 ? "install was" : "installs were"} archived; ${r.archivedLinux === 1 ? "its" : "their"} playtime still counts.`);
@@ -64,6 +68,7 @@
       ui.toast(errorText(e), "error");
     } finally {
       busy = false;
+      working = "";
     }
   }
 
@@ -104,13 +109,19 @@
 
   <p class="hint import">
     Moving from another Choumai data folder (e.g. the development build's <span class="mono">dev-data</span>)?
-    <button class="link" onclick={() => (importing = true)}>Import a library…</button> (only while your library here is empty)
+    <button class="link" onclick={() => (importing = true)} disabled={busy}>Import a library…</button> (only while your library here is empty)
   </p>
   <p class="hint import">
     Moving from another computer? Make a backup there with “Back up now”, copy the file over, then
     <button class="link" onclick={importBackupFile} disabled={busy}>Import a backup file…</button> Images download again
     from VNDB.
   </p>
+  {#if working}
+    <p class="hint working" role="status">
+      <span class="spinner" aria-hidden="true"></span>
+      {working === "import" ? "Importing the backup…" : "Restoring the backup…"} This can take a moment for a large library.
+    </p>
+  {/if}
 
   {#if loading}
     <p class="hint">Loading…</p>
@@ -128,11 +139,11 @@
           <span class="act">
             <button
               class="btn small"
-              disabled={b.schemaVersion == null || b.schemaVersion > schemaVersion}
+              disabled={busy || b.schemaVersion == null || b.schemaVersion > schemaVersion}
               title={b.schemaVersion != null && b.schemaVersion > schemaVersion ? "Made by a newer version of Choumai" : ""}
               onclick={() => (restoring = b)}><Icon name="restore" size={14} /> Restore</button
             >
-            <button class="icon-btn" title="Delete backup" aria-label="Delete backup" onclick={() => (deleting = b)}>
+            <button class="icon-btn" title="Delete backup" aria-label="Delete backup" disabled={busy} onclick={() => (deleting = b)}>
               <Icon name="trash" size={16} />
             </button>
           </span>
@@ -151,7 +162,15 @@
     danger
     oncancel={() => (restoring = null)}
     onconfirm={async () => {
-      await api.restoreBackup(b.fileName);
+      busy = true;
+      working = "restore";
+      try {
+        await api.restoreBackup(b.fileName);
+      } catch (e) {
+        busy = false;
+        working = "";
+        throw e; // the dialog shows it
+      }
       // Everything on screen may be stale now; start fresh.
       window.location.reload();
     }}
@@ -186,8 +205,37 @@
     color: var(--accent-strong);
     font-size: inherit;
   }
-  .import .link:hover {
+  .import .link:hover:not(:disabled) {
     text-decoration: underline;
+  }
+  .import .link:disabled {
+    color: var(--muted);
+    cursor: default;
+  }
+  .working {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--text-strong);
+  }
+  .spinner {
+    width: 14px;
+    height: 14px;
+    flex: none;
+    border: 2px solid var(--border);
+    border-top-color: var(--accent);
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+  }
+  @keyframes spin {
+    to {
+      transform: rotate(360deg);
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .spinner {
+      animation: none;
+    }
   }
   header {
     display: flex;

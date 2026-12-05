@@ -78,7 +78,7 @@ pub struct RunningInfo {
     pub waiting: bool,
 }
 
-#[tauri::command]
+#[tauri::command(async)]
 pub fn launch_install(app: AppHandle, install_id: i64) -> AppResult<RunningInfo> {
     let state = app.state::<AppState>();
     let launcher = app.state::<Launcher>();
@@ -196,7 +196,8 @@ fn spawn_host(spec: &command::LaunchSpec) -> AppResult<std::process::Child> {
     cmd.spawn().map_err(|e| AppError::msg(format!("Couldn't start the game: {e}")))
 }
 
-#[tauri::command]
+// Off the main thread: the tracker holds `active` while it writes to the database.
+#[tauri::command(async)]
 pub fn running_sessions(launcher: State<Launcher>) -> Vec<RunningInfo> {
     launcher
         .active
@@ -224,7 +225,7 @@ pub fn running_sessions(launcher: State<Launcher>) -> Vec<RunningInfo> {
 /// - Linux, native: SIGTERM.
 ///
 /// Both platforms: nothing is forced automatically; `force` is SIGKILL / TerminateProcess.
-#[tauri::command]
+#[tauri::command(async)]
 pub fn stop_session(state: State<AppState>, launcher: State<Launcher>, session_id: i64, force: Option<bool>) -> AppResult<()> {
     let force = force.unwrap_or(false);
     let (marker, host, install_id, log) = {

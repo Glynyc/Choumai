@@ -203,6 +203,44 @@ export interface GameDetail extends GameSummary {
   ownedLanguages: string[];
   /** Platforms of all the VN's releases (no patches): Platform's last fallback. */
   vnPlatforms: string[];
+  /** Counted playtime and sessions with no install (manual sessions entered without one). */
+  unassignedPlaytimeS: number;
+  unassignedPlayCount: number;
+}
+
+/** A play session as the Sessions dialog lists it (schema v8). */
+export interface SessionInfo {
+  id: number;
+  installId: number | null;
+  installName: string | null;
+  /** RFC 3339 UTC */
+  startedAt: string;
+  endedAt: string | null;
+  durationS: number;
+  status: "running" | "ok" | "recovered" | "failed";
+  /** Entered by hand (played elsewhere), not tracked */
+  manual: boolean;
+  /** Set when the user changed the session */
+  editedAt: string | null;
+  error: string | null;
+}
+
+/** The system tray (0.3.0, Settings → Window). */
+export interface TrayStatus {
+  /** The tray icon exists */
+  active: boolean;
+  /** Why it couldn't be created (e.g. the tray library is missing) */
+  error: string | null;
+  /** Minimize-to-tray can't work here (Wayland) */
+  minimizeUnsupported: boolean;
+}
+
+/** A manual session or an edit, as sent to the backend. */
+export interface SessionInput {
+  /** RFC 3339 UTC */
+  startedAt: string;
+  durationS: number;
+  installId: number | null;
 }
 
 export interface GameUpdate {
@@ -560,6 +598,8 @@ export interface StatsSession {
   /** RFC 3339 UTC */
   start: string;
   durationS: number;
+  /** Entered by hand, not tracked (absent in friends' data) */
+  manual?: boolean;
 }
 
 export interface StatsRelease {

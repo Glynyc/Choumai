@@ -40,21 +40,38 @@ fn allowed_url(url: &str) -> bool {
 /// Points cached image rows at `images_dir` (the data folder may have moved, or
 /// was stored with `..` before 3a's fix) and forgets files that are gone, so
 /// they're downloaded again. Returns how many rows changed.
+///
+/// After a library moves between systems every row changes (thousands), so the file checks
+/// run without the database lock and all updates go into one transaction: one commit instead
+/// of one fsync per row (that held the lock ~15 s in a Windows VM and froze the window).
 pub fn repair_paths(db: &Db, images_dir: &Path) -> AppResult<usize> {
-    db.with(|c| {
-        let rows: Vec<(String, String, String)> = c
-            .prepare("SELECT id, url, local_path FROM vndb_images WHERE local_path IS NOT NULL")?
+    let rows: Vec<(String, String, String)> = db.with(|c| {
+        Ok(c.prepare("SELECT id, url, local_path FROM vndb_images WHERE local_path IS NOT NULL")?
             .query_map([], |r| Ok((r.get(0)?, r.get(1)?, r.get(2)?)))?
-            .collect::<Result<_, _>>()?;
+            .collect::<Result<_, _>>()?)
+    })?;
+    let changes: Vec<(String, String, Option<String>)> = rows
+        .into_iter()
+        .filter_map(|(id, url, stored)| {
+            let new = local_path(images_dir, &id, &url).filter(|p| p.is_file()).map(|p| p.to_string_lossy().into_owned());
+            (new.as_deref() != Some(stored.as_str())).then_some((id, stored, new))
+        })
+        .collect();
+    if changes.is_empty() {
+        return Ok(0);
+    }
+    db.with(|c| {
+        let tx = c.transaction()?;
         let mut changed = 0;
-        for (id, url, stored) in rows {
-            let want = local_path(images_dir, &id, &url);
-            let new = want.filter(|p| p.is_file()).map(|p| p.to_string_lossy().into_owned());
-            if new.as_deref() != Some(stored.as_str()) {
-                c.execute("UPDATE vndb_images SET local_path = ?2 WHERE id = ?1", rusqlite::params![id, new])?;
-                changed += 1;
+        {
+            // Only rows still holding the value read above: a download that finished
+            // meanwhile has already written the right path.
+            let mut stmt = tx.prepare("UPDATE vndb_images SET local_path = ?2 WHERE id = ?1 AND local_path = ?3")?;
+            for (id, stored, new) in &changes {
+                changed += stmt.execute(rusqlite::params![id, new, stored])?;
             }
         }
+        tx.commit()?;
         Ok(changed)
     })
 }
@@ -154,6 +171,49 @@ mod tests {
             .with(|c| Ok(c.prepare("SELECT local_path FROM vndb_images ORDER BY id")?.query_map([], |r| r.get(0))?.collect::<Result<_, _>>()?))
             .unwrap();
         assert_eq!(paths, vec![Some(images.join("cv").join("cv1.jpg").to_string_lossy().into_owned()), None]);
+        assert_eq!(repair_paths(&db, &images).unwrap(), 0, "idempotent");
+    }
+
+    /// A library from another system: every row points elsewhere. All of them are fixed in
+    /// one go (one transaction), present files rewritten, missing ones cleared.
+    #[test]
+    fn repair_fixes_a_whole_foreign_library() {
+        let d = tempfile::tempdir().unwrap();
+        let images = d.path().join("images");
+        std::fs::create_dir_all(images.join("cv")).unwrap();
+        let db = Db::open_in_memory();
+        db.with(|c| {
+            let tx = c.transaction()?;
+            for i in 1..=2000 {
+                if i % 2 == 0 {
+                    std::fs::write(images.join("cv").join(format!("cv{i}.jpg")), b"jpg").unwrap();
+                }
+                tx.execute(
+                    "INSERT INTO vndb_images (id, url, local_path) VALUES (?1, ?2, ?3)",
+                    rusqlite::params![
+                        format!("cv{i}"),
+                        format!("https://t.vndb.org/cv/{:02}/{i}.jpg", i % 100),
+                        format!("/home/u/.local/share/app.choumai.launcher/images/cv/cv{i}.jpg")
+                    ],
+                )?;
+            }
+            tx.commit()?;
+            Ok(())
+        })
+        .unwrap();
+        assert_eq!(repair_paths(&db, &images).unwrap(), 2000);
+        let (present, cleared): (i64, i64) = db
+            .with(|c| {
+                Ok(c.query_row(
+                    "SELECT SUM(local_path IS NOT NULL), SUM(local_path IS NULL) FROM vndb_images",
+                    [],
+                    |r| Ok((r.get(0)?, r.get(1)?)),
+                )?)
+            })
+            .unwrap();
+        assert_eq!((present, cleared), (1000, 1000));
+        let p: String = db.with(|c| Ok(c.query_row("SELECT local_path FROM vndb_images WHERE id = 'cv2'", [], |r| r.get(0))?)).unwrap();
+        assert_eq!(p, images.join("cv").join("cv2.jpg").to_string_lossy());
         assert_eq!(repair_paths(&db, &images).unwrap(), 0, "idempotent");
     }
 

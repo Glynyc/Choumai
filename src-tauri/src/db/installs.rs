@@ -603,7 +603,7 @@ mod tests {
             c.execute("UPDATE installs SET platform = 'lin' WHERE id = ?1", [elf])?; // detected when it was added on Linux
             let exe = add(c, g, &NewInstall { exe_path: "/vn/g/Game.exe".into(), name: None })?;
             c.execute(
-                "INSERT INTO sessions (install_id, started_at, last_heartbeat, duration_s, status) VALUES (?1, '2026-01-01T00:00:00Z', '2026-01-01T01:00:00Z', 3600, 'ok')",
+                "INSERT INTO sessions (game_id, install_id, started_at, last_heartbeat, duration_s, status) VALUES ((SELECT game_id FROM installs WHERE id = ?1), ?1, '2026-01-01T00:00:00Z', '2026-01-01T01:00:00Z', 3600, 'ok')",
                 [sh],
             )?;
             set_default(c, g, Some(sh))?;

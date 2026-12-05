@@ -54,6 +54,16 @@ impl Db {
         f(&mut guard)
     }
 
+    /// Like [`Db::with`], but never waits: `None` while another thread holds the database
+    /// (e.g. an import). For the main thread's window events, which must not block.
+    pub fn try_with<T>(&self, f: impl FnOnce(&mut Connection) -> AppResult<T>) -> Option<AppResult<T>> {
+        match self.conn.try_lock() {
+            Ok(mut guard) => Some(f(&mut guard)),
+            Err(std::sync::TryLockError::WouldBlock) => None,
+            Err(std::sync::TryLockError::Poisoned(_)) => Some(Err(AppError::msg("Database lock poisoned"))),
+        }
+    }
+
     pub fn backup_now(&self) -> AppResult<PathBuf> {
         self.with(|c| backup::create(c, &self.backups_dir, backup::Reason::Manual))
     }
@@ -291,6 +301,30 @@ mod tests {
     }
 
     #[test]
+    fn try_with_never_waits_for_a_busy_database() {
+        let db = std::sync::Arc::new(Db::open_in_memory());
+        assert_eq!(db.try_with(|_| Ok(1)).unwrap().unwrap(), 1);
+        let (held_tx, held_rx) = std::sync::mpsc::channel();
+        let (release_tx, release_rx) = std::sync::mpsc::channel::<()>();
+        let holder = {
+            let db = db.clone();
+            std::thread::spawn(move || {
+                db.with(|_| {
+                    held_tx.send(()).unwrap();
+                    release_rx.recv().unwrap();
+                    Ok(())
+                })
+                .unwrap()
+            })
+        };
+        held_rx.recv().unwrap();
+        assert!(db.try_with(|_| Ok(())).is_none(), "busy: returns at once instead of waiting");
+        release_tx.send(()).unwrap();
+        holder.join().unwrap();
+        assert!(db.try_with(|_| Ok(())).is_some());
+    }
+
+    #[test]
     fn restore_blocked_while_running() {
         let dir = tempfile::tempdir().unwrap();
         let db = Db::open(dir.path()).unwrap();
@@ -299,7 +333,7 @@ mod tests {
             let g = games::create(c, "G", None)?;
             let i = installs::add(c, g, &installs::NewInstall { exe_path: "/g/g.exe".into(), name: None })?;
             c.execute(
-                "INSERT INTO sessions (install_id, started_at, last_heartbeat, status) VALUES (?1, 'x', 'x', 'running')",
+                "INSERT INTO sessions (game_id, install_id, started_at, last_heartbeat, status) VALUES ((SELECT game_id FROM installs WHERE id = ?1), ?1, 'x', 'x', 'running')",
                 [i],
             )?;
             Ok(())

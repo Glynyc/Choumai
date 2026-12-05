@@ -4,7 +4,7 @@
      without anything based on playtime (hidden, not shown as zero); clicks go to the Friends page. -->
 <script lang="ts">
   import { api, errorText } from "../lib/api";
-  import { formatPlaytime, languageName, platformName } from "../lib/format";
+  import { formatHoursShort, formatMonthShort, formatPlaytime, languageName, platformName } from "../lib/format";
   import * as S from "../lib/stats";
   import { library } from "../lib/stores/library.svelte";
   import { sessions } from "../lib/stores/sessions.svelte";
@@ -83,6 +83,10 @@
   const tags = $derived(data ? S.topTags(data, tagCat, vndb.spoilerLevel, 10) : { top: [], other: { tags: 0, uses: 0 }, games: 0 });
   const months = $derived(data ? S.playtimeByMonth(data) : []);
   const top = $derived(data ? S.topPlayed(data) : []);
+  /** Manual seconds per game (0.3.0): marked in Most played. */
+  const manualOf = $derived(data ? S.manualByGame(data) : new Map<number, number>());
+  /** The month chart's note, rounded like its values (formatHoursShort). */
+  const manualNote = (s: number) => (s > 0 ? `incl. ${hours(s)} manual` : undefined);
   const days = $derived(data ? S.calendar(data) : new Map());
   const streak = $derived(data ? S.streaks(data, today) : { current: 0, longest: 0, longestEnd: null });
   let collKind = $state<S.BreakdownKind>("store");
@@ -106,9 +110,8 @@
     [0, "Unknown"],
   ] as const;
   // Axis labels: "0" at the baseline (formatPlaytime(0) would say "Never played").
-  const hours = (s: number) => (s <= 0 ? "0" : s >= 3600 ? `${Math.round(s / 3600)}h` : formatPlaytime(s));
-  const monthLabel = (m: string) =>
-    new Date(Number(m.slice(0, 4)), Number(m.slice(5)) - 1, 1).toLocaleDateString(undefined, { month: "short", year: "2-digit" });
+  const hours = formatHoursShort;
+  const monthLabel = formatMonthShort;
   const score1 = (v: number | null) => (v == null ? "–" : (v / 10).toFixed(v % 10 ? 1 : 0));
   const collLabel = (k: string) =>
     k === S.NOT_SET ? k : collKind === "language" ? languageName(k) : collKind === "platform" ? platformName(k) : k;
@@ -146,7 +149,10 @@
         </div>
       </div>
       {#if mine}
-        <div class="tile"><span>Total playtime</span><strong>{formatPlaytime(ov.playtimeS)}</strong></div>
+        <div class="tile">
+          <span>Total playtime</span><strong>{formatPlaytime(ov.playtimeS)}</strong>
+          {#if ov.manualPlaytimeS > 0}<small>incl. {formatPlaytime(ov.manualPlaytimeS)} manual</small>{/if}
+        </div>
         <div class="tile"><span>Play count</span><strong>{ov.playCount}</strong></div>
       {/if}
       <button class="tile" onclick={() => data && act.showGames("Finished", idsWhere((g) => S.isFinished(g, data!)))}>
@@ -225,12 +231,15 @@
         <div class="two inner">
           <div>
             <h3>Per month</h3>
-            <BarChart label="Hours played per month" items={months.map((m) => ({ key: m.month, label: monthLabel(m.month), value: m.seconds }))} format={hours} />
+            <BarChart label="Hours played per month" items={months.map((m) => ({ key: m.month, label: monthLabel(m.month), value: m.seconds, note: manualNote(m.manualSeconds) }))} format={hours} />
           </div>
           <div>
             <h3>Most played</h3>
             <HBars
-              rows={top.map((g) => ({ key: String(g.id), label: g.title, value: g.playtimeS, text: formatPlaytime(g.playtimeS) }))}
+              rows={top.map((g) => {
+                const m = manualOf.get(g.id) ?? 0;
+                return { key: String(g.id), label: g.title, value: g.playtimeS, text: formatPlaytime(g.playtimeS) + (m > 0 ? ` (${formatPlaytime(m)} manual)` : "") };
+              })}
               onselect={(r) => act.open(Number(r.key))}
             />
           </div>

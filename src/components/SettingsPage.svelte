@@ -10,6 +10,7 @@
   import FixInstallPaths from "./FixInstallPaths.svelte";
   import VndbAccount from "./VndbAccount.svelte";
   import VndbSettings from "./VndbSettings.svelte";
+  import WindowSettings from "./WindowSettings.svelte";
 
   let info = $state<AppInfo | null>(null);
   let seeding = $state(false);
@@ -93,6 +94,8 @@
         full colour and only the “Not installed” badge marks them.
       </p>
     </section>
+
+    <WindowSettings />
 
     <FixInstallPaths />
 

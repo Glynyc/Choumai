@@ -26,10 +26,23 @@ const ALLOWED: &[&str] = &[
     "continue_collapsed", // "true" | "false" (default false): Continue playing collapsed (Phase 7)
     "dim_uninstalled",    // "true" | "false" (default true): dim covers of games with no active install
     "locale_emulator_path", // Windows (Phase 6): Locale Emulator's LEProc.exe; empty = look in the usual places
+    // 0.3.0: window and tray
+    "start_maximized", // "true" | "false" (default false)
+    "tray_enabled",    // "true" | "false" (default false): show a system tray icon
+    "tray_close",      // "true" | "false" (default true): closing the window hides it to the tray (tray on)
+    "tray_minimize",   // "true" | "false" (default false): minimizing hides it to the tray (X11/Windows)
 ];
 
 /// Keys only the backend writes (VNDB account info: never the token itself).
-const INTERNAL: &[&str] = &["vndb_user_id", "vndb_username", "vndb_permissions", "vndb_last_import", "vndb_own_accounts", "dev_import_dismissed"];
+const INTERNAL: &[&str] = &[
+    "vndb_user_id",
+    "vndb_username",
+    "vndb_permissions",
+    "vndb_last_import",
+    "vndb_own_accounts",
+    "dev_import_dismissed",
+    "window_state", // 0.3.0: the main window's last size/position (window.rs)
+];
 
 pub fn set_internal(conn: &Connection, key: &str, value: Option<&str>) -> AppResult<()> {
     if !INTERNAL.contains(&key) {

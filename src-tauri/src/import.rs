@@ -292,8 +292,8 @@ mod tests {
                  INSERT INTO installs (id, game_id, name, exe_path, working_dir, runner, prefix_path, date_added)
                    VALUES (1, 1, 'Lanterns', '/games/l/l.exe', '/games/l', 'umu', '{ds}/prefixes/install-1', '2026-01-01T00:00:00Z');
                  INSERT INTO vndb_images (id, url, local_path) VALUES ('cv1', 'https://t.vndb.org/cv/01/1.jpg', '{ds}/images/cv/cv1.jpg');
-                 INSERT INTO sessions (id, install_id, started_at, last_heartbeat, status, log_path)
-                   VALUES (1, 1, '2026-01-02T00:00:00Z', '2026-01-02T01:00:00Z', 'ok', '{ds}/logs/session-1.log');
+                 INSERT INTO sessions (id, game_id, install_id, started_at, last_heartbeat, status, log_path)
+                   VALUES (1, 1, 1, '2026-01-02T00:00:00Z', '2026-01-02T01:00:00Z', 'ok', '{ds}/logs/session-1.log');
                  INSERT INTO settings (key, value) VALUES ('tile_size', '200'), ('{DISMISSED_KEY}', 'x');"
             ))?;
             Ok(())

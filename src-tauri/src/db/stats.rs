@@ -44,6 +44,8 @@ pub struct StatsSession {
     /// RFC 3339 UTC.
     pub start: String,
     pub duration_s: i64,
+    /// Entered by hand (played elsewhere), not tracked by Choumai.
+    pub manual: bool,
 }
 
 /// A release on my list (any rlist status), with what it's linked to in the library.
@@ -143,11 +145,11 @@ pub fn data(c: &Connection) -> AppResult<StatsData> {
     }
 
     let mut stmt = c.prepare(
-        "SELECT i.game_id, s.started_at, s.duration_s FROM sessions s JOIN installs i ON i.id = s.install_id
+        "SELECT s.game_id, s.started_at, s.duration_s, s.manual FROM sessions s
          WHERE s.status IN ('ok', 'recovered') AND s.duration_s > 0 ORDER BY s.started_at",
     )?;
     let sessions = stmt
-        .query_map([], |r| Ok(StatsSession { game_id: r.get(0)?, start: r.get(1)?, duration_s: r.get(2)? }))?
+        .query_map([], |r| Ok(StatsSession { game_id: r.get(0)?, start: r.get(1)?, duration_s: r.get(2)?, manual: r.get(3)? }))?
         .collect::<Result<_, _>>()?;
 
     let mut stmt = c.prepare(
@@ -239,7 +241,7 @@ mod tests {
             let i = installs::add(c, g, &NewInstall { exe_path: "/x/game.exe".into(), name: None })?;
             for (st, d, status) in [("2025-03-01T20:00:00Z", 3600, "ok"), ("2025-03-02T23:30:00Z", 1800, "recovered"), ("2025-03-03T10:00:00Z", 4, "failed")] {
                 c.execute(
-                    "INSERT INTO sessions (install_id, started_at, last_heartbeat, duration_s, status) VALUES (?1, ?2, ?2, ?3, ?4)",
+                    "INSERT INTO sessions (game_id, install_id, started_at, last_heartbeat, duration_s, status) VALUES ((SELECT game_id FROM installs WHERE id = ?1), ?1, ?2, ?2, ?3, ?4)",
                     params![i, st, d, status],
                 )?;
             }

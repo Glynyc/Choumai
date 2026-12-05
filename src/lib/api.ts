@@ -11,6 +11,9 @@ import type {
   RecentGame,
   Route,
   RouteSuggestion,
+  SessionInfo,
+  SessionInput,
+  TrayStatus,
   OutboxItem,
   PlannedWrite,
   WritePlan,
@@ -74,6 +77,10 @@ export const api = {
   getSettings: () => invoke<Record<string, string>>("get_settings"),
   setSetting: (key: string, value: string) => invoke<void>("set_setting", { key, value }),
   appInfo: () => invoke<AppInfo>("app_info"),
+  // 0.3.0: window and tray
+  toggleFullscreen: () => invoke<boolean>("toggle_fullscreen"),
+  trayStatus: () => invoke<TrayStatus>("tray_status"),
+  trayApply: () => invoke<TrayStatus>("tray_apply"),
 
   listBackups: () => invoke<BackupInfo[]>("list_backups"),
   backupNow: () => invoke<string>("backup_now"),
@@ -97,6 +104,11 @@ export const api = {
   setRouteDone: (id: number, done: boolean) => invoke<Route[]>("set_route_done", { id, done }),
   reorderRoutes: (gameId: number, ids: number[]) => invoke<Route[]>("reorder_routes", { gameId, ids }),
   deleteRoute: (id: number) => invoke<Route[]>("delete_route", { id }),
+  // 0.3.0: sessions (every change returns the game's sessions, newest first)
+  listSessions: (gameId: number) => invoke<SessionInfo[]>("list_sessions", { gameId }),
+  addManualSession: (gameId: number, session: SessionInput) => invoke<SessionInfo[]>("add_manual_session", { gameId, session }),
+  updateSession: (id: number, session: SessionInput) => invoke<SessionInfo[]>("update_session", { id, session }),
+  deleteSession: (id: number) => invoke<SessionInfo[]>("delete_session", { id }),
   routeSuggestions: (gameId: number, maxSpoiler: number) => invoke<RouteSuggestion[]>("route_suggestions", { gameId, maxSpoiler }),
   continuePlaying: (limit: number, hideBlacklisted: boolean) => invoke<RecentGame[]>("continue_playing", { limit, hideBlacklisted }),
 

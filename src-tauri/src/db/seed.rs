@@ -166,8 +166,8 @@ fn insert_sessions(c: &Connection, install: i64, si: &SeedInstall, now_dt: chron
         let end = start + chrono::Duration::seconds(dur);
         let fmt = |t: chrono::DateTime<chrono::Utc>| t.to_rfc3339_opts(chrono::SecondsFormat::Secs, true);
         c.execute(
-            "INSERT INTO sessions (install_id, started_at, last_heartbeat, ended_at, duration_s, status)
-             VALUES (?1, ?2, ?3, ?3, ?4, 'ok')",
+            "INSERT INTO sessions (game_id, install_id, started_at, last_heartbeat, ended_at, duration_s, status)
+             VALUES ((SELECT game_id FROM installs WHERE id = ?1), ?1, ?2, ?3, ?3, ?4, 'ok')",
             params![install, fmt(start), fmt(end), dur],
         )?;
     }

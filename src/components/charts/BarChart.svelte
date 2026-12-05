@@ -7,6 +7,8 @@
     key: string;
     label: string;
     value: number;
+    /** Extra text after the value in the tooltip and the screen-reader table (e.g. "incl. 2h manual"). */
+    note?: string;
   }
 
   let {
@@ -80,7 +82,7 @@
         height={plotH}
         role={onselect ? "button" : undefined}
         tabindex={onselect && it.value > 0 ? 0 : undefined}
-        aria-label={`${it.label}: ${format(it.value)}`}
+        aria-label={`${it.label}: ${format(it.value)}${it.note ? `, ${it.note}` : ""}`}
         onmouseenter={() => (hover = i)}
         onmouseleave={() => (hover = null)}
         onfocus={() => (hover = i)}
@@ -92,14 +94,14 @@
   </svg>
   {#if hover !== null && items[hover]}
     {@const it = items[hover]}
-    <div class="tip" style:left="{Math.min(width - 70, Math.max(70, PAD_L + hover * band + band / 2))}px" style:top="{Math.max(0, y(it.value) - 34)}px">
-      <strong>{format(it.value)}</strong> · {it.label}
+    <div class="tip" style:left="{Math.min(width - 70, Math.max(70, PAD_L + hover * band + band / 2))}px" style:top="{Math.max(0, y(it.value) - (it.note ? 50 : 34))}px">
+      <strong>{format(it.value)}</strong> · {it.label}{#if it.note}<br /><small>{it.note}</small>{/if}
     </div>
   {/if}
   <table class="sr-only">
     <caption>{label}</caption>
     <tbody>
-      {#each items as it (it.key)}<tr><th>{it.label}</th><td>{format(it.value)}</td></tr>{/each}
+      {#each items as it (it.key)}<tr><th>{it.label}</th><td>{format(it.value)}{it.note ? ` (${it.note})` : ""}</td></tr>{/each}
     </tbody>
   </table>
 </div>

@@ -176,6 +176,10 @@ pub struct GameDetail {
     /// Platforms of all this VN's releases (patches left out): the Platform fallback when
     /// nothing is owned either, like Language falls back to the original language.
     pub vn_platforms: Vec<String>,
+    /// Counted playtime and sessions that belong to no install (manual sessions entered
+    /// without one): the per-install breakdown's "No install" row.
+    pub unassigned_playtime_s: i64,
+    pub unassigned_play_count: i64,
 }
 
 /// Distinct platforms of this VN's owned releases, most common first.
@@ -251,12 +255,13 @@ pub struct GameUpdate {
 }
 
 /// Playtime only counts sessions that really ran (`failed` and `running` are excluded).
+/// Manual sessions (schema v8) are `ok` and count like tracked ones.
 const SUMMARY_SQL: &str = "
 WITH play AS (
-  SELECT i.game_id, SUM(s.duration_s) AS playtime_s, MAX(s.started_at) AS last_played, COUNT(*) AS play_count
-  FROM sessions s JOIN installs i ON i.id = s.install_id
+  SELECT s.game_id, SUM(s.duration_s) AS playtime_s, MAX(s.started_at) AS last_played, COUNT(*) AS play_count
+  FROM sessions s
   WHERE s.status IN ('ok', 'recovered')
-  GROUP BY i.game_id
+  GROUP BY s.game_id
 ), base AS (
   SELECT g.id, g.title, g.original_title, g.vndb_id, g.date_added,
          v.released AS release_date, v.rating,
@@ -451,7 +456,10 @@ pub fn detail(conn: &Connection, id: i64) -> AppResult<GameDetail> {
     };
     let installs = installs::list_for_game(conn, id)?;
     let selected_install_id = installs::select_initial(default_install_id, last_install_id, &installs);
+    let (unassigned_playtime_s, unassigned_play_count) = super::sessions::unassigned_playtime(conn, id)?;
     Ok(GameDetail {
+        unassigned_playtime_s,
+        unassigned_play_count,
         summary,
         notes,
         vote,
@@ -611,8 +619,8 @@ mod tests {
 
     fn add_session(c: &Connection, install: i64, started: &str, secs: i64, status: &str) {
         c.execute(
-            "INSERT INTO sessions (install_id, started_at, last_heartbeat, ended_at, duration_s, status)
-             VALUES (?1, ?2, ?2, ?2, ?3, ?4)",
+            "INSERT INTO sessions (game_id, install_id, started_at, last_heartbeat, ended_at, duration_s, status)
+             VALUES ((SELECT game_id FROM installs WHERE id = ?1), ?1, ?2, ?2, ?2, ?3, ?4)",
             params![install, started, secs, status],
         )
         .unwrap();

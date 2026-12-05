@@ -7,6 +7,21 @@ export function formatPlaytime(seconds: number): string {
   return m === 0 ? `${h}h` : `${h}h ${m}m`;
 }
 
+/** Chart values: whole hours from 1 h on, else minutes. The month chart's manual note uses the same
+ *  rounding, so "6h · incl. 6h manual" never disagrees with itself. */
+export function formatHoursShort(seconds: number): string {
+  if (seconds <= 0) return "0";
+  return seconds >= 3600 ? `${Math.round(seconds / 3600)}h` : formatPlaytime(seconds);
+}
+
+/** A "YYYY-MM" month as "Dec '26" (never "Dec 26", which reads like a day). */
+export function formatMonthShort(month: string): string {
+  const y = Number(month.slice(0, 4));
+  const m = Number(month.slice(5, 7));
+  const name = new Date(y, m - 1, 1).toLocaleDateString(undefined, { month: "short" });
+  return `${name} '${String(y % 100).padStart(2, "0")}`;
+}
+
 export function formatDate(iso?: string | null): string {
   if (!iso) return "—";
   // VNDB partial dates: "2004", "2004-10", "TBA".

@@ -8,7 +8,7 @@
 import { mockIPC } from "@tauri-apps/api/mocks";
 import { coverFor } from "../lib/covers";
 import { demoLibrary } from "../lib/mock";
-import type { CharacterInfo, GameDetail, GameSummary, Install, ListQuery, NewRoute, Ownership, RecentGame, ReleaseInfo, Route, StatsData } from "../lib/types";
+import type { CharacterInfo, GameDetail, GameSummary, Install, ListQuery, NewRoute, Ownership, RecentGame, ReleaseInfo, Route, SessionInfo, SessionInput, StatsData } from "../lib/types";
 
 const DAY = 86_400_000;
 const iso = (daysAgo: number) => new Date(Date.now() - daysAgo * DAY).toISOString();
@@ -86,6 +86,8 @@ function build(): GameDetail[] {
       ownedPlatforms: ["win", "lin", "mac"],
       ownedLanguages: ["en"],
       vnPlatforms: ["win", "lin", "mac"],
+      unassignedPlaytimeS: 0,
+      unassignedPlayCount: 0,
       routesDone: 0,
       routesTotal: 0,
       missingInstalls: active.filter((i) => i.exeMissing).length,
@@ -167,7 +169,8 @@ function demoStats(games: GameDetail[]): StatsData {
       const daysAgo = ((g.id * 7 + i * 3) % 150) + (i % 2);
       const start = new Date(now - daysAgo * DAY);
       start.setHours(19 + ((g.id + i) % 5), (i * 17) % 60, 0, 0);
-      sessions.push({ gameId: g.id, start: start.toISOString(), durationS: Math.max(600, Math.round(g.playtimeS / Math.max(1, n))) });
+      // Some of game 1's time was entered by hand (0.3.0).
+      sessions.push({ gameId: g.id, start: start.toISOString(), durationS: Math.max(600, Math.round(g.playtimeS / Math.max(1, n))), manual: g.id === 1 && i % 3 === 0 });
     }
   }
   const day = (ago: number) => new Date(now - ago * DAY).toISOString().slice(0, 10);
@@ -249,6 +252,88 @@ function mockRoutes(games: GameDetail[]) {
   };
 }
 
+/**
+ * Invented play sessions (0.3.0), kept in memory so the Sessions dialog can be tried out:
+ * each install's playtime split into its play count, plus on game 1 a manual session without
+ * an install and a failed one. Every change recomputes the game's and installs' totals.
+ */
+function mockSessions(games: GameDetail[]) {
+  let next = 1;
+  const all: SessionInfo[] = [];
+  const day = 86_400_000;
+  for (const g of games) {
+    for (const ins of g.installs) {
+      for (let k = 0; k < ins.playCount; k++) {
+        const start = new Date(Date.parse(ins.lastPlayed ?? new Date().toISOString()) - k * 3 * day);
+        const dur = Math.max(60, Math.round(ins.playtimeS / ins.playCount));
+        all.push({
+          id: next++, installId: ins.id, installName: ins.name, startedAt: start.toISOString(),
+          endedAt: new Date(start.getTime() + dur * 1000).toISOString(), durationS: dur,
+          status: k === 2 ? "recovered" : "ok", manual: false, editedAt: null, error: null,
+        });
+      }
+    }
+  }
+  const gameOf = new Map<number, number>();
+  for (const s of all) gameOf.set(s.id, games.find((g) => g.installs.some((i) => i.id === s.installId))!.id);
+  const add = (gameId: number, s: Omit<SessionInfo, "id">) => { const id = next++; all.push({ id, ...s }); gameOf.set(id, gameId); };
+  add(1, { installId: null, installName: null, startedAt: new Date(Date.now() - 40 * day).toISOString(), endedAt: null,
+    durationS: 7200, status: "ok", manual: true, editedAt: null, error: null });
+  add(1, { installId: games[0].installs[0]?.id ?? null, installName: games[0].installs[0]?.name ?? null,
+    startedAt: new Date(Date.now() - 20 * day).toISOString(), endedAt: null, durationS: 3, status: "failed", manual: false,
+    editedAt: null, error: "Exit code 1\nwine: could not load kernel32.dll" });
+  const counted = (s: SessionInfo) => s.status === "ok" || s.status === "recovered";
+  const ofGame = (id: number) => all.filter((s) => gameOf.get(s.id) === id).sort((x, y) => y.startedAt.localeCompare(x.startedAt));
+  const sync = (id: number) => {
+    const g = games.find((x) => x.id === id);
+    const list = ofGame(id);
+    if (g) {
+      const c = list.filter(counted);
+      g.playtimeS = c.reduce((n, s) => n + s.durationS, 0);
+      g.playCount = c.length;
+      g.lastPlayed = c[0]?.startedAt ?? null;
+      const none = c.filter((s) => s.installId == null);
+      g.unassignedPlaytimeS = none.reduce((n, s) => n + s.durationS, 0);
+      g.unassignedPlayCount = none.length;
+      for (const ins of g.installs) {
+        const mine = c.filter((s) => s.installId === ins.id);
+        ins.playtimeS = mine.reduce((n, s) => n + s.durationS, 0);
+        ins.playCount = mine.length;
+        ins.lastPlayed = mine[0]?.startedAt ?? null;
+      }
+    }
+    return list.map((s) => ({ ...s }));
+  };
+  for (const g of games) sync(g.id);
+  const fail = (msg: string) => { throw msg; };
+  const byId = (id: unknown) => all.find((s) => s.id === id) ?? fail("That session doesn't exist any more.");
+  const apply = (s: SessionInfo, inp: SessionInput) => {
+    if (inp.durationS < 60 || inp.durationS > 86400) fail("A session lasts between 1 minute and 24 hours.");
+    const ins = games.flatMap((g) => g.installs).find((i) => i.id === inp.installId);
+    Object.assign(s, {
+      startedAt: inp.startedAt, durationS: inp.durationS, installId: inp.installId, installName: ins?.name ?? null,
+      endedAt: new Date(Date.parse(inp.startedAt) + inp.durationS * 1000).toISOString(),
+    });
+  };
+  return {
+    list: (gameId: number) => sync(gameId),
+    add(gameId: number, inp: SessionInput) {
+      const s: SessionInfo = { id: 0, installId: null, installName: null, startedAt: "", endedAt: null, durationS: 0, status: "ok", manual: true, editedAt: null, error: null };
+      apply(s, inp);
+      add(gameId, s);
+      return sync(gameId);
+    },
+    update(id: unknown, inp: SessionInput) {
+      const s = byId(id);
+      apply(s, inp);
+      if (s.status === "failed") [s.status, s.error] = ["ok", null];
+      s.editedAt = new Date().toISOString();
+      return sync(gameOf.get(s.id)!);
+    },
+    remove(id: unknown) { const s = byId(id); all.splice(all.indexOf(s), 1); return sync(gameOf.get(s.id)!); },
+  };
+}
+
 /** An invented friend's public list (Phase 9): most of my demo VNs with other scores, plus a few I don't have. */
 function demoFriend(games: GameDetail[]): StatsData {
   const mine = demoStats(games);
@@ -290,9 +375,23 @@ function demoFriend(games: GameDetail[]): StatsData {
   };
 }
 
+/** `&set=key:value,…` from the URL. */
+function presetSettings(): Record<string, string> {
+  return Object.fromEntries(
+    (new URLSearchParams(location.search).get("set") ?? "")
+      .split(",")
+      .filter(Boolean)
+      .map((kv) => kv.split(":") as [string, string]),
+  );
+}
+
+/** Settings saved during this page load (the mock keeps them in memory). */
+const savedSettings: Record<string, string> = {};
+
 export function installMockBackend() {
   const games = build();
   const routes = mockRoutes(games);
+  const sessionsMock = mockSessions(games);
   const friends = [
     { id: 1, userId: "u90002", username: "lantern-reader", addedAt: iso(30), fetchedAt: iso(2), fetchError: null as string | null, entries: 0, scored: 0, releases: 0 },
     { id: 2, userId: "u90003", username: "night-owl", addedAt: iso(10), fetchedAt: iso(9), fetchError: "Can't reach VNDB: timed out", entries: 0, scored: 0, releases: 0 },
@@ -312,6 +411,27 @@ export function installMockBackend() {
         return { friend: friends.find((f) => f.id === a.id), error: null };
       case "friend_add":
         throw "Adding friends needs the desktop app (this is the browser mock).";
+      case "tray_status":
+      case "tray_apply": {
+        // `&set=tray_enabled:true` shows it on; `&notray` pretends the tray library is missing.
+        const on = ({ ...presetSettings(), ...savedSettings }).tray_enabled === "true";
+        const missing = new URLSearchParams(location.search).has("notray");
+        return {
+          active: on && !missing,
+          error: missing && (on || cmd === "tray_apply") ? "The system tray library isn't installed. Install it with: sudo dnf install libayatana-appindicator-gtk3" : null,
+          minimizeUnsupported: true,
+        };
+      }
+      case "toggle_fullscreen":
+        return true;
+      case "list_sessions":
+        return sessionsMock.list(a.gameId as number);
+      case "add_manual_session":
+        return sessionsMock.add(a.gameId as number, a.session as SessionInput);
+      case "update_session":
+        return sessionsMock.update(a.id, a.session as SessionInput);
+      case "delete_session":
+        return sessionsMock.remove(a.id);
       case "list_routes":
         return routes.list(a.gameId as number);
       case "add_routes":
@@ -347,13 +467,11 @@ export function installMockBackend() {
       case "get_game":
         return games.find((g) => g.id === a.id);
       case "get_settings":
-        // `&set=key:value,key:value` presets settings for screenshots.
-        return Object.fromEntries(
-          (new URLSearchParams(location.search).get("set") ?? "")
-            .split(",")
-            .filter(Boolean)
-            .map((kv) => kv.split(":") as [string, string]),
-        );
+        // `&set=key:value,key:value` presets settings for screenshots; saved ones win.
+        return { ...presetSettings(), ...savedSettings };
+      case "set_setting":
+        savedSettings[a.key as string] = a.value as string;
+        return null;
       case "app_info":
         // `&os=windows`: the Windows UI (Phase 6).
         return {

@@ -36,34 +36,38 @@ type S<'a> = State<'a, AppState>;
 
 // ── Library ──────────────────────────────────────────────────────────────────
 
-#[tauri::command]
+// Commands that touch the database are `#[tauri::command(async)]`: Tauri runs plain sync
+// commands on the main thread, where waiting for the database (held by a long import or
+// restore) freezes the window ("Not responding" on Windows). Never add a sync DB command.
+
+#[tauri::command(async)]
 pub fn list_games(state: S, query: ListQuery) -> AppResult<Vec<GameSummary>> {
     state.db.with(|c| games::list(c, &query))
 }
 
-#[tauri::command]
+#[tauri::command(async)]
 pub fn list_tags(state: S, max_spoiler: i64, include_sexual: bool, hide_blacklisted: bool) -> AppResult<Vec<games::LibraryTag>> {
     state.db.with(|c| games::library_tags(c, max_spoiler, include_sexual, hide_blacklisted))
 }
 
 /// The Blacklist label's name and how many games carry it ("N blacklisted games hidden").
-#[tauri::command]
+#[tauri::command(async)]
 pub fn blacklist_info(state: S) -> AppResult<games::BlacklistInfo> {
     state.db.with(|c| games::blacklist_info(c))
 }
 
-#[tauri::command]
+#[tauri::command(async)]
 pub fn list_labels(state: S) -> AppResult<Vec<String>> {
     state.db.with(|c| labels::list(c))
 }
 
-#[tauri::command]
+#[tauri::command(async)]
 pub fn get_game(state: S, id: i64) -> AppResult<GameDetail> {
     state.db.with(|c| games::detail(c, id))
 }
 
 /// Creates a game named after the exe's folder, with that exe as its first install.
-#[tauri::command]
+#[tauri::command(async)]
 pub fn add_game_from_exe(state: S, exe_path: String) -> AppResult<i64> {
     let title = installs::default_name(Path::new(&exe_path));
     state.db.with(|c| {
@@ -75,12 +79,12 @@ pub fn add_game_from_exe(state: S, exe_path: String) -> AppResult<i64> {
     })
 }
 
-#[tauri::command]
+#[tauri::command(async)]
 pub fn update_game(state: S, id: i64, update: GameUpdate) -> AppResult<()> {
     state.db.with(|c| games::update(c, id, &update))
 }
 
-#[tauri::command]
+#[tauri::command(async)]
 pub fn delete_game(state: S, id: i64) -> AppResult<()> {
     if state.db.with(|c| crate::db::sessions::running_for_game(c, id))?.is_some() {
         return Err(AppError::msg("This game is running. Close it before removing it."));
@@ -88,35 +92,35 @@ pub fn delete_game(state: S, id: i64) -> AppResult<()> {
     state.db.with(|c| games::delete(c, id))
 }
 
-#[tauri::command]
+#[tauri::command(async)]
 pub fn set_game_labels(state: S, id: i64, labels: Vec<String>) -> AppResult<()> {
     state.db.with(|c| labels::set_for_game(c, id, &labels))
 }
 
 // ── Installs ─────────────────────────────────────────────────────────────────
 
-#[tauri::command]
+#[tauri::command(async)]
 pub fn add_install(state: S, game_id: i64, install: NewInstall) -> AppResult<i64> {
     state.db.with(|c| installs::add(c, game_id, &install))
 }
 
-#[tauri::command]
+#[tauri::command(async)]
 pub fn update_install(state: S, id: i64, update: InstallUpdate) -> AppResult<()> {
     let prefixes = state.prefixes_dir();
     state.db.with(|c| installs::update(c, id, &update, &prefixes))
 }
 
-#[tauri::command]
+#[tauri::command(async)]
 pub fn archive_install(state: S, id: i64) -> AppResult<()> {
     state.db.with(|c| installs::archive(c, id))
 }
 
-#[tauri::command]
+#[tauri::command(async)]
 pub fn set_default_install(state: S, game_id: i64, install_id: Option<i64>) -> AppResult<()> {
     state.db.with(|c| installs::set_default(c, game_id, install_id))
 }
 
-#[tauri::command]
+#[tauri::command(async)]
 pub fn pick_install(state: S, game_id: i64, install_id: i64) -> AppResult<()> {
     state.db.with(|c| installs::record_pick(c, game_id, install_id))
 }
@@ -135,7 +139,7 @@ pub async fn scan_folder(state: S<'_>, path: String) -> AppResult<Vec<ScanCandid
 /// Imports the chosen scan results. Items with a `game_id` become installs of that
 /// game; the rest create new games, where items sharing a title (ignoring case)
 /// become installs of one new game. Returns the number of installs added.
-#[tauri::command]
+#[tauri::command(async)]
 pub fn import_scan(state: S, items: Vec<ScanImport>) -> AppResult<usize> {
     state.db.with(|c| import_scan_in(c, &items))
 }
@@ -193,12 +197,12 @@ mod tests {
 
 // ── Settings & app info ──────────────────────────────────────────────────────
 
-#[tauri::command]
+#[tauri::command(async)]
 pub fn get_settings(state: S) -> AppResult<BTreeMap<String, String>> {
     state.db.with(|c| settings::all(c))
 }
 
-#[tauri::command]
+#[tauri::command(async)]
 pub fn set_setting(state: S, key: String, value: String) -> AppResult<()> {
     state.db.with(|c| settings::set(c, &key, &value))
 }
@@ -227,7 +231,7 @@ pub fn app_ready(window: tauri::WebviewWindow) -> AppResult<()> {
     Ok(())
 }
 
-#[tauri::command]
+#[tauri::command(async)]
 pub fn app_info(state: S) -> AppResult<AppInfo> {
     Ok(AppInfo {
         data_dir: state.data_dir.to_string_lossy().into_owned(),
@@ -241,22 +245,32 @@ pub fn app_info(state: S) -> AppResult<AppInfo> {
 
 // ── Backups ──────────────────────────────────────────────────────────────────
 
-#[tauri::command]
+#[tauri::command(async)]
 pub fn list_backups(state: S) -> AppResult<Vec<BackupInfo>> {
     backup::list(&state.db.backups_dir)
 }
 
-#[tauri::command]
+#[tauri::command(async)]
 pub fn backup_now(state: S) -> AppResult<String> {
     let p = state.db.backup_now()?;
     Ok(p.file_name().map(|n| n.to_string_lossy().into_owned()).unwrap_or_default())
 }
 
+/// Holds the database for seconds (backup, copy, migration), so it runs off the main thread.
 #[tauri::command]
-pub fn restore_backup(state: S, file_name: String) -> AppResult<()> {
-    state.db.restore(&file_name)?;
-    // A backup copied over from the other system needs the same fixes as an import.
-    state.db.with(|c| crate::migrate::adapt_for_this_os(c, cfg!(windows)))?;
+pub async fn restore_backup(app: tauri::AppHandle, file_name: String) -> AppResult<()> {
+    blocking(app.clone(), move |st| {
+        eprintln!("[choumai] restore: start ({file_name})");
+        let t = std::time::Instant::now();
+        st.db.restore(&file_name)?;
+        // A backup copied over from the other system needs the same fixes as an import.
+        st.db.with(|c| crate::migrate::adapt_for_this_os(c, cfg!(windows)))?;
+        crate::migrate::repair_images(&st.db, &st.images_dir(), "restore");
+        eprintln!("[choumai] restore: done ({} ms)", t.elapsed().as_millis());
+        Ok(())
+    })
+    .await?;
+    crate::vndb_commands::start_image_job(app, "restore");
     Ok(())
 }
 
@@ -266,26 +280,27 @@ pub fn restore_backup(state: S, file_name: String) -> AppResult<()> {
 /// downloads the images again (a backup holds only the database). The frontend reloads.
 #[tauri::command]
 pub async fn import_backup_file(app: tauri::AppHandle, path: String) -> AppResult<crate::migrate::BackupImport> {
-    let result = blocking(app.clone(), move |st| crate::migrate::import_backup_file(&st.db, std::path::Path::new(&path))).await?;
-    if let Err(e) = crate::vndb_commands::vndb_retry_images(app) {
-        eprintln!("[choumai] can't start the image download after the import: {e}");
-    }
+    let result = blocking(app.clone(), move |st| {
+        crate::migrate::import_backup_file(&st.db, std::path::Path::new(&path), &st.images_dir())
+    })
+    .await?;
+    crate::vndb_commands::start_image_job(app, "import backup");
     Ok(result)
 }
 
 /// Active installs whose launcher isn't found on this computer.
-#[tauri::command]
+#[tauri::command(async)]
 pub fn installs_missing(state: S) -> AppResult<Vec<installs::RemapRow>> {
     state.db.with(|c| installs::missing(c))
 }
 
-#[tauri::command]
+#[tauri::command(async)]
 pub fn installs_remap_preview(state: S, rules: Vec<installs::RemapRule>) -> AppResult<Vec<installs::RemapRow>> {
     state.db.with(|c| installs::remap_preview(c, &rules))
 }
 
 /// Moves the missing installs the rules find. Returns how many moved.
-#[tauri::command]
+#[tauri::command(async)]
 pub fn installs_remap_apply(state: S, rules: Vec<installs::RemapRule>) -> AppResult<usize> {
     state.db.with(|c| {
         let tx = c.transaction()?;
@@ -324,12 +339,13 @@ pub async fn import_library(app: tauri::AppHandle, path: String, prefixes: bool)
     .await
 }
 
-#[tauri::command]
+#[tauri::command(async)]
 pub fn import_dismiss(state: S) -> AppResult<()> {
     crate::import::dismiss(&state.db)
 }
 
-async fn blocking<T: Send + 'static>(
+/// Runs `f` on the blocking thread pool: for work that holds the database (or disk) for long.
+pub(crate) async fn blocking<T: Send + 'static>(
     app: tauri::AppHandle,
     f: impl FnOnce(&AppState) -> AppResult<T> + Send + 'static,
 ) -> AppResult<T> {
@@ -338,27 +354,27 @@ async fn blocking<T: Send + 'static>(
         .map_err(|e| AppError::msg(format!("Background task failed: {e}")))?
 }
 
-#[tauri::command]
+#[tauri::command(async)]
 pub fn delete_backup(state: S, file_name: String) -> AppResult<()> {
     backup::delete(&state.db.backups_dir, &file_name)
 }
 
 // ── Dev ──────────────────────────────────────────────────────────────────────
 
-#[tauri::command]
+#[tauri::command(async)]
 pub fn dev_seed(state: S, games: Vec<SeedGame>) -> AppResult<usize> {
     let prefixes = state.prefixes_dir();
     state.db.with(|c| seed::seed(c, &games, &prefixes))
 }
 
 /// Dev only: how many library games are demo entries.
-#[tauri::command]
+#[tauri::command(async)]
 pub fn dev_demo_count(state: S, games: Vec<SeedGame>) -> AppResult<usize> {
     state.db.with(|c| Ok(seed::find_demo(c, &games)?.len()))
 }
 
 /// Dev only: removes the demo entries (installs and sessions included).
-#[tauri::command]
+#[tauri::command(async)]
 pub fn dev_remove_demo(state: S, games: Vec<SeedGame>) -> AppResult<usize> {
     if !cfg!(debug_assertions) {
         return Err(AppError::msg("Demo data is only available in development builds"));
@@ -367,7 +383,7 @@ pub fn dev_remove_demo(state: S, games: Vec<SeedGame>) -> AppResult<usize> {
 }
 
 /// My score and start/finish dates (3b; written back to VNDB in 3c).
-#[tauri::command]
+#[tauri::command(async)]
 pub fn set_game_list_fields(state: State<AppState>, id: i64, fields: crate::db::games::ListFields) -> AppResult<()> {
     state.db.with(|c| crate::db::games::set_list_fields(c, id, &fields))
 }
@@ -376,48 +392,88 @@ pub fn set_game_list_fields(state: State<AppState>, id: i64, fields: crate::db::
 
 use crate::db::routes::{self, NewRoute, Route, RouteSuggestion};
 
-#[tauri::command]
+#[tauri::command(async)]
 pub fn list_routes(state: S, game_id: i64) -> AppResult<Vec<Route>> {
     state.db.with(|c| routes::list(c, game_id))
 }
 
-#[tauri::command]
+#[tauri::command(async)]
 pub fn add_routes(state: S, game_id: i64, routes: Vec<NewRoute>) -> AppResult<Vec<Route>> {
     state.db.with(|c| routes::add(c, game_id, &routes))
 }
 
-#[tauri::command]
+#[tauri::command(async)]
 pub fn rename_route(state: S, id: i64, name: String) -> AppResult<Vec<Route>> {
     state.db.with(|c| routes::rename(c, id, &name))
 }
 
-#[tauri::command]
+#[tauri::command(async)]
 pub fn set_route_done(state: S, id: i64, done: bool) -> AppResult<Vec<Route>> {
     state.db.with(|c| routes::set_done(c, id, done))
 }
 
-#[tauri::command]
+#[tauri::command(async)]
 pub fn reorder_routes(state: S, game_id: i64, ids: Vec<i64>) -> AppResult<Vec<Route>> {
     state.db.with(|c| routes::reorder(c, game_id, &ids))
 }
 
-#[tauri::command]
+#[tauri::command(async)]
 pub fn delete_route(state: S, id: i64) -> AppResult<Vec<Route>> {
     state.db.with(|c| routes::delete(c, id))
 }
 
-#[tauri::command]
+#[tauri::command(async)]
 pub fn route_suggestions(state: S, game_id: i64, max_spoiler: i64) -> AppResult<Vec<RouteSuggestion>> {
     state.db.with(|c| routes::suggestions(c, game_id, max_spoiler))
 }
 
-#[tauri::command]
+// ── 0.3.0: manual playtime, editing and deleting sessions ───────────────────
+// Every change returns the game's sessions, newest first.
+
+use crate::db::sessions::{self, SessionInfo, SessionInput};
+
+#[tauri::command(async)]
+pub fn list_sessions(state: S, game_id: i64) -> AppResult<Vec<SessionInfo>> {
+    state.db.with(|c| sessions::list_for_game(c, game_id))
+}
+
+#[tauri::command(async)]
+pub fn add_manual_session(app: tauri::AppHandle, state: S, game_id: i64, session: SessionInput) -> AppResult<Vec<SessionInfo>> {
+    let list = state.db.with(|c| {
+        sessions::add_manual(c, game_id, &session, chrono::Utc::now())?;
+        sessions::list_for_game(c, game_id)
+    })?;
+    crate::tray::refresh(&app);
+    Ok(list)
+}
+
+#[tauri::command(async)]
+pub fn update_session(app: tauri::AppHandle, state: S, id: i64, session: SessionInput) -> AppResult<Vec<SessionInfo>> {
+    let list = state.db.with(|c| {
+        let game = sessions::update(c, id, &session, chrono::Utc::now())?;
+        sessions::list_for_game(c, game)
+    })?;
+    crate::tray::refresh(&app);
+    Ok(list)
+}
+
+#[tauri::command(async)]
+pub fn delete_session(app: tauri::AppHandle, state: S, id: i64) -> AppResult<Vec<SessionInfo>> {
+    let list = state.db.with(|c| {
+        let game = sessions::delete(c, id)?;
+        sessions::list_for_game(c, game)
+    })?;
+    crate::tray::refresh(&app);
+    Ok(list)
+}
+
+#[tauri::command(async)]
 pub fn continue_playing(state: S, limit: i64, hide_blacklisted: bool) -> AppResult<Vec<games::RecentGame>> {
     state.db.with(|c| games::recent(c, limit, hide_blacklisted))
 }
 
 /// My Stats (Phase 8): the library's raw facts; the statistics are computed in the frontend.
-#[tauri::command]
+#[tauri::command(async)]
 pub fn stats_data(state: S) -> AppResult<crate::db::stats::StatsData> {
     state.db.with(|c| crate::db::stats::data(c))
 }

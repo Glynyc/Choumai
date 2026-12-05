@@ -255,7 +255,7 @@ pub fn list_protons() -> Vec<ProtonOption> {
 }
 
 /// The install's Wine prefix folder (created if missing), e.g. for "Open folder".
-#[tauri::command]
+#[tauri::command(async)]
 pub fn prefix_dir(state: State<AppState>, install_id: i64) -> AppResult<String> {
     let install = state.db.with(|c| installs::get(c, install_id))?;
     if install.runner == "native" {
@@ -268,7 +268,7 @@ pub fn prefix_dir(state: State<AppState>, install_id: i64) -> AppResult<String> 
 
 /// Starts winecfg or winetricks for the install's prefix and runner. Not a play
 /// session: it isn't tracked. Output goes to `<data>/logs/prefix-tools.log`.
-#[tauri::command]
+#[tauri::command(async)]
 pub fn run_prefix_tool(state: State<AppState>, install_id: i64, tool: String) -> AppResult<()> {
     let install = state.db.with(|c| installs::get(c, install_id))?;
     let prefix = runners::prefix_for(&install, &state.data_dir.join("prefixes"));

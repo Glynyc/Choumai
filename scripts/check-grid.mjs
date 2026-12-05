@@ -68,6 +68,12 @@ Object.assign(env, {
   // Only a hash, so the inner script can prove it isn't on the desktop bus without being able to reach it.
   CHOUMAI_GRID_HOST_BUS: createHash("sha256").update(process.env.DBUS_SESSION_BUS_ADDRESS ?? "").digest("hex"),
   KDE_DEBUG: "1", // no KCrash/DrKonqi
+  // No accessibility bus in the throwaway session: without these, GTK/WebKit and Qt try
+  // org.a11y.Bus and log "Permission denied" warnings. Nothing here needs a screen reader.
+  NO_AT_BRIDGE: "1",
+  GTK_A11Y: "none",
+  QT_ACCESSIBILITY: "0",
+  QT_LINUX_ACCESSIBILITY_ALWAYS_ON: "0",
 });
 
 /** PIDs of our UID whose environment carries this run's marker. */

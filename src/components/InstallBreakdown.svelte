@@ -3,7 +3,16 @@
   import type { Install } from "../lib/types";
   import Icon from "./Icon.svelte";
 
-  let { installs, defaultId }: { installs: Install[]; defaultId: number | null } = $props();
+  let {
+    installs,
+    defaultId,
+    unassigned = { playtimeS: 0, playCount: 0 },
+  }: {
+    installs: Install[];
+    defaultId: number | null;
+    /** Manual playtime without an install ("No install" row, shown when there is some). */
+    unassigned?: { playtimeS: number; playCount: number };
+  } = $props();
   let open = $state(false);
 </script>
 
@@ -28,6 +37,13 @@
           </span>
         </li>
       {/each}
+      {#if unassigned.playCount > 0}
+        <li class="archived">
+          <span class="name">No install <span class="tag muted">Manual</span></span>
+          <span class="time">{formatPlaytime(unassigned.playtimeS)}</span>
+          <span class="sub">{unassigned.playCount} {unassigned.playCount === 1 ? "session" : "sessions"} entered by hand</span>
+        </li>
+      {/if}
     </ul>
   {/if}
 </div>

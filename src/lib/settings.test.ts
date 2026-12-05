@@ -25,8 +25,9 @@ function written(): Set<string> {
   };
   union(read("src/lib/stores/library.svelte.ts"), "savePref");
   union(read("src/lib/stores/vndb.svelte.ts"), "save");
-  for (const f of ["src/components/VndbAccount.svelte"]) {
+  for (const f of ["src/components/VndbAccount.svelte", "src/components/WindowSettings.svelte"]) {
     for (const m of read(f).matchAll(/setSetting\("([a-z_]+)"/g)) keys.add(m[1]);
+    for (const m of read(f).matchAll(/save\("([a-z_]+)"/g)) keys.add(m[1]);
   }
   return keys;
 }
@@ -35,4 +36,5 @@ test("every settings key the frontend saves is allowed by the backend", () => {
   const ok = allowed();
   assert.deepEqual([...written()].filter((k) => !ok.has(k)).sort(), []);
   assert.ok(ok.has("continue_collapsed"));
+  for (const k of ["start_maximized", "tray_enabled", "tray_close", "tray_minimize"]) assert.ok(written().has(k), k);
 });

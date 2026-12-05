@@ -123,7 +123,7 @@ pub async fn vndb_match(app: AppHandle, game_id: i64, vn_id: String, title: Stri
 }
 
 /// Unlinks a game from VNDB (the cache stays; installs keep their release links).
-#[tauri::command]
+#[tauri::command(async)]
 pub fn vndb_unmatch(state: S, game_id: i64) -> AppResult<()> {
     state.db.with(|c| {
         c.execute("UPDATE games SET vndb_id = NULL, local_modified_at = ?2 WHERE id = ?1", rusqlite::params![game_id, crate::util::now()])?;
@@ -347,7 +347,7 @@ fn writeback_enabled(state: &AppState) -> AppResult<bool> {
 
 /// Turns saved local edits into the exact VNDB requests, for the confirmation dialog.
 /// Empty when write-back is off or there's nothing to send. Sends nothing.
-#[tauri::command]
+#[tauri::command(async)]
 pub fn vndb_write_plan(state: S, changes: Vec<writeback::Change>) -> AppResult<writeback::Plan> {
     if !writeback_enabled(&state)? {
         return Ok(writeback::Plan { writes: vec![], not_sent: vec![] });
@@ -398,19 +398,19 @@ pub fn vndb_write_cancel(state: S, ids: Vec<String>) {
     state.vndb.writes.drop_ids(&ids);
 }
 
-#[tauri::command]
+#[tauri::command(async)]
 pub fn vndb_outbox(state: S) -> AppResult<Vec<writeback::OutboxItem>> {
     state.db.with(|c| writeback::outbox(c))
 }
 
 /// Plans an outbox entry again; it's only sent after a new confirmation.
-#[tauri::command]
+#[tauri::command(async)]
 pub fn vndb_outbox_retry(state: S, id: i64) -> AppResult<writeback::PlannedWrite> {
     let w = state.db.with(|c| writeback::plan_retry(c, id))?;
     Ok(state.vndb.writes.register(vec![w]).remove(0))
 }
 
-#[tauri::command]
+#[tauri::command(async)]
 pub fn vndb_outbox_discard(state: S, id: i64) -> AppResult<()> {
     state.db.with(|c| writeback::discard(c, id))
 }
@@ -419,7 +419,7 @@ pub fn vndb_outbox_discard(state: S, id: i64) -> AppResult<()> {
 
 /// Refreshes the given games (or every matched game) in the background.
 /// Progress arrives as `vndb-progress` events; the last one has stage "done", "cancelled" or "error".
-#[tauri::command]
+#[tauri::command(async)]
 pub fn vndb_refresh(app: AppHandle, game_ids: Option<Vec<i64>>) -> AppResult<usize> {
     let state = app.state::<AppState>();
     let vn_ids: Vec<String> = state.db.with(|c| {
@@ -436,15 +436,26 @@ pub fn vndb_refresh(app: AppHandle, game_ids: Option<Vec<i64>>) -> AppResult<usi
 }
 
 /// Re-downloads cached images that are missing or failed (e.g. after a network problem).
+/// Repairing walks every image file, so it runs off the main thread.
 #[tauri::command]
-pub fn vndb_retry_images(app: AppHandle) -> AppResult<()> {
-    let state = app.state::<AppState>();
-    images::repair_paths(&state.db, &state.images_dir())?;
-    state.db.with(|c| {
-        c.execute("UPDATE vndb_images SET download_error = NULL WHERE local_path IS NULL", [])?;
-        Ok(())
-    })?;
+pub async fn vndb_retry_images(app: AppHandle) -> AppResult<()> {
+    crate::commands::blocking(app.clone(), |st| {
+        images::repair_paths(&st.db, &st.images_dir())?;
+        st.db.with(|c| {
+            c.execute("UPDATE vndb_images SET download_error = NULL WHERE local_path IS NULL", [])?;
+            Ok(())
+        })
+    })
+    .await?;
     start_job(app, Job::Images)
+}
+
+/// Starts downloading missing images after the library was replaced (`what`: for the log).
+/// A running VNDB job is left alone; its images are fetched by the next refresh or Retry.
+pub fn start_image_job(app: AppHandle, what: &str) {
+    if let Err(e) = start_job(app, Job::Images) {
+        eprintln!("[choumai] {what}: image download not started: {e}");
+    }
 }
 
 #[tauri::command]
@@ -567,7 +578,7 @@ pub struct ReleasesData {
     pub releases: Vec<ReleaseInfo>,
 }
 
-#[tauri::command]
+#[tauri::command(async)]
 pub fn get_releases(state: S, game_id: i64) -> AppResult<ReleasesData> {
     let vn = vn_of(&state, game_id)?;
     state.db.with(|c| {
@@ -586,7 +597,7 @@ pub fn get_releases(state: S, game_id: i64) -> AppResult<ReleasesData> {
     })
 }
 
-#[tauri::command]
+#[tauri::command(async)]
 pub fn get_characters(state: S, game_id: i64) -> AppResult<Vec<CharacterInfo>> {
     match vn_of(&state, game_id)? {
         Some(v) => state.db.with(|c| vndb_read::characters_for_vn(c, &v)),
@@ -594,12 +605,12 @@ pub fn get_characters(state: S, game_id: i64) -> AppResult<Vec<CharacterInfo>> {
     }
 }
 
-#[tauri::command]
+#[tauri::command(async)]
 pub fn set_ownership(state: S, release_id: String, ownership: Ownership) -> AppResult<()> {
     state.db.with(|c| ownership::set(c, &release_id, &ownership))
 }
 
-#[tauri::command]
+#[tauri::command(async)]
 pub fn add_release_install(state: S, game_id: i64, release_id: String, exe_path: String) -> AppResult<i64> {
     state.db.with(|c| {
         let tx = c.transaction()?;
@@ -609,12 +620,12 @@ pub fn add_release_install(state: S, game_id: i64, release_id: String, exe_path:
     })
 }
 
-#[tauri::command]
+#[tauri::command(async)]
 pub fn link_install(state: S, install_id: i64, release_id: Option<String>) -> AppResult<()> {
     state.db.with(|c| ownership::link_install(c, install_id, release_id.as_deref()))
 }
 
-#[tauri::command]
+#[tauri::command(async)]
 pub fn set_patch_applied(state: S, game_id: i64, release_id: String, install_ids: Vec<i64>) -> AppResult<()> {
     state.db.with(|c| {
         let tx = c.transaction()?;
@@ -695,13 +706,13 @@ pub async fn friend_refresh(app: AppHandle, id: i64) -> AppResult<FriendFetch> {
     Ok(FriendFetch { friend: state.db.with(|c| friends_db::get(c, id))?, error })
 }
 
-#[tauri::command]
+#[tauri::command(async)]
 pub fn friend_remove(state: S, id: i64) -> AppResult<()> {
     state.db.with(|c| friends_db::remove(c, id))
 }
 
 /// A friend's list in the My Stats shape (computed in the frontend like mine).
-#[tauri::command]
+#[tauri::command(async)]
 pub fn friend_stats_data(state: S, id: i64) -> AppResult<crate::db::stats::StatsData> {
     state.db.with(|c| friends_db::stats_data(c, id))
 }

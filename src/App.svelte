@@ -1,5 +1,6 @@
 <script lang="ts">
   import { onMount } from "svelte";
+  import { listen } from "@tauri-apps/api/event";
   import { openUrl } from "@tauri-apps/plugin-opener";
   import ContinuePlaying from "./components/ContinuePlaying.svelte";
   import CoverGrid from "./components/CoverGrid.svelte";
@@ -27,6 +28,9 @@
   let importOffer = $state<LibraryImportSource | null>(null);
 
   onMount(async () => {
+    // The tray's Continue playing (0.3.0): a game without an install opens here; launch errors toast.
+    listen<number>("tray-open-game", (e) => library.open(e.payload)).catch(() => {});
+    listen<string>("tray-toast", (e) => ui.toast(e.payload, "error")).catch(() => {});
     await Promise.all([library.loadPrefs(), vndb.init(), sessions.init()]);
     ready = true;
     api.importOffer().then((o) => (importOffer = o)).catch(() => {});

@@ -8,6 +8,7 @@ import {
   breakdown,
   calendar,
   completion,
+  manualByGame,
   favoriteStaff,
   monthGrid,
   overview,
@@ -113,6 +114,24 @@ test("playtime per month fills gaps up to now; top played", () => {
   assert.deepEqual(topPlayed(data, 2).map((g) => g.id), [3, 1]);
 });
 
+test("manual sessions count everywhere and are reported apart (0.3.0)", () => {
+  const withManual: StatsData = {
+    ...data,
+    sessions: [...data.sessions, { gameId: 3, start: "2025-03-09T10:00:00Z", durationS: 2 * H, manual: true }],
+  };
+  assert.equal(overview(withManual).manualPlaytimeS, 2 * H);
+  assert.equal(overview(data).manualPlaytimeS, 0);
+  assert.deepEqual(manualByGame(withManual), new Map([[3, 2 * H]]));
+  const march = playtimeByMonth(withManual).at(-1)!;
+  assert.deepEqual([march.month, march.seconds / H, march.manualSeconds / H], ["2025-03", 6, 2]);
+  assert.deepEqual(calendar(withManual).get("2025-03-09")?.played, [
+    { gameId: 1, seconds: 2 * H, manualSeconds: 0 },
+    { gameId: 3, seconds: 2 * H, manualSeconds: 2 * H },
+  ]);
+  // A manual day keeps the streak going like a tracked one.
+  assert.equal(streaks(withManual, "2025-03-10").current, streaks(data, "2025-03-10").current);
+});
+
 test("collection breakdowns count owned releases, developers count games", () => {
   assert.deepEqual(breakdown(data, "store").map((b) => [b.label, b.count]), [["Demo Store", 1], ["Not set", 1]], "readable names; Deleted isn't owned");
   assert.deepEqual(breakdown(data, "language").map((b) => [b.label, b.count, b.gameIds]), [["en", 2, [1, 3]], ["ja", 1, [3]]]);
@@ -124,7 +143,7 @@ test("calendar days, month grid and streaks", () => {
   const cal = calendar(data);
   assert.deepEqual(cal.get("2025-01-01")?.started, [1]);
   assert.deepEqual(cal.get("2025-01-21")?.finished, [1]);
-  assert.deepEqual(cal.get("2025-03-09")?.played, [{ gameId: 1, seconds: 2 * H }]);
+  assert.deepEqual(cal.get("2025-03-09")?.played, [{ gameId: 1, seconds: 2 * H, manualSeconds: 0 }]);
   const grid = monthGrid(2025, 3); // March 2025 starts on a Saturday
   assert.deepEqual(grid[0], [null, null, null, null, null, "2025-03-01", "2025-03-02"]);
   assert.equal(grid.flat().filter(Boolean).length, 31);

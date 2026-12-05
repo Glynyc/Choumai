@@ -8,11 +8,16 @@ mod paths;
 mod net;
 mod scan;
 pub mod secrets;
+mod tray;
 mod util;
+mod window;
 mod vndb;
 mod vndb_commands;
 
 use tauri::Manager;
+// Only release builds register it (see `run`).
+#[cfg(debug_assertions)]
+use tauri_plugin_single_instance as _;
 use tauri_plugin_dialog::{DialogExt, MessageDialogKind};
 
 /// The main window stays hidden until the frontend has painted (`app_ready`), at most this long.
@@ -40,6 +45,35 @@ fn main_window(app: &tauri::App, data_dir: &std::path::Path) -> tauri::Result<()
     #[cfg(not(all(windows, debug_assertions)))]
     let _ = data_dir;
     let window = builder.build()?;
+    // 0.3.0: last size/position (or Start maximized), applied while the window is still hidden.
+    window::restore(&window);
+    let events = window.clone();
+    window.on_window_event(move |e| match e {
+        tauri::WindowEvent::CloseRequested { api, .. } => {
+            window::save_now(&events);
+            if tray::hides_on_close(events.app_handle()) {
+                api.prevent_close();
+                tray::hide_main(events.app_handle());
+            }
+        }
+        tauri::WindowEvent::Resized(_) => {
+            if events.is_minimized().unwrap_or(false) {
+                if tray::hides_on_minimize(events.app_handle()) {
+                    tray::hide_main(events.app_handle());
+                }
+            } else {
+                window::schedule_save(&events);
+            }
+        }
+        tauri::WindowEvent::Moved(_) => window::schedule_save(&events),
+        // Minimizing may come without a resize (GTK); it always takes the focus away.
+        tauri::WindowEvent::Focused(false)
+            if events.is_minimized().unwrap_or(false) && tray::hides_on_minimize(events.app_handle()) =>
+        {
+            tray::hide_main(events.app_handle());
+        }
+        _ => {}
+    });
     std::thread::spawn(move || {
         std::thread::sleep(SHOW_FALLBACK);
         if !window.is_visible().unwrap_or(true) {
@@ -53,7 +87,13 @@ fn main_window(app: &tauri::App, data_dir: &std::path::Path) -> tauri::Result<()
 
 #[cfg_attr(mobile, tauri::mobile_entry_point)]
 pub fn run() {
-    tauri::Builder::default()
+    let builder = tauri::Builder::default();
+    // Starting Choumai again shows the running one (it may be hidden in the tray). Release builds
+    // only: dev and release share the app identifier, and `tauri dev` must start beside the
+    // installed app. Must be the first plugin.
+    #[cfg(not(debug_assertions))]
+    let builder = builder.plugin(tauri_plugin_single_instance::init(|app, _args, _cwd| tray::show_main(app)));
+    builder
         .plugin(tauri_plugin_dialog::init())
         .plugin(tauri_plugin_opener::init())
         .setup(|app| {
@@ -79,10 +119,14 @@ pub fn run() {
                     let data_dir = state.data_dir.clone();
                     app.manage(state);
                     app.manage(launch::Launcher::default());
+                    app.manage(tray::Tray::default());
+                    app.manage(window::Saver::default());
                     launch::start_tracking(app.handle());
                     // The window is created here, after the state exists (`"create": false` in
                     // tauri.conf.json), so the page's first commands always find it.
                     main_window(app, &data_dir)?;
+                    tray::listen(app.handle());
+                    tray::apply(app.handle());
                 }
                 Err(e) => {
                     // Don't start with a broken or half-migrated library: tell the user and quit.
@@ -156,6 +200,13 @@ pub fn run() {
             commands::dev_remove_demo,
             commands::stats_data,
             commands::blacklist_info,
+            window::toggle_fullscreen,
+            tray::tray_status,
+            tray::tray_apply,
+            commands::list_sessions,
+            commands::add_manual_session,
+            commands::update_session,
+            commands::delete_session,
             commands::list_routes,
             commands::add_routes,
             commands::rename_route,

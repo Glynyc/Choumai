@@ -20,12 +20,14 @@ Choumai is a [Tauri 2](https://tauri.app) app: a Rust backend (database, VNDB cl
 src/
   lib/            api.ts (commands), types.ts, stores/, and pure, tested logic:
                   stats.ts (My Stats), compare.ts (Friends), releases.ts, routes.ts, blur.ts,
-                  vndbid.ts, confirm.ts, chartColors.ts
+                  vndbid.ts, confirm.ts, chartColors.ts, sessionForm.ts
   components/     the UI (library grid/list, detail modal and its tabs, settings, stats, friends,
                   dialogs, charts/)
   dev/            the browser mock backend (`?mock`) and the modal layout check
 src-tauri/src/
-  lib.rs          app setup and command registration
+  lib.rs          app setup and command registration, window events
+  window.rs       window size/position between launches, Start maximized, F11
+  tray.rs         the optional system tray (Open, Continue playing, Quit; close to tray)
   paths.rs        where data lives
   commands.rs     library, installs, settings, backups, import
   vndb_commands.rs VNDB account, sync, refresh jobs, friends
@@ -51,11 +53,11 @@ App data (database, images, backups, Wine prefixes, logs) is in:
 
 ### Database model
 
-A **game** is one VN: one VNDB entry, or a local entry not matched to VNDB. Launch settings and play sessions belong to **installs**.
+A **game** is one VN: one VNDB entry, or a local entry not matched to VNDB. Launch settings belong to **installs**. Play sessions belong to the game and usually to an install.
 
 - `games`: title, VNDB ID (unique, optional), notes, my score (×10 like VNDB), start/finish dates, default and last-used install, sync timestamps.
 - `installs`: per game; executable, working dir, arguments, runner (`native|wine|umu`), prefix, Proton version, Japanese locale, environment, wrapper command, platform, linked release. Removing an install archives it, and its playtime still counts.
-- `sessions`: per install; start, heartbeat, end, duration, status (`running|ok|recovered|failed`), log file.
+- `sessions`: per game, with the install it ran (optional); start, heartbeat, end, duration, status (`running|ok|recovered|failed`), log file. Manual sessions (played elsewhere, entered in the Sessions dialog) are marked `manual`, and edited ones carry `edited_at`.
 - `labels` + `game_labels`, optionally linked to VNDB labels.
 - `release_ownership`: my data about a release (list status, store, URL, DRM, notes). `install_patches`: patch releases applied to an install.
 - `routes`: per-game route checklists (local only).
@@ -83,6 +85,9 @@ Migrations live in `src-tauri/src/db/sql/`. Before any pending migration the dat
 2. Choumai starts itself as `choumai --session-host` with the launch spec. The host calls `setsid` (the game survives closing Choumai) and becomes the child subreaper. It starts the game with `VNL_SESSION=<marker>` and its output going to the session log, then reaps every descendant.
 3. A tracker scans `/proc` every 2 s. Session members are processes carrying the marker plus everything under the host. Wine infrastructure (`wineserver`, `services.exe`, …) and helpers (editors, browsers, `xdg-open`) don't count. The session ends when the last member was seen. Sessions under 10 s, or with no member ever seen, are `failed` and don't count as playtime.
 4. On startup, `running` sessions reattach if their processes are alive; otherwise they're closed as `recovered`.
+5. Tracking doesn't depend on the window: with the tray enabled, closing the window only hides it, and the tracker thread keeps running. Quitting Choumai leaves games running; they reattach on the next start.
+
+**Manual sessions** (Sessions dialog in the launch panel): playtime entered by hand (date, start time, duration, optional install) is stored as an `ok` session marked `manual`, and counts everywhere tracked time does. Sessions can be edited (stamped `edited_at`) or deleted, except while running.
 
 **Runners** (`launch/runners.rs`): `native` (ELF or `#!` scripts), `wine` (`wine <exe>` with `WINEPREFIX`), `umu` (`umu-run` with `WINEPREFIX`, `GAMEID`, `PROTONPATH`). The environment is layered in this order: desktop session, then runner, then Japanese locale, then the install's own variables, then the marker. While Wine/Proton is still preparing a prefix, the session waits, and the session start moves to the game's first appearance.
 
@@ -111,4 +116,4 @@ Migrations live in `src-tauri/src/db/sql/`. Before any pending migration the dat
 
 ## Release builds
 
-`npm run release` builds the RPM and AppImage on Linux, or the NSIS installer and MSI on Windows, with `--remap-path-prefix`, so no build-machine path ends up in the binary, and then checks the binary for leftovers. The AppImage is built in an Ubuntu 22.04 Podman container (`scripts/appimage.mjs`) and must not need a glibc newer than 2.35 (`scripts/glibc-check.mjs` reads every bundled ELF file's version requirements). The desktop entry template is `src-tauri/linux/choumai.desktop`. Its `StartupWMClass` matches the Wayland app id (`choumai`), so the task manager shows the right icon.
+`npm run release` builds the RPM and AppImage on Linux, or the NSIS installer on Windows (it also builds an MSI, which isn't published), with `--remap-path-prefix`, so no build-machine path ends up in the binary, and then checks the binary for leftovers. The AppImage is built in an Ubuntu 22.04 Podman container (`scripts/appimage.mjs`) and must not need a glibc newer than 2.35 (`scripts/glibc-check.mjs` reads every bundled ELF file's version requirements). The desktop entry template is `src-tauri/linux/choumai.desktop`. Its `StartupWMClass` matches the Wayland app id (`choumai`), so the task manager shows the right icon.

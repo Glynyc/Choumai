@@ -17,6 +17,14 @@ if (import.meta.env.DEV) {
   );
 }
 
+// F11 toggles fullscreen (0.3.0), in dev and release builds.
+window.addEventListener("keydown", (e) => {
+  if (e.key === "F11" && !e.ctrlKey && !e.altKey && !e.metaKey) {
+    e.preventDefault();
+    import("@tauri-apps/api/core").then(({ invoke }) => invoke("toggle_fullscreen")).catch(() => {});
+  }
+});
+
 async function start() {
   // Dev only: `?mock` swaps the Rust backend for demo data so the UI runs in a
   // plain browser (see src/dev/mock-backend.ts). Stripped from production builds.
