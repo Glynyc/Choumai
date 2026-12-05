@@ -4,6 +4,7 @@ pub mod command;
 pub mod compat;
 pub mod desktop_env;
 pub mod host;
+pub mod host_state;
 #[cfg(windows)]
 pub mod host_windows;
 pub mod runners;
@@ -54,6 +55,11 @@ fn logs_dir(state: &AppState) -> PathBuf {
     state.data_dir.join("logs")
 }
 
+/// The session hosts' state files (`host_state.rs`).
+fn states_dir(state: &AppState) -> PathBuf {
+    state.data_dir.join(host_state::DIR)
+}
+
 fn prune_logs(dir: &Path) {
     let Ok(rd) = std::fs::read_dir(dir) else { return };
     let mut logs: Vec<(std::time::SystemTime, PathBuf)> = rd
@@ -76,6 +82,8 @@ pub struct RunningInfo {
     pub started_at: String,
     /// Launched, but the game hasn't appeared yet (Wine/Proton preparing).
     pub waiting: bool,
+    /// Playtime counted so far (sleep left out), for the UI's "Running · …".
+    pub played_s: i64,
 }
 
 #[tauri::command(async)]
@@ -110,6 +118,9 @@ pub fn launch_install(app: AppHandle, install_id: i64) -> AppResult<RunningInfo>
         Ok(id)
     })?;
     let log = logs.join(format!("session-{session_id}.log"));
+    let states = states_dir(&state);
+    // Without the folder the host just can't record; the launch goes on.
+    let state_file = std::fs::create_dir_all(&states).ok().map(|_| host_state::path(&states, session_id));
     let prefixes = state.data_dir.join("prefixes");
     let find = |n: &str| crate::util::find_tool(n);
     let locale_emulator = if cfg!(windows) && install.japanese_locale {
@@ -128,6 +139,7 @@ pub fn launch_install(app: AppHandle, install_id: i64) -> AppResult<RunningInfo>
         }
         // The session's variables first, so the install's own env can override them.
         spec.env.splice(0..0, desktop);
+        spec.state = state_file.clone();
         spawn_host(&spec)
     });
     let host = match spawned {
@@ -145,23 +157,14 @@ pub fn launch_install(app: AppHandle, install_id: i64) -> AppResult<RunningInfo>
     prune_logs(&logs);
 
     let a = Active {
-        session_id,
-        game_id: install.game_id,
-        install_id,
-        marker,
-        host: Some(host),
-        started: now,
-        last_alive: now,
-        last_beat: now,
-        real_seen: false,
         waiting: true,
-        empty_ticks: 0,
-        exit_code: None,
         log: Some(log),
+        state_file,
+        ..Active::new(session_id, install.game_id, install_id, marker, Some(host), now)
     };
     let _ = app.emit(SESSION_EVENT, a.event("running", "running", 0, None));
     launcher.active.lock().unwrap().push(a);
-    Ok(RunningInfo { session_id, game_id: install.game_id, install_id, started_at, waiting: true })
+    Ok(RunningInfo { session_id, game_id: install.game_id, install_id, started_at, waiting: true, played_s: 0 })
 }
 
 /// Starts the session host. The host itself does *not* carry the session marker
@@ -210,6 +213,7 @@ pub fn running_sessions(launcher: State<Launcher>) -> Vec<RunningInfo> {
             install_id: a.install_id,
             started_at: a.started.to_rfc3339_opts(chrono::SecondsFormat::Secs, true),
             waiting: a.waiting,
+            played_s: a.clock.played_s(),
         })
         .collect()
 }
@@ -320,13 +324,19 @@ pub fn start_tracking(app: &AppHandle) {
         .map(|rows| rows.into_iter().filter_map(|r| r.marker).collect())
         .unwrap_or_default();
     let marker_refs: Vec<&str> = markers.iter().map(String::as_str).collect();
-    match tracker::recover(&state.db, &tracker::scan(&marker_refs), Utc::now()) {
+    let states = states_dir(&state);
+    match tracker::recover_with(&state.db, &tracker::scan(&marker_refs), Utc::now(), Some(&states)) {
         Ok((reattached, closed)) => {
+            let running: Vec<i64> = reattached.iter().map(|a| a.session_id).collect();
+            let n = host_state::sweep(&states, &running);
+            if n > 0 {
+                eprintln!("[choumai] removed {n} old session state file(s)");
+            }
             if !reattached.is_empty() {
                 eprintln!("[choumai] reattached {} running session(s)", reattached.len());
             }
             if !closed.is_empty() {
-                eprintln!("[choumai] closed {} interrupted session(s) as recovered", closed.len());
+                eprintln!("[choumai] closed {} session(s) that ended while Choumai was closed", closed.len());
             }
             launcher.active.lock().unwrap().extend(reattached);
         }

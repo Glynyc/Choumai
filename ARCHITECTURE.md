@@ -84,8 +84,10 @@ Migrations live in `src-tauri/src/db/sql/`. Before any pending migration the dat
 1. A `running` session row is created with a fresh marker.
 2. Choumai starts itself as `choumai --session-host` with the launch spec. The host calls `setsid` (the game survives closing Choumai) and becomes the child subreaper. It starts the game with `VNL_SESSION=<marker>` and its output going to the session log, then reaps every descendant.
 3. A tracker scans `/proc` every 2 s. Session members are processes carrying the marker plus everything under the host. Wine infrastructure (`wineserver`, `services.exe`, …) and helpers (editors, browsers, `xdg-open`) don't count. The session ends when the last member was seen. Sessions under 10 s, or with no member ever seen, are `failed` and don't count as playtime.
-4. On startup, `running` sessions reattach if their processes are alive; otherwise they're closed as `recovered`.
-5. Tracking doesn't depend on the window: with the tray enabled, closing the window only hides it, and the tracker thread keeps running. Quitting Choumai leaves games running; they reattach on the next start.
+4. The host also watches the game with the same rules and writes what it saw (first and last sighting, playtime, whether it ended, exit code) to `<data>/sessions/<id>.json` (`launch/host_state.rs`). It never touches the database.
+5. Playtime is the sum of the gaps between sightings; a gap over 60 s (a suspended computer, a clock jump) doesn't count.
+6. On startup, `running` sessions reattach if their processes are alive. Otherwise they're closed from the host's state file (`ok` at the game's real end), or, without one, at their last heartbeat as `recovered`.
+7. Tracking doesn't depend on the window: with the tray enabled, closing the window only hides it, and the tracker thread keeps running. Quitting Choumai leaves games running; they reattach on the next start.
 
 **Manual sessions** (Sessions dialog in the launch panel): playtime entered by hand (date, start time, duration, optional install) is stored as an `ok` session marked `manual`, and counts everywhere tracked time does. Sessions can be edited (stamped `edited_at`) or deleted, except while running.
 

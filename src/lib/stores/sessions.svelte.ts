@@ -2,6 +2,7 @@
 import { listen } from "@tauri-apps/api/event";
 import { api, errorText } from "../api";
 import type { RunningInfo, SessionEvent } from "../types";
+import { runningElapsed } from "../elapsed";
 import { library } from "./library.svelte";
 import { ui } from "./ui.svelte";
 
@@ -17,13 +18,15 @@ class Sessions {
   stopping = $state<Record<number, number>>({});
   /** Bumped when a session ends, so open views reload playtime. */
   version = $state(0);
+  /** By session id: when its `playedS` was received (ms), for `elapsed`. */
+  #received: Record<number, number> = {};
   /** Ticks every second while something runs, for elapsed-time displays. */
   now = $state(Date.now());
   #timer: ReturnType<typeof setInterval> | undefined;
 
   async init() {
     try {
-      for (const r of await api.runningSessions()) this.running[r.gameId] = r;
+      for (const r of await api.runningSessions()) this.#set(r);
       this.#syncTimer();
       await listen<SessionEvent>("session-changed", (e) => this.#onEvent(e.payload));
     } catch {
@@ -42,15 +45,17 @@ class Sessions {
 
   #onEvent(e: SessionEvent) {
     if (e.state === "running") {
-      this.running[e.gameId] = {
+      this.#set({
         sessionId: e.sessionId,
         gameId: e.gameId,
         installId: e.installId,
         startedAt: e.startedAt,
         waiting: e.waiting,
-      };
+        playedS: e.playedS,
+      });
     } else {
       delete this.running[e.gameId];
+      delete this.#received[e.sessionId];
       delete this.stopping[e.sessionId];
       if (e.status === "failed" && e.message) {
         this.failures[e.gameId] = e.message;
@@ -62,20 +67,25 @@ class Sessions {
     this.#syncTimer();
   }
 
+  #set(r: RunningInfo) {
+    this.#received[r.sessionId] = Date.now();
+    this.running[r.gameId] = r;
+  }
+
   forGame(gameId: number): RunningInfo | null {
     return this.running[gameId] ?? null;
   }
 
-  /** Seconds since the game's session started. */
+  /** Playtime of the running session so far (sleep left out; see `runningElapsed`). */
   elapsed(r: RunningInfo): number {
-    return Math.max(0, Math.floor((this.now - Date.parse(r.startedAt)) / 1000));
+    return runningElapsed(r.playedS ?? 0, this.#received[r.sessionId] ?? this.now, this.now);
   }
 
   async launch(gameId: number, installId: number) {
     delete this.failures[gameId];
     try {
       const r = await api.launchInstall(installId);
-      this.running[r.gameId] = r;
+      this.#set(r);
       this.#syncTimer();
     } catch (e) {
       this.failures[gameId] = errorText(e);

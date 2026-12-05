@@ -29,6 +29,16 @@ pub const BUCKET_PER_SEC: f64 = 0.6;
 
 tokio::task_local! {
     static FAIL_FAST: bool;
+    /// The Cancel flag of the background job this request belongs to (see [`cancellable`]).
+    static CANCEL: Arc<AtomicBool>;
+}
+
+/// Runs `f` as part of a cancellable job: its requests stop with [`AppError::Cancelled`] once
+/// `flag` is set. Requests made anywhere else (search, friends, the import preview,
+/// write-back) never see a job's flag, so pressing Cancel on a refresh can't break them or
+/// drop confirmed writes (0.3.1: the flag used to live on the shared client and stayed set).
+pub async fn cancellable<F: Future>(flag: Arc<AtomicBool>, f: F) -> F::Output {
+    CANCEL.scope(flag, f).await
 }
 
 /// Runs `f` so that a request that can't reach VNDB (network error, timeout) isn't retried
@@ -151,8 +161,6 @@ impl Transport for Http {
 pub struct Client<T: Transport> {
     transport: T,
     bucket: Mutex<TokenBucket>,
-    /// Set by the running job's Cancel button; checked before every request.
-    pub cancel: Arc<AtomicBool>,
 }
 
 impl<T: Transport> Client<T> {
@@ -160,12 +168,12 @@ impl<T: Transport> Client<T> {
         Self {
             transport,
             bucket: Mutex::new(TokenBucket::new(BUCKET_CAPACITY, BUCKET_PER_SEC, Instant::now())),
-            cancel: Arc::new(AtomicBool::new(false)),
         }
     }
 
+    /// Only requests inside [`cancellable`] can be cancelled, and only by their own job's flag.
     fn check_cancel(&self) -> AppResult<()> {
-        if self.cancel.load(Ordering::Relaxed) {
+        if CANCEL.try_with(|f| f.load(Ordering::Relaxed)).unwrap_or(false) {
             Err(AppError::Cancelled)
         } else {
             Ok(())
@@ -390,8 +398,32 @@ pub mod tests {
     #[tokio::test(start_paused = true)]
     async fn cancel_stops_before_the_next_request() {
         let c = Client::new(Fake::new(vec![]));
-        c.cancel.store(true, Ordering::Relaxed);
-        assert!(matches!(c.post("/vn", &json!({})).await, Err(AppError::Cancelled)));
+        let flag = Arc::new(AtomicBool::new(true));
+        assert!(matches!(cancellable(flag, c.post("/vn", &json!({}))).await, Err(AppError::Cancelled)));
         assert!(c.transport.requests.lock().unwrap().is_empty());
+    }
+
+    /// Review item 2 (0.3.1): a cancelled job's flag never reaches requests outside it.
+    #[tokio::test(start_paused = true)]
+    async fn cancel_is_scoped_to_its_job() {
+        let c = Client::new(Fake::new(vec![Fake::ok(json!({ "n": 1 })), Fake::ok(json!({ "n": 2 })), Fake::ok(json!({ "n": 3 }))]));
+        let flag = Arc::new(AtomicBool::new(false));
+
+        // A job is running and gets cancelled while a search runs beside it.
+        let (job_body, search_body) = (json!({ "job": true }), json!({ "search": true }));
+        let job = cancellable(flag.clone(), async {
+            flag.store(true, Ordering::Relaxed);
+            c.post("/vn", &job_body).await
+        });
+        let (job, search) = tokio::join!(job, c.post("/vn", &search_body));
+        assert!(matches!(job, Err(AppError::Cancelled)), "the job stops");
+        assert_eq!(search.unwrap()["n"], 1, "a request outside the job isn't cancelled");
+
+        // After the job, nothing is cancelled any more (the flag stays set, but no one reads it).
+        assert!(flag.load(Ordering::Relaxed));
+        assert_eq!(c.post("/vn", &json!({})).await.unwrap()["n"], 2);
+        // The next job has a fresh flag.
+        assert_eq!(cancellable(Arc::new(AtomicBool::new(false)), c.post("/vn", &json!({}))).await.unwrap()["n"], 3);
+        assert_eq!(c.transport.requests.lock().unwrap().len(), 3, "the cancelled job sent nothing");
     }
 }

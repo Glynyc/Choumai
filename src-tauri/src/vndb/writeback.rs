@@ -232,11 +232,17 @@ pub struct SendResult {
     pub outbox_id: Option<i64>,
 }
 
-/// After a successful write, the local entry matches VNDB.
+/// After a successful write. A release's list status is the only synced field of its row,
+/// and the write covered it, so the release is in sync now.
+///
+/// A `/ulist` write is deliberately **not** marked: it only carries the fields it changed,
+/// while notes, a cleared date (`not_sent`) or unticked pending changes may still differ.
+/// Stamping the game synced made those look "unchanged in Choumai", so the next import
+/// offered VNDB's value as a plain update (0.3.1 fix). Unstamped, fields the write sent
+/// match on both sides and don't show; anything else that differs shows as a conflict;
+/// the next import stamps the game.
 fn mark_synced(c: &Connection, path: &str, now: &str) -> AppResult<()> {
-    if let Some(vn) = path.strip_prefix("/ulist/") {
-        c.execute("UPDATE games SET vndb_synced_at = ?2 WHERE vndb_id = ?1", params![vn, now])?;
-    } else if let Some(rid) = path.strip_prefix("/rlist/") {
+    if let Some(rid) = path.strip_prefix("/rlist/") {
         c.execute("UPDATE release_ownership SET vndb_synced_at = ?2 WHERE release_id = ?1", params![rid, now])?;
     }
     Ok(())
@@ -280,7 +286,9 @@ pub async fn send<T: Transport>(
                 })?;
                 out.push(SendResult { id: w.id, ok: true, error: None, outbox_id: None });
             }
-            Err(AppError::Cancelled) => return Err(AppError::Cancelled),
+            // Any failure, a cancellation included, keeps the write in the outbox and the batch
+            // goes on: a confirmed write is never silently dropped. (Write-back doesn't run
+            // inside a cancellable job; this is defence in depth.)
             Err(e) => {
                 let msg = e.to_string();
                 let oid = db.with(|c| record_failure(c, &w, &msg, now))?;
@@ -438,9 +446,10 @@ mod tests {
     }
 
     #[tokio::test(start_paused = true)]
-    async fn failed_writes_go_to_the_outbox_and_successes_mark_synced() {
+    async fn failed_writes_go_to_the_outbox_and_successes_mark_releases_synced() {
         let db = Db::open_in_memory();
         let g = db.with(|c| Ok(setup(c))).unwrap();
+        db.with(|c| Ok(c.execute("UPDATE games SET vndb_synced_at = '2025-01-01T00:00:00Z' WHERE id = ?1", [g])?)).unwrap();
         let token = Token::parse("abcd-efghi-jklmn-opqr-stuvw-xyz12-3456").unwrap();
         let writes = db.with(|c| plan(c, &[Change::Vote { game_id: g, vote: Some(90) }, Change::Release { release_id: "r5".into(), status: Some(1) }])).unwrap().writes;
         let client = Client::new(Fake::new(vec![
@@ -452,22 +461,124 @@ mod tests {
         assert_eq!(client.transport_authed(), [true, true], "writes are authenticated");
         let reqs = client.transport_requests();
         assert_eq!((reqs[0].0.as_str(), &reqs[0].1), ("/ulist/v17", &json!({ "vote": 90 })));
+        // A ulist write leaves the game's sync stamp alone (other fields may still differ).
         let synced: Option<String> = db.with(|c| Ok(c.query_row("SELECT vndb_synced_at FROM games WHERE id = ?1", [g], |r| r.get(0))?)).unwrap();
-        assert_eq!(synced.as_deref(), Some("2025-07-01T00:00:00Z"));
+        assert_eq!(synced.as_deref(), Some("2025-01-01T00:00:00Z"));
 
         let ob = db.with(|c| outbox(c)).unwrap();
         assert_eq!(ob.len(), 1);
         assert_eq!((ob[0].path.as_str(), &ob[0].body), ("/rlist/r5", &json!({ "status": 1 })));
         assert!(ob[0].last_error.as_deref().unwrap().contains("Invalid release"));
 
-        // Retry plans it again (to confirm again); success removes it from the outbox.
+        // Retry plans it again (to confirm again); success removes it from the outbox and
+        // marks the release synced.
+        db.with(|c| Ok(c.execute("INSERT INTO release_ownership (release_id, status, local_modified_at) VALUES ('r5', 1, 'x')", [])?))
+            .unwrap();
         let retry = db.with(|c| plan_retry(c, ob[0].id)).unwrap();
         assert_eq!(retry.outbox_id, Some(ob[0].id));
         let client = Client::new(Fake::new(vec![Response { status: 204, retry_after: None, body: String::new() }]));
         let res = send(&client, &db, &token, vec![retry], "2025-07-02T00:00:00Z").await.unwrap();
         assert!(res[0].ok);
         assert!(db.with(|c| outbox(c)).unwrap().is_empty());
+        let rsynced: Option<String> =
+            db.with(|c| Ok(c.query_row("SELECT vndb_synced_at FROM release_ownership WHERE release_id = 'r5'", [], |r| r.get(0))?)).unwrap();
+        assert_eq!(rsynced.as_deref(), Some("2025-07-02T00:00:00Z"));
         db.with(|c| discard(c, 999)).unwrap();
+    }
+
+    /// Review item 2 (0.3.1): even if a send ran inside a cancelled job, every confirmed
+    /// write ends up in the outbox (nothing sent, nothing dropped).
+    #[tokio::test(start_paused = true)]
+    async fn a_cancelled_send_keeps_every_write_in_the_outbox() {
+        let db = Db::open_in_memory();
+        let g = db.with(|c| Ok(setup(c))).unwrap();
+        let token = Token::parse("abcd-efghi-jklmn-opqr-stuvw-xyz12-3456").unwrap();
+        let writes = db.with(|c| plan(c, &[Change::Vote { game_id: g, vote: Some(90) }, Change::Release { release_id: "r5".into(), status: Some(2) }])).unwrap().writes;
+        let client = Client::new(Fake::new(vec![]));
+        let flag = std::sync::Arc::new(std::sync::atomic::AtomicBool::new(true));
+        let res = crate::vndb::client::cancellable(flag, send(&client, &db, &token, writes, "2025-07-01T00:00:00Z")).await.unwrap();
+        assert_eq!(res.len(), 2);
+        assert!(res.iter().all(|r| !r.ok && r.outbox_id.is_some()));
+        assert!(client.transport_requests().is_empty(), "nothing was sent");
+        let paths: Vec<String> = db.with(|c| outbox(c)).unwrap().into_iter().map(|o| o.path).collect();
+        assert_eq!(paths, ["/ulist/v17", "/rlist/r5"]);
+    }
+
+    /// Review item 1 (0.3.1): a game synced by an import, then score + notes edited locally,
+    /// then only the score written back. The next import must not offer VNDB's (empty) notes
+    /// as a plain update: they show as a conflict, and the score (now equal) doesn't show.
+    #[tokio::test(start_paused = true)]
+    async fn writeback_then_import_keeps_unsent_notes() {
+        let db = Db::open_in_memory();
+        let g = db.with(|c| Ok(setup(c))).unwrap();
+        db.with(|c| {
+            c.execute(
+                "UPDATE games SET vote = 70, notes = '', local_modified_at = '2025-01-01T00:00:00Z', vndb_synced_at = '2025-01-01T00:00:00Z' WHERE id = ?1",
+                [g],
+            )?;
+            games::set_list_fields(c, g, &games::ListFields { vote: Some(90), started: None, finished: None })?;
+            games::update(c, g, &games::GameUpdate { title: "Lanterns".into(), original_title: None, notes: "Route order: A, then B".into() })?;
+            Ok(())
+        })
+        .unwrap();
+        let token = Token::parse("abcd-efghi-jklmn-opqr-stuvw-xyz12-3456").unwrap();
+        let writes = db.with(|c| plan(c, &[Change::Vote { game_id: g, vote: Some(90) }])).unwrap().writes;
+        let client = Client::new(Fake::new(vec![Response { status: 204, retry_after: None, body: String::new() }]));
+        let res = send(&client, &db, &token, writes, &crate::util::now()).await.unwrap();
+        assert!(res[0].ok);
+
+        // VNDB now: the new score, no notes, modified by our PATCH (after the local edits).
+        let entry = crate::vndb::sync::Entry {
+            vn_id: "v17".into(),
+            title: "Lanterns".into(),
+            vote: Some(90),
+            lastmod: chrono::Utc::now().timestamp() + 60,
+            ..Default::default()
+        };
+        let list = crate::vndb::sync::RemoteList { user: None, labels: vec![], entries: vec![entry] };
+        let p = db.with(|c| crate::vndb::sync::preview(c, &list)).unwrap();
+        assert!(p.matched.is_empty(), "nothing is taken from VNDB without asking: {:?}", p.matched);
+        assert_eq!(p.conflicts.len(), 1);
+        let keys: Vec<(&str, bool)> = p.conflicts[0].changes.iter().map(|ch| (ch.key.as_str(), ch.conflict)).collect();
+        assert_eq!(keys, [("notes", true)], "only the unsent notes differ, as a conflict");
+    }
+
+    /// The same for a cleared date, which VNDB's API can't clear (`not_sent`): sending the
+    /// score must not let the next import put the old date back without asking.
+    #[tokio::test(start_paused = true)]
+    async fn writeback_then_import_keeps_a_cleared_date() {
+        let db = Db::open_in_memory();
+        let g = db.with(|c| Ok(setup(c))).unwrap();
+        db.with(|c| {
+            c.execute(
+                "UPDATE games SET vote = 70, started = '2024-05-01', local_modified_at = '2025-01-01T00:00:00Z', vndb_synced_at = '2025-01-01T00:00:00Z' WHERE id = ?1",
+                [g],
+            )?;
+            games::set_list_fields(c, g, &games::ListFields { vote: Some(90), started: None, finished: None })?;
+            Ok(())
+        })
+        .unwrap();
+        let plan = db
+            .with(|c| plan(c, &[Change::Vote { game_id: g, vote: Some(90) }, Change::Started { game_id: g, date: None }]))
+            .unwrap();
+        assert_eq!(plan.not_sent.len(), 1, "the cleared date can't be sent");
+        let token = Token::parse("abcd-efghi-jklmn-opqr-stuvw-xyz12-3456").unwrap();
+        let client = Client::new(Fake::new(vec![Response { status: 204, retry_after: None, body: String::new() }]));
+        assert!(send(&client, &db, &token, plan.writes, &crate::util::now()).await.unwrap()[0].ok);
+
+        let entry = crate::vndb::sync::Entry {
+            vn_id: "v17".into(),
+            title: "Lanterns".into(),
+            vote: Some(90),
+            started: Some("2024-05-01".into()),
+            lastmod: chrono::Utc::now().timestamp() + 60,
+            ..Default::default()
+        };
+        let list = crate::vndb::sync::RemoteList { user: None, labels: vec![], entries: vec![entry] };
+        let p = db.with(|c| crate::vndb::sync::preview(c, &list)).unwrap();
+        assert!(p.matched.is_empty(), "the old date isn't taken back without asking: {:?}", p.matched);
+        let keys: Vec<(&str, bool)> = p.conflicts[0].changes.iter().map(|ch| (ch.key.as_str(), ch.conflict)).collect();
+        assert_eq!(keys, [("started", true)]);
     }
 
     /// VNDB refuses `null` for `started`/`finished` (400 "Invalid 'started' member") but

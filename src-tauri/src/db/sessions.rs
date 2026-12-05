@@ -20,6 +20,8 @@ pub struct RunningSession {
     pub marker: Option<String>,
     pub started_at: String,
     pub last_heartbeat: String,
+    /// Playtime counted up to the last heartbeat.
+    pub duration_s: i64,
 }
 
 pub fn start(c: &Connection, install_id: i64, marker: &str, log_path: Option<&str>, now: &str) -> AppResult<i64> {
@@ -73,7 +75,7 @@ pub fn finish(
 
 pub fn running(c: &Connection) -> AppResult<Vec<RunningSession>> {
     let mut stmt = c.prepare(
-        "SELECT s.id, s.install_id, s.game_id, s.marker, s.started_at, s.last_heartbeat
+        "SELECT s.id, s.install_id, s.game_id, s.marker, s.started_at, s.last_heartbeat, s.duration_s
          FROM sessions s WHERE s.status = 'running' AND s.install_id IS NOT NULL ORDER BY s.id",
     )?;
     let rows = stmt.query_map([], |r| {
@@ -84,6 +86,7 @@ pub fn running(c: &Connection) -> AppResult<Vec<RunningSession>> {
             marker: r.get(3)?,
             started_at: r.get(4)?,
             last_heartbeat: r.get(5)?,
+            duration_s: r.get(6)?,
         })
     })?;
     Ok(rows.collect::<Result<_, _>>()?)
@@ -97,14 +100,6 @@ pub fn running_for_game(c: &Connection, game_id: i64) -> AppResult<Option<i64>> 
         |r| r.get(0),
     )
     .optional()?)
-}
-
-/// Seconds between two RFC 3339 timestamps (0 if unparsable or negative).
-pub fn seconds_between(start: &str, end: &str) -> i64 {
-    match (chrono::DateTime::parse_from_rfc3339(start), chrono::DateTime::parse_from_rfc3339(end)) {
-        (Ok(a), Ok(b)) => (b - a).num_seconds().max(0),
-        _ => 0,
-    }
 }
 
 /// A session as the Sessions dialog lists it.

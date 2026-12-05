@@ -6,7 +6,9 @@
 //! (`setsid`), so closing the app or its terminal doesn't kill the game. When
 //! the last descendant exits it exits too, with the game's exit code.
 //!
-//! The main app decides when the *session* ends by scanning /proc (see tracker.rs).
+//! The main app decides when the *session* ends by scanning /proc (see tracker.rs). The
+//! host also watches the game with the same rules and records it in a state file
+//! (`host_state.rs`), so a session that ends while Choumai is closed gets its real end.
 
 #[cfg(target_os = "linux")]
 use std::fs::OpenOptions;
@@ -69,6 +71,14 @@ pub fn run() -> i32 {
     let game_pid = child.id() as libc::pid_t;
     std::mem::forget(child); // reaped below with waitpid(-1)
 
+    // Watch the game for the app (it may be closed). Our own PID finds children that
+    // cleared their environment; the thread only reads /proc, it never spawns or reaps.
+    let marker = spec.env.iter().rev().find(|(k, _)| k == super::MARKER_ENV).map(|(_, v)| v.clone()).unwrap_or_default();
+    let watcher = spec.state.clone().filter(|_| !marker.is_empty()).and_then(|path| {
+        let stop = std::sync::Arc::new(std::sync::atomic::AtomicBool::new(false));
+        super::host_state::spawn_watcher(path, marker, Some(std::process::id()), stop.clone()).ok().map(|h| (h, stop))
+    });
+
     // Reap every descendant (we're the subreaper) until none are left.
     let mut code = 0;
     loop {
@@ -90,6 +100,9 @@ pub fn run() -> i32 {
                 0
             };
         }
+    }
+    if let Some(path) = &spec.state {
+        super::host_state::finish_watcher(path, watcher, code);
     }
     code
 }

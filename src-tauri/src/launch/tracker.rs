@@ -18,6 +18,45 @@ pub const TICK_SECS: u64 = 2;
 pub const HEARTBEAT_SECS: i64 = 30;
 /// Shorter sessions are `failed`: the game crashed on start, or it was a mis-click.
 pub const MIN_SESSION_SECS: i64 = 10;
+/// The longest gap between two sightings of the game that still counts as play. Sightings
+/// come every [`TICK_SECS`]; a longer gap means the computer was asleep (or the clock jumped),
+/// and that time isn't playtime. 60 s, not less, so a tracker held up for a moment (e.g. by
+/// a long import holding the database) doesn't lose time.
+pub const MAX_GAP_SECS: i64 = 60;
+
+/// Playtime as the sum of the gaps between sightings of the game (0.3.1). Wall-clock
+/// differences (`now - started`) counted a suspended laptop's night, or a clock jump after
+/// booting another OS, as play; here a gap over [`MAX_GAP_SECS`] (or a negative one, after
+/// the clock was set back) adds nothing. `last_alive` is still the last sighting, so a
+/// session keeps ending "when the game was last seen".
+#[derive(Debug, Clone, Copy, PartialEq)]
+pub struct PlayClock {
+    played_ms: i64,
+    pub last_alive: DateTime<Utc>,
+}
+
+impl PlayClock {
+    /// A clock that already holds `played_s` (e.g. from the session row), last sighting `at`.
+    pub fn new(at: DateTime<Utc>, played_s: i64) -> Self {
+        Self { played_ms: played_s.max(0) * 1000, last_alive: at }
+    }
+
+    /// The game was seen at `now`. Returns false when the gap since the last sighting was
+    /// too long (or negative) to count.
+    pub fn seen(&mut self, now: DateTime<Utc>) -> bool {
+        let gap = (now - self.last_alive).num_milliseconds();
+        let counted = (0..=MAX_GAP_SECS * 1000).contains(&gap);
+        if counted {
+            self.played_ms += gap;
+        }
+        self.last_alive = now;
+        counted
+    }
+
+    pub fn played_s(&self) -> i64 {
+        self.played_ms / 1000
+    }
+}
 
 /// Processes that keep running without being "the game".
 /// While only these run, Wine/Proton is still preparing (or tidying up).
@@ -140,8 +179,8 @@ pub fn wine_image_names(procs: &[Proc], pids: &[u32]) -> Vec<String> {
 }
 
 /// Status and counted duration of an ended session.
-pub fn outcome(started: DateTime<Utc>, last_alive: DateTime<Utc>, real_seen: bool) -> (&'static str, i64) {
-    let secs = if real_seen { (last_alive - started).num_seconds().max(0) } else { 0 };
+pub fn outcome(real_seen: bool, played_s: i64) -> (&'static str, i64) {
+    let secs = if real_seen { played_s.max(0) } else { 0 };
     if real_seen && secs >= MIN_SESSION_SECS {
         ("ok", secs)
     } else {
@@ -157,7 +196,8 @@ pub struct Active {
     /// The session host we spawned (None after reattaching on startup).
     pub host: Option<Child>,
     pub started: DateTime<Utc>,
-    pub last_alive: DateTime<Utc>,
+    /// Playtime so far and the last sighting of the game.
+    pub clock: PlayClock,
     pub last_beat: DateTime<Utc>,
     pub real_seen: bool,
     /// Launched, but only Wine/umu infrastructure is running so far (a prefix being
@@ -166,6 +206,8 @@ pub struct Active {
     pub empty_ticks: u32,
     pub exit_code: Option<i32>,
     pub log: Option<PathBuf>,
+    /// The session host's state file (`host_state.rs`), deleted when the session is closed.
+    pub state_file: Option<PathBuf>,
 }
 
 #[derive(Debug, Clone, Serialize)]
@@ -184,6 +226,8 @@ pub struct SessionEvent {
     pub waiting: bool,
     /// Shown to the user when a session failed.
     pub message: Option<String>,
+    /// Playtime counted so far (sleep left out): the UI's "Running · …" shows this.
+    pub played_s: i64,
 }
 
 fn fmt(t: DateTime<Utc>) -> String {
@@ -191,6 +235,26 @@ fn fmt(t: DateTime<Utc>) -> String {
 }
 
 impl Active {
+    /// A freshly launched (or, with `played_s`, reattached) session.
+    pub fn new(session_id: i64, game_id: i64, install_id: i64, marker: String, host: Option<Child>, started: DateTime<Utc>) -> Self {
+        Active {
+            session_id,
+            game_id,
+            install_id,
+            marker,
+            host,
+            started,
+            clock: PlayClock::new(started, 0),
+            last_beat: started,
+            real_seen: false,
+            waiting: false,
+            empty_ticks: 0,
+            exit_code: None,
+            log: None,
+            state_file: None,
+        }
+    }
+
     pub fn event(&self, state: &'static str, status: &'static str, duration_s: i64, message: Option<String>) -> SessionEvent {
         SessionEvent {
             session_id: self.session_id,
@@ -202,6 +266,7 @@ impl Active {
             duration_s,
             waiting: self.waiting,
             message,
+            played_s: self.clock.played_s(),
         }
     }
 
@@ -243,17 +308,20 @@ pub fn tick(db: &Db, active: &mut Vec<Active>, procs: &[Proc], now: DateTime<Utc
                 // The game appeared after a wait: count from now, not from the click.
                 a.started = now;
                 a.last_beat = now;
+                a.clock = PlayClock::new(now, 0);
                 db.with(|c| sessions::restart(c, a.session_id, &fmt(now)))?;
             }
+            let counted = a.clock.seen(now);
             let was_waiting = std::mem::replace(&mut a.waiting, false);
-            if was_waiting {
+            if was_waiting || !counted {
+                // The game appeared, or the computer slept: the UI's elapsed time follows `played_s`.
                 ended.push(a.event("running", "running", 0, None));
             }
             a.real_seen = true;
-            a.last_alive = now;
             a.empty_ticks = 0;
-            if (now - a.last_beat).num_seconds() >= HEARTBEAT_SECS {
-                db.with(|c| sessions::heartbeat(c, a.session_id, &fmt(now), (now - a.started).num_seconds()))?;
+            // Also after a skipped gap, so the row never keeps a stale heartbeat across a sleep.
+            if (now - a.last_beat).num_seconds() >= HEARTBEAT_SECS || !counted {
+                db.with(|c| sessions::heartbeat(c, a.session_id, &fmt(now), a.clock.played_s()))?;
                 a.last_beat = now;
             }
             i += 1;
@@ -271,7 +339,7 @@ pub fn tick(db: &Db, active: &mut Vec<Active>, procs: &[Proc], now: DateTime<Utc
             i += 1;
             continue;
         }
-        let (status, secs) = outcome(a.started, a.last_alive, a.real_seen);
+        let (status, secs) = outcome(a.real_seen, a.clock.played_s());
         let message = (status == "failed").then(|| {
             let mut m = if !a.real_seen {
                 "The game didn't start.".to_string()
@@ -287,8 +355,11 @@ pub fn tick(db: &Db, active: &mut Vec<Active>, procs: &[Proc], now: DateTime<Utc
             }
             m
         });
-        let end_at = if a.real_seen { a.last_alive } else { now };
+        let end_at = if a.real_seen { a.clock.last_alive } else { now };
         db.with(|c| sessions::finish(c, a.session_id, &fmt(end_at), secs, status, a.exit_code, message.as_deref()))?;
+        if let Some(p) = &a.state_file {
+            super::host_state::remove(p);
+        }
         let a = active.remove(i);
         ended.push(a.event("ended", status, secs, message));
     }
@@ -298,34 +369,85 @@ pub fn tick(db: &Db, active: &mut Vec<Active>, procs: &[Proc], now: DateTime<Utc
 /// On startup: reattach `running` sessions whose processes are still alive,
 /// close the rest at their last heartbeat as `recovered`.
 pub fn recover(db: &Db, procs: &[Proc], now: DateTime<Utc>) -> AppResult<(Vec<Active>, Vec<SessionEvent>)> {
+    recover_with(db, procs, now, None)
+}
+
+/// [`recover`], reading the session hosts' state files in `states` (0.3.1, `host_state.rs`):
+/// - **still running:** reattach, counting on from the larger of the row's and the host's
+///   playtime (the host kept counting while Choumai was closed);
+/// - **gone, with a usable file** (same marker, last sighting not older than the last
+///   heartbeat): close at the host's last sighting with its playtime: `ok` if the host saw
+///   the game end, `recovered` if its last write still said running (the host died too),
+///   `failed` under [`MIN_SESSION_SECS`]. The start moves to the host's first sighting when
+///   Choumai never saw the game (it appeared after Choumai closed), and the exit code is kept;
+/// - **gone, no usable file:** close at the last heartbeat with the row's playtime, `recovered`.
+pub fn recover_with(
+    db: &Db,
+    procs: &[Proc],
+    now: DateTime<Utc>,
+    states: Option<&std::path::Path>,
+) -> AppResult<(Vec<Active>, Vec<SessionEvent>)> {
+    use super::host_state::{self, parse_time};
     let mut reattached = vec![];
     let mut closed = vec![];
     for r in db.with(|c| sessions::running(c))? {
-        let started = DateTime::parse_from_rfc3339(&r.started_at).map(|d| d.with_timezone(&Utc)).unwrap_or(now);
+        let started = parse_time(&r.started_at).unwrap_or(now);
         let marker = r.marker.clone().unwrap_or_default();
         let alive = !marker.is_empty() && !members(procs, &marker, None).is_empty();
-        let a = Active {
-            session_id: r.id,
-            game_id: r.game_id,
-            install_id: r.install_id,
-            marker,
-            host: None,
-            started,
-            last_alive: now,
+        let state_file = states.map(|d| host_state::path(d, r.id));
+        let host = state_file.as_deref().and_then(host_state::read).filter(|h| !marker.is_empty() && h.marker == marker);
+        // Reattached: keep counting from the playtime the row holds (not `now - started`,
+        // which would include any sleep), or the host's if it counted more meanwhile.
+        let played = r.duration_s.max(host.as_ref().map_or(0, |h| h.played_s));
+        let mut a = Active {
+            clock: PlayClock::new(now, played),
             last_beat: now,
             real_seen: true,
-            waiting: false,
-            empty_ticks: 0,
-            exit_code: None,
-            log: None,
+            state_file: state_file.clone(),
+            ..Active::new(r.id, r.game_id, r.install_id, marker, None, started)
         };
         if alive {
             reattached.push(a);
+            continue;
+        }
+        let beat = parse_time(&r.last_heartbeat).unwrap_or(started);
+        let seen = host.and_then(|h| {
+            let last = parse_time(h.last_seen.as_deref()?)?;
+            (last >= beat).then_some((h, last))
+        });
+        if let Some((h, last)) = seen {
+            let secs = played.max(0);
+            let status = if secs < MIN_SESSION_SECS {
+                "failed"
+            } else if h.running {
+                "recovered"
+            } else {
+                "ok"
+            };
+            let first = h.first_seen.as_deref().and_then(parse_time).filter(|f| *f > started && r.duration_s == 0);
+            db.with(|c| {
+                let tx = c.transaction()?;
+                if let Some(first) = first {
+                    sessions::restart(&tx, r.id, &fmt(first))?;
+                }
+                sessions::finish(&tx, r.id, &fmt(last), secs, status, h.exit_code, None)?;
+                tx.commit()?;
+                Ok(())
+            })?;
+            if let Some(first) = first {
+                a.started = first;
+            }
+            closed.push(a.event("ended", status, secs, None));
         } else {
-            let secs = sessions::seconds_between(&r.started_at, &r.last_heartbeat);
+            // The heartbeat holds the playtime counted so far (sleep left out); the gap from
+            // start to last heartbeat would count it.
+            let secs = r.duration_s.max(0);
             let status = if secs >= MIN_SESSION_SECS { "recovered" } else { "failed" };
             db.with(|c| sessions::finish(c, r.id, &r.last_heartbeat, secs, status, None, None))?;
             closed.push(a.event("ended", status, secs, None));
+        }
+        if let Some(p) = &state_file {
+            host_state::remove(p);
         }
     }
     Ok((reattached, closed))
@@ -546,10 +668,185 @@ mod tests {
 
     #[test]
     fn short_or_empty_sessions_fail() {
+        assert_eq!(outcome(true, 125), ("ok", 125));
+        assert_eq!(outcome(true, 9), ("failed", 9));
+        assert_eq!(outcome(false, 60), ("failed", 0));
+    }
+
+    /// Review item 3 (0.3.1): only gaps up to MAX_GAP_SECS between sightings count.
+    #[test]
+    fn play_clock_skips_sleep_and_clock_jumps() {
         let t0 = Utc::now();
-        assert_eq!(outcome(t0, t0 + Duration::seconds(125), true), ("ok", 125));
-        assert_eq!(outcome(t0, t0 + Duration::seconds(9), true), ("failed", 9));
-        assert_eq!(outcome(t0, t0 + Duration::seconds(60), false), ("failed", 0));
+        let mut c = PlayClock::new(t0, 0);
+        for s in (2..=20).step_by(2) {
+            assert!(c.seen(t0 + Duration::seconds(s)));
+        }
+        assert_eq!(c.played_s(), 20);
+        // Fractions of a second add up instead of being cut off each tick.
+        let t = c.last_alive;
+        for k in 1..=10 {
+            c.seen(t + Duration::milliseconds(2_500 * k));
+        }
+        assert_eq!(c.played_s(), 45);
+        // A night with the lid closed: not counted, but it is the last sighting.
+        let night = c.last_alive + Duration::hours(8);
+        assert!(!c.seen(night));
+        assert_eq!((c.played_s(), c.last_alive), (45, night));
+        // The clock set back an hour: not counted either.
+        let back = night - Duration::hours(1);
+        assert!(!c.seen(back));
+        assert_eq!(c.played_s(), 45);
+        // A gap of exactly the limit still counts; one millisecond more doesn't.
+        assert!(c.seen(back + Duration::seconds(MAX_GAP_SECS)));
+        assert_eq!(c.played_s(), 45 + MAX_GAP_SECS);
+        let last = c.last_alive;
+        assert!(!c.seen(last + Duration::milliseconds(MAX_GAP_SECS * 1000 + 1)));
+        // A clock that starts with stored playtime (a reattached session).
+        assert_eq!(PlayClock::new(t0, 600).played_s(), 600);
+    }
+
+    /// Review item 3 (0.3.1): a game left open while the laptop sleeps 8 h.
+    #[test]
+    fn tick_does_not_count_a_suspend() {
+        let (db, install) = setup();
+        let t0 = Utc::now() - Duration::hours(9);
+        let mut list = vec![active(&db, install, t0)];
+        let game = vec![p(50, 1, "game", Some("m"))];
+        let at = |s: i64| t0 + Duration::seconds(s);
+        for s in (2..=60).step_by(2) {
+            assert!(tick(&db, &mut list, &game, at(s)).unwrap().is_empty());
+        }
+        // Resume 8 h later, the game still open: the UI is told the corrected playtime, and
+        // the heartbeat holds played time, not 8 h.
+        let resume = 60 + 8 * 3600;
+        let ev = tick(&db, &mut list, &game, at(resume)).unwrap();
+        assert_eq!((ev.len(), ev[0].state, ev[0].played_s), (1, "running", 60));
+        let beat: i64 = db.with(|c| Ok(c.query_row("SELECT duration_s FROM sessions", [], |r| r.get(0))?)).unwrap();
+        assert_eq!(beat, 60);
+        for s in (resume + 2..=resume + 20).step_by(2) {
+            assert!(tick(&db, &mut list, &game, at(s)).unwrap().is_empty());
+        }
+        // The game exits.
+        let ended = tick(&db, &mut list, &[], at(resume + 22)).unwrap();
+        assert_eq!((ended[0].status, ended[0].duration_s), ("ok", 80));
+        let (dur, ended_at): (i64, String) =
+            db.with(|c| Ok(c.query_row("SELECT duration_s, ended_at FROM sessions", [], |r| Ok((r.get(0)?, r.get(1)?)))?)).unwrap();
+        assert_eq!((dur, ended_at), (80, fmt(at(resume + 20))), "ends at the last sighting");
+        assert_eq!(db.with(|c| crate::db::games::summary(c, 1)).unwrap().playtime_s, 80);
+    }
+
+    /// Review item 4 (0.3.1): sessions that ended while Choumai was closed, with the host's file.
+    #[test]
+    fn recover_uses_the_host_state_file() {
+        use crate::launch::host_state::{self, HostState};
+        let d = tempfile::tempdir().unwrap();
+        let (db, install) = setup();
+        let t0 = Utc::now() - Duration::hours(3);
+        let at = |s: i64| t0 + Duration::seconds(s);
+        let state = |marker: &str, first: i64, last: i64, played: i64, running: bool, code: Option<i32>| HostState {
+            version: host_state::VERSION,
+            marker: marker.into(),
+            first_seen: Some(fmt(at(first))),
+            last_seen: Some(fmt(at(last))),
+            played_s: played,
+            running,
+            host_exited: !running,
+            exit_code: code,
+        };
+        // A session Choumai tracked for 60 s, then closed; the host saw the game end at 600 s.
+        let session = |marker: &str, beat: i64, played: i64| {
+            let id = db.with(|c| sessions::start(c, install, marker, None, &fmt(t0))).unwrap();
+            if beat > 0 {
+                db.with(|c| sessions::heartbeat(c, id, &fmt(at(beat)), played)).unwrap();
+            }
+            id
+        };
+        let ok = session("a", 60, 60);
+        host_state::write(&host_state::path(d.path(), ok), &state("a", 1, 600, 599, false, Some(0))).unwrap();
+        // The host's last write still said running (it died too): recovered at its last sighting.
+        let died = session("b", 60, 60);
+        host_state::write(&host_state::path(d.path(), died), &state("b", 1, 300, 299, true, None)).unwrap();
+        // Under 10 s: failed.
+        let short = session("c", 0, 0);
+        host_state::write(&host_state::path(d.path(), short), &state("c", 1, 6, 5, false, Some(1))).unwrap();
+        // Another session's file (wrong marker) and a file older than the heartbeat: ignored.
+        let foreign = session("d", 60, 60);
+        host_state::write(&host_state::path(d.path(), foreign), &state("x", 1, 900, 899, false, Some(0))).unwrap();
+        let stale = session("e", 120, 120);
+        host_state::write(&host_state::path(d.path(), stale), &state("e", 1, 90, 89, false, Some(0))).unwrap();
+        // The game only appeared after Choumai closed (Proton download): start moves, exit code kept.
+        let late = session("f", 0, 0);
+        host_state::write(&host_state::path(d.path(), late), &state("f", 200, 500, 300, false, Some(3))).unwrap();
+        // Still running: reattached with the host's larger playtime, file kept.
+        let live = session("g", 60, 60);
+        host_state::write(&host_state::path(d.path(), live), &state("g", 1, 1000, 999, true, None)).unwrap();
+
+        let (reattached, closed) = recover_with(&db, &[p(77, 1, "game", Some("g"))], Utc::now(), Some(d.path())).unwrap();
+        assert_eq!(reattached.len(), 1);
+        assert_eq!((reattached[0].session_id, reattached[0].clock.played_s()), (live, 999));
+        assert_eq!(reattached[0].state_file, Some(host_state::path(d.path(), live)));
+        assert!(host_state::path(d.path(), live).exists());
+
+        let row = |id: i64| -> (String, String, String, i64, Option<i32>) {
+            db.with(|c| {
+                Ok(c.query_row("SELECT status, started_at, ended_at, duration_s, exit_code FROM sessions WHERE id = ?1", [id], |r| {
+                    Ok((r.get(0)?, r.get(1)?, r.get(2)?, r.get(3)?, r.get(4)?))
+                })?)
+            })
+            .unwrap()
+        };
+        assert_eq!(row(ok), ("ok".into(), fmt(t0), fmt(at(600)), 599, Some(0)), "the game's real end, no Recovered badge");
+        assert_eq!(row(died), ("recovered".into(), fmt(t0), fmt(at(300)), 299, None));
+        // (No heartbeat yet, so Choumai hadn't seen the game: the start is the host's first sighting.)
+        assert_eq!(row(short), ("failed".into(), fmt(at(1)), fmt(at(6)), 5, Some(1)));
+        assert_eq!(row(foreign), ("recovered".into(), fmt(t0), fmt(at(60)), 60, None), "wrong marker: as before");
+        assert_eq!(row(stale), ("recovered".into(), fmt(t0), fmt(at(120)), 120, None), "older than the heartbeat: as before");
+        assert_eq!(row(late), ("ok".into(), fmt(at(200)), fmt(at(500)), 300, Some(3)));
+        assert_eq!(closed.len(), 6);
+        assert_eq!(closed.iter().find(|e| e.session_id == late).unwrap().started_at, fmt(at(200)));
+        for id in [ok, died, short, foreign, stale, late] {
+            assert!(!host_state::path(d.path(), id).exists(), "closed sessions' files are deleted");
+        }
+        assert_eq!(db.with(|c| crate::db::games::summary(c, 1)).unwrap().playtime_s, 599 + 299 + 60 + 120 + 300);
+    }
+
+    /// The tracker deletes a session's state file when it closes the session.
+    #[test]
+    fn tick_deletes_the_state_file_of_a_closed_session() {
+        let d = tempfile::tempdir().unwrap();
+        let (db, install) = setup();
+        let t0 = Utc::now();
+        let mut a = active(&db, install, t0);
+        let file = d.path().join("1.json");
+        std::fs::write(&file, b"{}").unwrap();
+        a.state_file = Some(file.clone());
+        let mut list = vec![a];
+        let game = vec![p(50, 1, "game", Some("m"))];
+        for s in (2..=20).step_by(2) {
+            tick(&db, &mut list, &game, t0 + Duration::seconds(s)).unwrap();
+        }
+        assert!(file.exists());
+        tick(&db, &mut list, &[], t0 + Duration::seconds(22)).unwrap();
+        assert!(list.is_empty());
+        assert!(!file.exists());
+    }
+
+    /// Review item 3 (0.3.1): a session that died while Choumai was closed keeps the playtime
+    /// its last heartbeat counted, not "last heartbeat minus start" (which counts any sleep).
+    #[test]
+    fn recover_uses_stored_played_time() {
+        let (db, install) = setup();
+        let t0 = Utc::now() - Duration::hours(10);
+        let id = db.with(|c| sessions::start(c, install, "gone", None, &fmt(t0))).unwrap();
+        db.with(|c| sessions::heartbeat(c, id, &fmt(t0 + Duration::hours(8)), 600)).unwrap();
+        let (reattached, closed) = recover(&db, &[], Utc::now()).unwrap();
+        assert!(reattached.is_empty());
+        assert_eq!((closed[0].status, closed[0].duration_s), ("recovered", 600));
+        // A reattached session keeps counting from its stored playtime.
+        let live = db.with(|c| sessions::start(c, install, "m", None, &fmt(t0))).unwrap();
+        db.with(|c| sessions::heartbeat(c, live, &fmt(t0 + Duration::hours(8)), 900)).unwrap();
+        let (reattached, _) = recover(&db, &[p(77, 1, "game", Some("m"))], Utc::now()).unwrap();
+        assert_eq!((reattached[0].session_id, reattached[0].clock.played_s()), (live, 900));
     }
 
     fn setup() -> (Db, i64) {
@@ -565,21 +862,7 @@ mod tests {
 
     fn active(db: &Db, install: i64, t0: DateTime<Utc>) -> Active {
         let id = db.with(|c| sessions::start(c, install, "m", None, &fmt(t0))).unwrap();
-        Active {
-            session_id: id,
-            game_id: 1,
-            install_id: install,
-            marker: "m".into(),
-            host: None,
-            started: t0,
-            last_alive: t0,
-            last_beat: t0,
-            real_seen: false,
-            waiting: false,
-            empty_ticks: 0,
-            exit_code: None,
-            log: None,
-        }
+        Active::new(id, 1, install, "m".into(), None, t0)
     }
 
     #[test]

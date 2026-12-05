@@ -135,6 +135,13 @@ pub fn run() -> i32 {
         return 121;
     }
 
+    // Watch the game for the app (it may be closed): the job holds the whole tree, so the
+    // marker (the job's PIDs, see `tracker::scan`) finds everything; no host PID needed.
+    let watcher = spec.state.clone().filter(|_| !marker.is_empty()).and_then(|path| {
+        let stop = std::sync::Arc::new(std::sync::atomic::AtomicBool::new(false));
+        super::host_state::spawn_watcher(path, marker.clone(), None, stop.clone()).ok().map(|h| (h, stop))
+    });
+
     // Wait until the job is empty: the game and everything it started have exited.
     loop {
         let (mut msg, mut key, mut ov): (u32, usize, *mut OVERLAPPED) = (0, 0, std::ptr::null_mut());
@@ -148,6 +155,9 @@ pub fn run() -> i32 {
         }
     }
     let code = child.try_wait().ok().flatten().and_then(|s| s.code()).unwrap_or(0);
+    if let Some(path) = &spec.state {
+        super::host_state::finish_watcher(path, watcher, code);
+    }
     drop(job);
     code
 }

@@ -18,6 +18,9 @@ pub struct LaunchSpec {
     pub env: Vec<(String, String)>,
     /// Where the game's stdout/stderr go.
     pub log: Option<PathBuf>,
+    /// Where the session host records what it saw of the game (0.3.1, `host_state.rs`).
+    #[serde(default)]
+    pub state: Option<PathBuf>,
 }
 
 /// Splits launch arguments like a shell would: whitespace separates words,

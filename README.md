@@ -2,7 +2,7 @@
 
 A visual novel library and launcher for Linux and Windows. Choumai keeps track of your VNs and their installs, pulls metadata from [VNDB](https://vndb.org), syncs your VNDB list, launches games natively or through Wine/Proton, and tracks how long you play.
 
-**Status:** 0.3.0 for Linux and Windows 11. Choumai is developed and tested mainly on Linux (Fedora KDE Plasma); the Windows version gets less testing, so please report anything that doesn't work there.
+**Status:** 0.3.1 for Linux and Windows 11. Choumai is developed and tested mainly on Linux (Fedora KDE Plasma); the Windows version gets less testing, so please report anything that doesn't work there.
 
 ![The Choumai library: a grid of VN covers with filters, search and sort](docs/screenshots/library.png)
 
@@ -83,7 +83,7 @@ Download Choumai from the [Releases](https://github.com/Glynyc/Choumai/releases)
 **RPM (Fedora and similar):**
 
 ```sh
-sudo dnf install ./Choumai-0.3.0-1.x86_64.rpm
+sudo dnf install ./Choumai-0.3.1-1.x86_64.rpm
 ```
 
 This adds Choumai to your application menu (under Games).
@@ -91,8 +91,8 @@ This adds Choumai to your application menu (under Games).
 **AppImage (any distribution):**
 
 ```sh
-chmod +x Choumai_0.3.0_amd64.AppImage
-./Choumai_0.3.0_amd64.AppImage
+chmod +x Choumai_0.3.1_amd64.AppImage
+./Choumai_0.3.1_amd64.AppImage
 ```
 
 The AppImage needs glibc 2.35 or newer (Ubuntu 22.04, Debian 12, Fedora 36 and later distributions of about that age, current Void Linux and Arch).
@@ -101,9 +101,9 @@ Your library is stored in `~/.local/share/app.choumai.launcher/`.
 
 ### Windows 11
 
-Download `Choumai_0.3.0_x64-setup.exe` and run it. It installs for your user account only, so it doesn't need administrator rights, and adds Choumai to the Start menu. If Microsoft Edge WebView2 is missing (it comes with Windows 11), the installer downloads it.
+Download `Choumai_0.3.1_x64-setup.exe` and run it. It installs for your user account only, so it doesn't need administrator rights, and adds Choumai to the Start menu. If Microsoft Edge WebView2 is missing (it comes with Windows 11), the installer downloads it.
 
-- **SmartScreen:** the installer isn't code-signed, so Windows may show "Windows protected your PC". Click **More info**, then **Run anyway**. You can compare the file's SHA-256 with the one listed in the release notes first (`Get-FileHash .\Choumai_0.3.0_x64-setup.exe` in PowerShell).
+- **SmartScreen:** the installer isn't code-signed, so Windows may show "Windows protected your PC". Click **More info**, then **Run anyway**. You can compare the file's SHA-256 with the one listed in the release notes first (`Get-FileHash .\Choumai_0.3.1_x64-setup.exe` in PowerShell).
 - **Japanese locale:** many older or untranslated VNs need a Japanese system locale. Choumai uses [Locale Emulator](https://github.com/xupefei/Locale-Emulator/releases) for this instead of changing your system settings. Unpack it anywhere and pick its `LEProc.exe` in Settings → Compatibility (Choumai also finds it in `Program Files` or next to Choumai). Then turn on "Japanese locale" for an install.
 - **Your library** is stored in `%APPDATA%\app.choumai.launcher\`. Your VNDB token goes into the Windows Credential Manager.
 - **Coming from Linux:** on Linux, use Settings → Backups → "Back up now" and copy the `.sqlite` file from the `backups` folder. On Windows, choose Settings → Backups → "Import a backup file…". Covers download again, installs that only run on Linux are archived (their playtime is kept), and Settings → Fix install paths moves the remaining installs to their new folders.

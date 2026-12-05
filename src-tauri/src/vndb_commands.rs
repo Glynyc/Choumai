@@ -34,12 +34,15 @@ pub struct Vndb {
     last_list: std::sync::Mutex<Option<sync::RemoteList>>,
     /// Write-back (3c): planned writes waiting for confirmation.
     pub writes: writeback::Pending,
+    /// The Cancel flag of the running job. Each job gets a fresh one (`spawn_job`), and only
+    /// that job's requests read it (`client::cancellable`).
+    job_cancel: std::sync::Mutex<Arc<AtomicBool>>,
 }
 
 impl Vndb {
     pub fn new() -> AppResult<Self> {
         let api_net = Net::new(Duration::from_secs(30))?;
-        Ok(Self { client: Client::new(Http::new(api_net)), net: Net::new(Duration::from_secs(60))?, running: AtomicBool::new(false), pending: Default::default(), last_list: Default::default(), writes: Default::default() })
+        Ok(Self { client: Client::new(Http::new(api_net)), net: Net::new(Duration::from_secs(60))?, running: AtomicBool::new(false), pending: Default::default(), last_list: Default::default(), writes: Default::default(), job_cancel: Default::default() })
     }
 }
 
@@ -460,7 +463,7 @@ pub fn start_image_job(app: AppHandle, what: &str) {
 
 #[tauri::command]
 pub fn vndb_cancel(state: S) {
-    state.vndb.client.cancel.store(true, Ordering::Relaxed);
+    state.vndb.job_cancel.lock().unwrap_or_else(|e| e.into_inner()).store(true, Ordering::Relaxed);
 }
 
 #[tauri::command]
@@ -493,8 +496,6 @@ fn queue_refresh(app: AppHandle, vn_ids: Vec<String>) {
 
 /// Runs `job` (the caller has set `running`), then anything queued meanwhile.
 fn spawn_job(app: AppHandle, job: Job) {
-    let state = app.state::<AppState>();
-    state.vndb.client.cancel.store(false, Ordering::Relaxed);
     tauri::async_runtime::spawn(async move {
         let state = app.state::<AppState>();
         let emit = |p: Progress| {
@@ -506,7 +507,10 @@ fn spawn_job(app: AppHandle, job: Job) {
                 Job::Refresh(ids) => ids.len(),
                 Job::Images => 0,
             };
-            let result = run_job(&app, &state, &job).await;
+            // A fresh Cancel flag per job (queued ones too): a Cancel never outlives its job.
+            let cancel = Arc::new(AtomicBool::new(false));
+            *state.vndb.job_cancel.lock().unwrap_or_else(|e| e.into_inner()) = cancel.clone();
+            let result = crate::vndb::client::cancellable(cancel.clone(), run_job(&app, &state, &job, cancel)).await;
             let cancelled = matches!(result, Err(AppError::Cancelled));
             match result {
                 Ok((images, failed)) => {
@@ -537,21 +541,19 @@ fn spawn_job(app: AppHandle, job: Job) {
             let mut next = std::mem::take(&mut *queue);
             drop(queue);
             next.dedup();
-            state.vndb.client.cancel.store(false, Ordering::Relaxed);
             job = Job::Refresh(next);
         }
     });
 }
 
 /// Returns (images downloaded, images that failed).
-async fn run_job(app: &AppHandle, state: &AppState, job: &Job) -> AppResult<(usize, usize)> {
+async fn run_job(app: &AppHandle, state: &AppState, job: &Job, cancel: Arc<AtomicBool>) -> AppResult<(usize, usize)> {
     let mut emit = |p: Progress| {
         let _ = app.emit(PROGRESS_EVENT, p);
     };
     if let Job::Refresh(vn_ids) = job {
         fetch::refresh(&state.vndb.client, &state.db, vn_ids, &mut emit).await?;
     }
-    let cancel: Arc<AtomicBool> = state.vndb.client.cancel.clone();
     let mut img_progress = |done: usize, total: usize| {
         let _ = app.emit(PROGRESS_EVENT, Progress { stage: "images", done, total, message: format!("Downloading images {done}/{total}…") });
     };

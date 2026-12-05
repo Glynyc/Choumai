@@ -193,21 +193,7 @@ mod tests {
         let t0 = Utc::now();
         let (_job, host) = start_in_job(&marker, r#"/c start "" /b ping -n 3 127.0.0.1 & exit 4"#);
         let id = db.with(|c| sessions::start(c, install, &marker, None, &t0.to_rfc3339())).unwrap();
-        let mut list = vec![Active {
-            session_id: id,
-            game_id: 1,
-            install_id: install,
-            marker: marker.clone(),
-            host: Some(host),
-            started: t0,
-            last_alive: t0,
-            last_beat: t0,
-            real_seen: false,
-            waiting: false,
-            empty_ticks: 0,
-            exit_code: None,
-            log: None,
-        }];
+        let mut list = vec![Active::new(id, 1, install, marker.clone(), Some(host), t0)];
         let mut seen_ping = false;
         let mut ended = vec![];
         for _ in 0..60 {

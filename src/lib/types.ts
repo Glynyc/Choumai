@@ -472,6 +472,8 @@ export interface RunningInfo {
   startedAt: string;
   /** Launched; Wine/Proton still preparing, game not seen yet */
   waiting: boolean;
+  /** Playtime counted so far, sleep left out (0.3.1) */
+  playedS: number;
 }
 
 export interface SessionEvent {
@@ -484,6 +486,8 @@ export interface SessionEvent {
   durationS: number;
   waiting: boolean;
   message: string | null;
+  /** Playtime counted so far, sleep left out (0.3.1) */
+  playedS: number;
 }
 
 // ── VNDB account sync (3b) ───────────────────────────────────────────────────

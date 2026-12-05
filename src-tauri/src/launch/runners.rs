@@ -186,7 +186,7 @@ pub fn build_for(install: &InstallInfo, marker: &str, log: Option<PathBuf>, ctx:
             (wp, all)
         }
     };
-    Ok(LaunchSpec { program, args, cwd, env, log })
+    Ok(LaunchSpec { program, args, cwd, env, log, state: None })
 }
 
 /// Program, args and env of a helper run in an install's prefix (prefix tools, Stop).

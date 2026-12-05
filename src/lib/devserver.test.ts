@@ -30,7 +30,11 @@ before(async () => {
     optimizeDeps: { noDiscovery: true, include: [] },
   });
   await server.listen();
-  base = server.resolvedUrls!.local[0].replace(/\/$/, "");
+  // The address the server really bound, not "localhost": on Windows the server may bind
+  // ::1 while fetch resolves localhost to 127.0.0.1 (nothing listens there: "fetch failed").
+  const addr = server.httpServer!.address();
+  assert.ok(addr && typeof addr === "object", "the dev server has no address");
+  base = `http://${addr.family === "IPv6" ? `[${addr.address}]` : addr.address}:${addr.port}`;
 });
 
 after(async () => {
