@@ -1,5 +1,4 @@
-# Unfortunately my PC ran into issues, so I'll be retiring this project for the time being. 
-Choumai
+# Choumai
 
 A visual novel library and launcher for Linux and Windows. Choumai keeps track of your VNs and their installs, pulls metadata from [VNDB](https://vndb.org), syncs your VNDB list, launches games natively or through Wine/Proton, and tracks how long you play.
 
