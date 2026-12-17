@@ -2,6 +2,8 @@
 
 Thanks for your interest in Choumai! Bug reports, ideas and pull requests are welcome. For anything bigger than a small fix, please open an issue first, so we can agree on the approach.
 
+Choumai is Linux-only (0.3.1 was the last Windows release), so changes for Windows aren't accepted. The Windows code still in the tree isn't built or tested, and will be removed.
+
 ## Development setup (Fedora)
 
 ```sh
@@ -14,13 +16,9 @@ npm ci
 npm run tauri dev
 ```
 
-## Development setup (Windows 11)
-
-Install Git, Node.js, Rust (the `stable-msvc` toolchain from rustup) and the Visual Studio 2022 Build Tools with the "Desktop development with C++" workload. Then `npm ci` and `npm run tauri dev` as above. The first `npm run tauri build` / `npm run release` downloads NSIS and WiX to `%LOCALAPPDATA%\tauri`.
-
 ## Release builds
 
-`npm run release` builds the packages for publishing. On Linux:
+`npm run release` builds the packages for publishing (on Linux only):
 
 - The **RPM** is built on the machine itself (`src-tauri/target/release/bundle/rpm/`).
 - The **AppImage** is built in a rootless [Podman](https://podman.io) container running Ubuntu 22.04 (`container/appimage.Containerfile`, `scripts/appimage.mjs`), so it needs only glibc 2.35 instead of the build machine's. The first run builds the image (Rust, Node and Tauri's libraries; a few GB). Its caches live in `.container/` and its output in `src-tauri/target-appimage/release/bundle/appimage/` (both gitignored). Podman: `sudo dnf install podman`.

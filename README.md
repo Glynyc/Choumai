@@ -1,8 +1,8 @@
 # Choumai
 
-A visual novel library and launcher for Linux and Windows. Choumai keeps track of your VNs and their installs, pulls metadata from [VNDB](https://vndb.org), syncs your VNDB list, launches games natively or through Wine/Proton, and tracks how long you play.
+A visual novel library and launcher for Linux. Choumai keeps track of your VNs and their installs, pulls metadata from [VNDB](https://vndb.org), syncs your VNDB list, launches games natively or through Wine/Proton, and tracks how long you play.
 
-**Status:** 0.3.1 for Linux and Windows 11. Choumai is developed and tested mainly on Linux (Fedora KDE Plasma); the Windows version gets less testing, so please report anything that doesn't work there.
+**Status:** 0.3.1, for Linux. Choumai is developed and tested on Fedora KDE Plasma, and the AppImage on Void Linux. 0.3.1 was the last version for Windows: its installer stays on the release page, but it gets no updates or fixes (see [Windows](#windows) below).
 
 ![The Choumai library: a grid of VN covers with filters, search and sort](docs/screenshots/library.png)
 
@@ -27,9 +27,8 @@ A visual novel library and launcher for Linux and Windows. Choumai keeps track o
 - Archiving an install hides it but keeps its playtime.
 
 **Launching**
-- Each install has its own launch arguments, environment variables and wrapper command (e.g. `gamemoderun` or `mangohud`), on Linux and Windows.
-- Linux: native games (including `.sh` launchers), or Windows games through Wine or Proton (via [umu-launcher](https://github.com/Open-Wine-Components/umu-launcher)). Prefix, Proton version and Japanese locale are set per install, with prefix tools (winecfg, winetricks) and a check for missing dependencies.
-- Windows: games run directly, with an optional Japanese locale through [Locale Emulator](https://github.com/xupefei/Locale-Emulator).
+- Each install has its own launch arguments, environment variables and wrapper command (e.g. `gamemoderun` or `mangohud`).
+- Native Linux games (including `.sh` launchers), or Windows games through Wine or Proton (via [umu-launcher](https://github.com/Open-Wine-Components/umu-launcher)). Prefix, Proton version and Japanese locale are set per install, with prefix tools (winecfg, winetricks) and a check for missing dependencies.
 - Stop asks the game to quit the normal way, so it can show its own "Quit?" dialog; Force close is there if it doesn't respond.
 
 **Playtime**
@@ -54,7 +53,7 @@ A visual novel library and launcher for Linux and Windows. Choumai keeps track o
 
 **Your data**
 - The library database is backed up automatically before every update to its format and once a day, with restore from Settings.
-- Move your library between computers, including from Linux to Windows, with a backup file; Fix install paths moves installs to their new folders.
+- Move your library between computers with a backup file; Fix install paths moves installs to their new folders.
 - Linux packages: an RPM for Fedora and similar, and an AppImage for other distributions.
 
 What's planned next is in the [roadmap](ROADMAP.md).
@@ -99,20 +98,18 @@ The AppImage needs glibc 2.35 or newer (Ubuntu 22.04, Debian 12, Fedora 36 and l
 
 Your library is stored in `~/.local/share/app.choumai.launcher/`.
 
-### Windows 11
+### Windows
 
-Download `Choumai_0.3.1_x64-setup.exe` and run it. It installs for your user account only, so it doesn't need administrator rights, and adds Choumai to the Start menu. If Microsoft Edge WebView2 is missing (it comes with Windows 11), the installer downloads it.
+Choumai is Linux-only from now on. **0.3.1 was the last Windows release.** Its installer (`Choumai_0.3.1_x64-setup.exe`) stays on the [v0.3.1 release page](https://github.com/Glynyc/Choumai/releases/tag/v0.3.1) and keeps working, but there won't be newer Windows versions, and Windows problems won't be fixed.
 
-- **SmartScreen:** the installer isn't code-signed, so Windows may show "Windows protected your PC". Click **More info**, then **Run anyway**. You can compare the file's SHA-256 with the one listed in the release notes first (`Get-FileHash .\Choumai_0.3.1_x64-setup.exe` in PowerShell).
-- **Japanese locale:** many older or untranslated VNs need a Japanese system locale. Choumai uses [Locale Emulator](https://github.com/xupefei/Locale-Emulator/releases) for this instead of changing your system settings. Unpack it anywhere and pick its `LEProc.exe` in Settings → Compatibility (Choumai also finds it in `Program Files` or next to Choumai). Then turn on "Japanese locale" for an install.
-- **Your library** is stored in `%APPDATA%\app.choumai.launcher\`. Your VNDB token goes into the Windows Credential Manager.
-- **Coming from Linux:** on Linux, use Settings → Backups → "Back up now" and copy the `.sqlite` file from the `backups` folder. On Windows, choose Settings → Backups → "Import a backup file…". Covers download again, installs that only run on Linux are archived (their playtime is kept), and Settings → Fix install paths moves the remaining installs to their new folders.
+**Moving a Windows library to Linux:** this should work with a backup file, but it **hasn't been tested** (only the other direction, Linux to Windows, was). Keep the Windows copy until you've checked the result.
 
-Uninstall Choumai from Windows Settings → Apps. Your library in `%APPDATA%` is kept unless you tick "Delete the application data" in the uninstaller.
+1. On Windows, choose Settings → Backups → "Back up now" and copy the newest `.sqlite` file from `%APPDATA%\app.choumai.launcher\backups`.
+2. On Linux, choose Settings → Backups → "Import a backup file…". Covers download again.
+3. Installs show as **Missing** until Settings → Fix install paths moves them to the folders where the games are now.
+4. Installs made on Windows have no compatibility layer set, so pick Proton or Wine in each install's runner settings before launching.
 
 ## Requirements
-
-These are for Linux. On Windows, Choumai needs nothing else (Locale Emulator is optional, see above).
 
 The RPM pulls in its own dependencies (WebKitGTK 4.1, GTK 3). For running Windows games and Japanese VNs you'll also want the following. Fedora package names are shown; Choumai's Settings → Wine / Proton page checks for them and shows the commands for anything missing.
 
@@ -159,7 +156,7 @@ See [CONTRIBUTING.md](CONTRIBUTING.md) for the development setup and [ARCHITECTU
 ```sh
 npm ci
 npm run tauri dev    # development build, data in ./dev-data
-npm run release      # Linux: RPM + AppImage (needs Podman); Windows: setup.exe
+npm run release      # RPM + AppImage (needs Podman)
 ```
 
 ## Credits and notes

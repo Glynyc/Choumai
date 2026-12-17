@@ -4,6 +4,8 @@
 // working notes below. Then scans every exported file for personal details and fails if
 // any is found. The patterns are the home folder, the username, and each line of
 // `.private-patterns` (gitignored; a regular expression per line, `#` for comments).
+// Without that file, or with no pattern in it, nothing is exported: the scan would look
+// complete while checking only the home folder and the username.
 // Committing and pushing the export is left to the maintainer.
 import { execFileSync } from "node:child_process";
 import { existsSync, readdirSync, readFileSync, rmSync, mkdirSync, statSync } from "node:fs";
@@ -15,6 +17,24 @@ const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const out = join(root, ".public-staging");
 /** Private working notes, never published. */
 const PRIVATE = ["CLAUDE.md", "brief.md"];
+
+const patternsFile = join(root, ".private-patterns");
+if (!existsSync(patternsFile)) {
+  console.error(
+    `[choumai] ${patternsFile} is missing, so the export can't be checked for personal details. Nothing was exported.\n` +
+      "  Create it with one regular expression per line (`#` starts a comment): VNDB usernames and IDs,\n" +
+      "  the machine name, email addresses, session links, games from your own library.",
+  );
+  process.exit(1);
+}
+const privatePatterns = readFileSync(patternsFile, "utf8")
+  .split("\n")
+  .map((l) => l.trim())
+  .filter((l) => l && !l.startsWith("#"));
+if (!privatePatterns.length) {
+  console.error(`[choumai] ${patternsFile} has no patterns in it (only blank lines or comments). Nothing was exported.`);
+  process.exit(1);
+}
 
 if (existsSync(out) && readdirSync(out).length) {
   console.error(`${out} isn't empty. Move or delete it first.`);
@@ -31,13 +51,7 @@ for (const f of PRIVATE) rmSync(join(out, f), { force: true });
 const patterns = [
   new RegExp(escape(homedir())),
   new RegExp(`/${escape(userInfo().username)}\\b`),
-  ...(existsSync(join(root, ".private-patterns"))
-    ? readFileSync(join(root, ".private-patterns"), "utf8")
-        .split("\n")
-        .map((l) => l.trim())
-        .filter((l) => l && !l.startsWith("#"))
-        .map((l) => new RegExp(l, "i"))
-    : []),
+  ...privatePatterns.map((l) => new RegExp(l, "i")),
 ];
 
 const hits = [];

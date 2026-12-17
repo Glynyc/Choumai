@@ -2,7 +2,7 @@
 
 Choumai is an offline-first visual novel library and launcher built around VNDB: your collection lives on your computer and stays in sync with your VNDB list.
 
-This page shows what's planned. These are plans, not promises: there are no dates, and the order can change. Choumai is developed and tested mainly on Linux; Windows builds get less testing.
+This page shows what's planned. These are plans, not promises: there are no dates, and the order can change. Choumai is for Linux only: 0.3.1 was the last Windows release.
 
 ## Now: stability (0.3.x)
 
@@ -12,6 +12,7 @@ Before new features, the focus is on making what's there solid.
 - Good performance with large libraries (thousands of VNs)
 - Testing with more engines and launchers (Ren'Py, KiriKiri, DMM and DLsite launchers, Steam editions)
 - Wider Linux testing (Steam Deck, Ubuntu, Debian)
+- Removing the Windows code that's no longer built or tested
 
 ## Next: smaller features
 
@@ -38,6 +39,7 @@ Not committed, but being considered.
 
 ## Not planned
 
+- **Windows.** Choumai is Linux-only from now on. The 0.3.1 Windows installer stays available, without updates or fixes.
 - **VNs that aren't on VNDB.** VNDB is Choumai's source of truth. If a VN is missing, it can be added to VNDB itself.
 - **Downloading games, patches or other files.** Choumai manages what you already have.
 - **A store or discovery browser.** For finding new VNs, [vndb.org](https://vndb.org) does it best.

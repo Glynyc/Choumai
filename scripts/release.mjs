@@ -1,9 +1,9 @@
 #!/usr/bin/env node
-// `npm run release`: builds the packages for publishing: RPM and AppImage on Linux, the NSIS
-// installer and MSI on Windows (pass other tauri build arguments after `--`, e.g.
-// `npm run release -- --bundles rpm`).
+// `npm run release`: builds the packages for publishing, RPM and AppImage (pass other tauri
+// build arguments after `--`, e.g. `npm run release -- --bundles rpm`). Linux only: 0.3.1 was
+// the last Windows release.
 //
-// Linux: the RPM is built here (Fedora). The AppImage is built in an Ubuntu 22.04 container
+// The RPM is built here (Fedora). The AppImage is built in an Ubuntu 22.04 container
 // (scripts/appimage.mjs) so it runs on older distributions, and the build fails if anything in
 // it needs a glibc newer than 2.35 (scripts/glibc-check.mjs).
 //
@@ -36,10 +36,13 @@ const rustflags = [process.env.RUSTFLAGS ?? "", ...remaps.map(([from, to]) => `-
   .join(" ")
   .trim();
 
-const windows = process.platform === "win32";
+if (process.platform !== "linux") {
+  console.error("[choumai] Choumai is built for Linux only (0.3.1 was the last Windows release).");
+  process.exit(1);
+}
 // `--bundles a,b` or `--bundles=a,b` from the user narrows the build; the rest goes to tauri.
 const argv = process.argv.slice(2);
-let requested = windows ? "nsis,msi" : "rpm,appimage";
+let requested = "rpm,appimage";
 const extra = [];
 for (let i = 0; i < argv.length; i++) {
   if (argv[i] === "--bundles" || argv[i] === "-b") requested = argv[++i] ?? "";
@@ -47,7 +50,7 @@ for (let i = 0; i < argv.length; i++) {
   else extra.push(argv[i]);
 }
 const wanted = requested.split(",").map((b) => b.trim()).filter(Boolean);
-const containerAppImage = !windows && wanted.includes("appimage");
+const containerAppImage = wanted.includes("appimage");
 const hostBundles = containerAppImage ? wanted.filter((b) => b !== "appimage") : wanted;
 
 if (containerAppImage && spawnSync("readelf", ["--version"], { stdio: "ignore" }).status !== 0) {
@@ -71,7 +74,7 @@ if (hostBundles.length) {
     child.on("exit", (c) => done(c ?? 1));
   });
   if (code !== 0) process.exit(code);
-  binaries.push(join(root, "src-tauri", "target", "release", windows ? "choumai.exe" : "choumai"));
+  binaries.push(join(root, "src-tauri", "target", "release", "choumai"));
 }
 if (containerAppImage) {
   const code = await buildAppImage(extra);
@@ -79,14 +82,10 @@ if (containerAppImage) {
   binaries.push(join(appImageTarget, "release", "choumai"));
 }
 
-// Windows paths can be embedded with either separator (and as UTF-16 in resources).
-const variants = (s) => [s, s.replaceAll("\\", "/"), s.replaceAll("/", "\\")];
-const needles = [...new Set([...variants(home), ...variants(root), `/${user}/`, `\\${user}\\`])];
+const needles = [...new Set([home, root, `/${user}/`])];
 for (const binary of binaries) {
   const bytes = readFileSync(binary);
-  const leaks = needles.filter(
-    (needle) => bytes.includes(Buffer.from(needle)) || (windows && bytes.includes(Buffer.from(needle, "utf16le"))),
-  );
+  const leaks = needles.filter((needle) => bytes.includes(Buffer.from(needle)));
   if (leaks.length) {
     console.error(`\n[choumai] ${binary} still contains build-machine paths: ${leaks.join(", ")}. Don't publish it.`);
     process.exit(1);
@@ -130,7 +129,7 @@ const outputs = [
 ];
 for (const dir of outputs) {
   if (!existsSync(dir)) continue;
-  for (const f of readdirSync(dir).filter((f) => /\.(rpm|AppImage|deb|exe|msi)$/.test(f))) {
+  for (const f of readdirSync(dir).filter((f) => /\.(rpm|AppImage|deb)$/.test(f))) {
     const p = join(dir, f);
     const sha = createHash("sha256").update(readFileSync(p)).digest("hex");
     console.log(`  ${p}\n    sha256 ${sha}`);

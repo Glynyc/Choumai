@@ -10,9 +10,9 @@ Choumai is a [Tauri 2](https://tauri.app) app: a Rust backend (database, VNDB cl
 | Backend | Tauri 2, Rust, tokio. The `tauri` crate and `@tauri-apps/api`/`cli` stay on the same minor version. |
 | Database | SQLite via `rusqlite` (bundled) + `rusqlite_migration`; one `Mutex<Connection>` in Tauri state, WAL mode |
 | HTTP | `reqwest` with rustls |
-| Secrets | `keyring` v3: Secret Service on Linux (KWallet/GNOME Keyring), Credential Manager on Windows |
+| Secrets | `keyring` v3: Secret Service (KWallet/GNOME Keyring) |
 | Images | `<data>/images/<kind>/<id>.<ext>`, served through Tauri's asset protocol |
-| Process tracking | Linux: an env marker plus a `/proc` scan, and a per-launch session host that is the child subreaper. Windows: a named Job Object per session |
+| Process tracking | An env marker plus a `/proc` scan, and a per-launch session host that is the child subreaper |
 
 ## Source layout
 
@@ -95,12 +95,11 @@ Migrations live in `src-tauri/src/db/sql/`. Before any pending migration the dat
 
 **Stopping a game** asks it to quit and never forces anything on its own, so a game can answer with its own "Quit?" dialog. After 5 s without the game closing, the UI offers **Force close**. Native Linux games get SIGTERM. Wine/Proton games get Wine's `taskkill` without `/F`, run in the install's prefix and runner (`runners::close_command`; umu with `PROTON_VERB=runinprefix`), which sends WM_CLOSE to the game's windows. SIGTERM would end a Wine process at once.
 
-## Launching and playtime (Windows)
+## Windows (no longer supported)
 
-- The session host (`launch/host_windows.rs`) creates a named Job Object `Local\Choumai-<marker>`, starts the game suspended, assigns it to the job, resumes it, and exits when the job is empty. Choumai starts the host outside its own job and process group, so closing Choumai never ends the game.
-- The tracker (`launch/tracker_windows.rs`) takes a Toolhelp process snapshot and marks the processes in each session's job. The session rules (`classify`, `tick`, `recover`) are shared with Linux, and reattaching after a restart opens the job by name.
-- Every install runs natively, whatever runner it had on Linux (the value is kept). "Japanese locale" starts the game through [Locale Emulator](https://github.com/xupefei/Locale-Emulator) (`LEProc.exe -run`). Stop sends WM_CLOSE to the game's windows; Force close uses `TerminateProcess`.
-- A library can be brought over from Linux with a backup file (`migrate.rs`). Linux-only installs are archived with their playtime kept, and Settings → Fix install paths moves installs to their new folders.
+Choumai is Linux-only; 0.3.1 was the last Windows release. The Windows code is still in the tree, but it's no longer built or tested, and it's due to be removed: the Job Object session host and tracker (`launch/host_windows.rs`, `launch/tracker_windows.rs`), the Windows launch rules and Locale Emulator support in `launch/runners.rs`, and the Windows branches of the settings UI. Don't build on it.
+
+What stays is the part that moves a library between computers (`migrate.rs`): importing a backup file, marking installs whose launcher isn't on this computer as Missing, and Settings → Fix install paths.
 
 ## Frontend notes
 
@@ -118,4 +117,4 @@ Migrations live in `src-tauri/src/db/sql/`. Before any pending migration the dat
 
 ## Release builds
 
-`npm run release` builds the RPM and AppImage on Linux, or the NSIS installer on Windows (it also builds an MSI, which isn't published), with `--remap-path-prefix`, so no build-machine path ends up in the binary, and then checks the binary for leftovers. The AppImage is built in an Ubuntu 22.04 Podman container (`scripts/appimage.mjs`) and must not need a glibc newer than 2.35 (`scripts/glibc-check.mjs` reads every bundled ELF file's version requirements). The desktop entry template is `src-tauri/linux/choumai.desktop`. Its `StartupWMClass` matches the Wayland app id (`choumai`), so the task manager shows the right icon.
+`npm run release` builds the RPM and AppImage (Linux only) with `--remap-path-prefix`, so no build-machine path ends up in the binary, and then checks the binary for leftovers. The AppImage is built in an Ubuntu 22.04 Podman container (`scripts/appimage.mjs`) and must not need a glibc newer than 2.35 (`scripts/glibc-check.mjs` reads every bundled ELF file's version requirements). The desktop entry template is `src-tauri/linux/choumai.desktop`. Its `StartupWMClass` matches the Wayland app id (`choumai`), so the task manager shows the right icon.
