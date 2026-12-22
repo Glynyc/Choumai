@@ -1,4 +1,5 @@
-//! Bringing a library over from another computer (Phase 6), e.g. Fedora → Windows.
+//! Bringing a library over from another computer (Phase 6), e.g. from Windows (0.3.1 and
+//! earlier) to Linux, or from one Linux machine to another.
 //!
 //! - **Import a backup file**: any Choumai backup (`.sqlite`, e.g. one made with "Back up now"
 //!   on the other computer) replaces this library through `Db::replace_with` (integrity
@@ -6,10 +7,10 @@
 //!   `images::repair_paths` forgets the missing files and the image job downloads them again.
 //! - **Import a library…** (a whole data folder) is `import.rs`.
 //!
-//! Both end with `adapt_for_this_os`: on Windows, installs only Linux can run are archived
-//! (their playtime still counts), and session log paths of the other system are cleared.
+//! Both end with `adapt_for_this_os`: session log paths written on Windows are cleared.
 //! Installs whose launcher isn't found are then moved with "Fix install paths"
-//! (`installs::remap_*`) or show as Missing.
+//! (`installs::remap_*`) or show as Missing. Installs made on Windows have runner `native`,
+//! so they need Proton or Wine picked by hand.
 
 use std::path::Path;
 
@@ -22,8 +23,6 @@ use crate::error::{AppError, AppResult};
 #[derive(Debug, Clone, Default, Serialize, PartialEq)]
 #[serde(rename_all = "camelCase")]
 pub struct Adapted {
-    /// Linux-only installs archived (Windows).
-    pub archived_linux: usize,
     /// Active installs whose launcher isn't found here.
     pub missing_installs: usize,
 }
@@ -36,28 +35,26 @@ pub struct BackupImport {
     pub adapted: Adapted,
 }
 
-/// A path written on the other kind of system: `/…` on Windows, `C:\…` on Linux.
-fn foreign_path(p: &str, windows: bool) -> bool {
+/// A path written on Windows: `C:\…`, `C:/…` or `\\server\…`.
+fn foreign_path(p: &str) -> bool {
     let b = p.as_bytes();
-    let windows_path = (b.len() >= 2 && b[0].is_ascii_alphabetic() && b[1] == b':') || p.starts_with("\\\\");
-    if windows { p.starts_with('/') } else { windows_path }
+    (b.len() >= 2 && b[0].is_ascii_alphabetic() && b[1] == b':') || p.starts_with("\\\\")
 }
 
-/// Fits a library from another system to this one. Idempotent. Stored Wine prefixes and
-/// Proton choices are kept (unused on Windows, still right if the library goes back).
-pub fn adapt_for_this_os(c: &Connection, windows: bool) -> AppResult<Adapted> {
+/// Fits a library from Windows to this system. Idempotent. Stored Wine prefixes and Proton
+/// choices are kept.
+pub fn adapt_for_this_os(c: &Connection) -> AppResult<Adapted> {
     // One transaction: one commit however many rows change (each commit is an fsync).
     let tx = c.unchecked_transaction()?;
     let logs: Vec<(i64, String)> = tx
         .prepare("SELECT id, log_path FROM sessions WHERE log_path IS NOT NULL")?
         .query_map([], |r| Ok((r.get(0)?, r.get(1)?)))?
         .collect::<Result<_, _>>()?;
-    for (id, _) in logs.into_iter().filter(|(_, p)| foreign_path(p, windows)) {
+    for (id, _) in logs.into_iter().filter(|(_, p)| foreign_path(p)) {
         tx.execute("UPDATE sessions SET log_path = NULL WHERE id = ?1", [id])?;
     }
-    let archived_linux = if windows { installs::archive_linux_only(&tx)?.len() } else { 0 };
     tx.commit()?;
-    Ok(Adapted { archived_linux, missing_installs: installs::missing(c)?.len() })
+    Ok(Adapted { missing_installs: installs::missing(c)?.len() })
 }
 
 /// Only the file name, for log lines (never the whole path).
@@ -77,13 +74,13 @@ pub fn import_backup_file(db: &Db, file: &Path, images_dir: &Path) -> AppResult<
     db.replace_with(file, "This backup file", |_| Ok(()))?;
     eprintln!("[choumai] import backup: library replaced ({} ms)", t.elapsed().as_millis());
     let result = db.with(|c| {
-        let adapted = adapt_for_this_os(c, cfg!(windows))?;
+        let adapted = adapt_for_this_os(c)?;
         let games = c.query_row("SELECT COUNT(*) FROM games", [], |r| r.get(0))?;
         Ok(BackupImport { games, adapted })
     })?;
     eprintln!(
-        "[choumai] import backup: {} games, {} Linux-only installs archived, {} installs missing",
-        result.games, result.adapted.archived_linux, result.adapted.missing_installs
+        "[choumai] import backup: {} games, {} installs missing",
+        result.games, result.adapted.missing_installs
     );
     repair_images(db, images_dir, "import backup");
     eprintln!("[choumai] import backup: done ({} ms)", t.elapsed().as_millis());
@@ -110,55 +107,61 @@ mod tests {
     use crate::db::{games, installs::NewInstall};
 
     #[test]
-    fn foreign_paths_by_system() {
-        assert!(foreign_path("/home/u/.local/share/app.choumai.launcher/logs/session-1.log", true));
-        assert!(!foreign_path(r"C:\Users\u\AppData\Roaming\app.choumai.launcher\logs\session-1.log", true));
-        assert!(foreign_path(r"C:\Users\u\x.log", false));
-        assert!(foreign_path(r"\\nas\vn\x.log", false));
-        assert!(!foreign_path("/home/u/x.log", false));
+    fn foreign_paths_are_windows_paths() {
+        assert!(foreign_path(r"C:\Users\u\AppData\Roaming\app.choumai.launcher\logs\session-1.log"));
+        assert!(foreign_path("C:/Users/u/x.log"));
+        assert!(foreign_path(r"\\nas\vn\x.log"));
+        assert!(!foreign_path("/home/u/.local/share/app.choumai.launcher/logs/session-1.log"));
     }
 
-    /// A Fedora backup on Windows: Linux-only installs archived (playtime kept), Linux log
-    /// paths cleared, Windows installs left active (Missing until their paths are fixed).
+    /// A Windows backup (0.3.1) on Linux: Windows log paths cleared, playtime kept, installs
+    /// left active and counted Missing until their paths are fixed; Linux paths untouched.
     #[test]
-    fn backup_from_linux_is_adapted_for_windows() {
+    fn backup_from_windows_is_adapted_for_linux() {
         let src = tempfile::tempdir().unwrap();
-        let fedora = Db::open(src.path()).unwrap();
-        fedora
+        let windows = Db::open(src.path()).unwrap();
+        windows
             .with(|c| {
                 let g = games::create(c, "Kite Story", None)?;
-                let sh = installs::add(c, g, &NewInstall { exe_path: "/vn/kite/start.sh".into(), name: None })?;
-                installs::add(c, g, &NewInstall { exe_path: "/vn/kite/Game.exe".into(), name: None })?;
+                let exe = installs::add(c, g, &NewInstall { exe_path: r"C:\Games\Kite\Game.exe".into(), name: None })?;
+                // Installs made on Windows ran natively.
+                c.execute("UPDATE installs SET runner = 'native' WHERE id = ?1", [exe])?;
                 c.execute(
-                    "INSERT INTO sessions (game_id, install_id, started_at, last_heartbeat, duration_s, status, log_path)
-                     VALUES ((SELECT game_id FROM installs WHERE id = ?1), ?1, '2026-01-01T00:00:00Z', '2026-01-01T02:00:00Z', 7200, 'ok', '/home/u/.local/share/x/logs/session-1.log')",
-                    [sh],
+                    r"INSERT INTO sessions (game_id, install_id, started_at, last_heartbeat, duration_s, status, log_path)
+                     VALUES ((SELECT game_id FROM installs WHERE id = ?1), ?1, '2026-01-01T00:00:00Z', '2026-01-01T02:00:00Z', 7200, 'ok',
+                             'C:\Users\u\AppData\Roaming\app.choumai.launcher\logs\session-1.log'),
+                            ((SELECT game_id FROM installs WHERE id = ?1), ?1, '2026-01-02T00:00:00Z', '2026-01-02T01:00:00Z', 3600, 'ok',
+                             '/home/u/.local/share/app.choumai.launcher/logs/session-2.log')",
+                    [exe],
                 )?;
                 Ok(())
             })
             .unwrap();
-        let file = fedora.backup_now().unwrap();
-        drop(fedora);
+        let file = windows.backup_now().unwrap();
+        drop(windows);
 
         let here = tempfile::tempdir().unwrap();
         let db = Db::open(here.path()).unwrap();
         db.replace_with(&file, "This backup file", |_| Ok(())).unwrap();
-        let (adapted, playtime, log, active) = db
+        let (adapted, playtime, logs, active) = db
             .with(|c| {
-                let a = adapt_for_this_os(c, true)?;
+                let a = adapt_for_this_os(c)?;
                 let playtime = games::summary(c, 1)?.playtime_s;
-                let log: Option<String> = c.query_row("SELECT log_path FROM sessions", [], |r| r.get(0))?;
-                let active: Vec<String> =
-                    c.prepare("SELECT exe_path FROM installs WHERE archived = 0")?.query_map([], |r| r.get(0))?.collect::<Result<_, _>>()?;
-                Ok((a, playtime, log, active))
+                let logs: Vec<Option<String>> =
+                    c.prepare("SELECT log_path FROM sessions ORDER BY id")?.query_map([], |r| r.get(0))?.collect::<Result<_, _>>()?;
+                let active: Vec<(String, String)> = c
+                    .prepare("SELECT exe_path, runner FROM installs WHERE archived = 0")?
+                    .query_map([], |r| Ok((r.get(0)?, r.get(1)?)))?
+                    .collect::<Result<_, _>>()?;
+                Ok((a, playtime, logs, active))
             })
             .unwrap();
-        assert_eq!(adapted, Adapted { archived_linux: 1, missing_installs: 1 });
-        assert_eq!(playtime, 7200, "archived installs keep their playtime");
-        assert_eq!(log, None);
-        assert_eq!(active, vec!["/vn/kite/Game.exe".to_string()]);
+        assert_eq!(adapted, Adapted { missing_installs: 1 });
+        assert_eq!(playtime, 10800, "playtime kept");
+        assert_eq!(logs, vec![None, Some("/home/u/.local/share/app.choumai.launcher/logs/session-2.log".to_string())]);
+        assert_eq!(active, vec![(r"C:\Games\Kite\Game.exe".to_string(), "native".to_string())], "kept active, runner unchanged");
         // Running it again changes nothing.
-        assert_eq!(db.with(|c| adapt_for_this_os(c, true)).unwrap(), Adapted { archived_linux: 0, missing_installs: 1 });
+        assert_eq!(db.with(|c| adapt_for_this_os(c)).unwrap(), Adapted { missing_installs: 1 });
     }
 
     #[test]

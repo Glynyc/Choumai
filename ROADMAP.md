@@ -4,7 +4,7 @@ Choumai is an offline-first visual novel library and launcher built around VNDB:
 
 This page shows what's planned. These are plans, not promises: there are no dates, and the order can change. Choumai is for Linux only: 0.3.1 was the last Windows release.
 
-## Now: stability (0.3.x)
+## Now: stability (0.4.x)
 
 Before new features, the focus is on making what's there solid.
 
@@ -12,7 +12,7 @@ Before new features, the focus is on making what's there solid.
 - Good performance with large libraries (thousands of VNs)
 - Testing with more engines and launchers (Ren'Py, KiriKiri, DMM and DLsite launchers, Steam editions)
 - Wider Linux testing (Steam Deck, Ubuntu, Debian)
-- Removing the Windows code that's no longer built or tested
+- AppImage stutters on some systems (old bundled WebKitGTK; look at a newer base or Flatpak)
 
 ## Next: smaller features
 

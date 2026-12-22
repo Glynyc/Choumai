@@ -213,7 +213,7 @@ pub fn default_name(exe: &Path) -> String {
 /// `umu` (or `wine` without umu-launcher) for Windows executables on Linux, else `native`.
 pub fn default_runner(exe: &Path) -> &'static str {
     let is_windows_exe = exe.extension().is_some_and(|e| e.eq_ignore_ascii_case("exe") || e.eq_ignore_ascii_case("bat"));
-    if cfg!(windows) || !is_windows_exe {
+    if !is_windows_exe {
         "native"
     } else if crate::util::find_tool("umu-run").is_some() {
         "umu"
@@ -482,27 +482,6 @@ pub fn remap_apply(conn: &Connection, rules: &[RemapRule]) -> AppResult<usize> {
     Ok(moved)
 }
 
-/// A launcher only Linux can run: platform `lin`, or a Linux launcher by its name (the file
-/// itself is usually on the other computer).
-fn is_linux_only(platform: &str, exe_path: &str) -> bool {
-    if platform == "lin" {
-        return true;
-    }
-    let name = exe_path.rsplit(['/', '\\']).next().unwrap_or_default().to_lowercase();
-    [".sh", ".x86", ".x86_64", ".appimage", ".run"].iter().any(|e| name.ends_with(e))
-}
-
-/// Archives (playtime kept) every active install that can't run on Windows. Returns their IDs.
-pub fn archive_linux_only(conn: &Connection) -> AppResult<Vec<i64>> {
-    let mut stmt = conn.prepare("SELECT id, platform, exe_path FROM installs WHERE archived = 0")?;
-    let rows: Vec<(i64, String, String)> = stmt.query_map([], |r| Ok((r.get(0)?, r.get(1)?, r.get(2)?)))?.collect::<Result<_, _>>()?;
-    let ids: Vec<i64> = rows.into_iter().filter(|(_, p, e)| is_linux_only(p, e)).map(|(id, ..)| id).collect();
-    for id in &ids {
-        archive(conn, *id)?;
-    }
-    Ok(ids)
-}
-
 fn touch_game(conn: &Connection, game_id: i64) -> AppResult<()> {
     conn.execute("UPDATE games SET local_modified_at = ?2 WHERE id = ?1", params![game_id, now()])?;
     Ok(())
@@ -588,33 +567,6 @@ mod tests {
             assert!(!moved.exe_missing);
             assert_eq!(get(c, gone)?.exe_path, "/mnt/games/Gone/Game.exe", "not found: unchanged, still Missing");
             assert_eq!(missing(c)?.len(), 2);
-            Ok(())
-        })
-        .unwrap();
-    }
-
-    #[test]
-    fn linux_only_installs_are_archived_with_their_playtime() {
-        let db = Db::open_in_memory();
-        db.with(|c| {
-            let g = games::create(c, "G", None)?;
-            let sh = add(c, g, &NewInstall { exe_path: "/vn/g/start.sh".into(), name: None })?;
-            let elf = add(c, g, &NewInstall { exe_path: "/vn/g/game".into(), name: None })?;
-            c.execute("UPDATE installs SET platform = 'lin' WHERE id = ?1", [elf])?; // detected when it was added on Linux
-            let exe = add(c, g, &NewInstall { exe_path: "/vn/g/Game.exe".into(), name: None })?;
-            c.execute(
-                "INSERT INTO sessions (game_id, install_id, started_at, last_heartbeat, duration_s, status) VALUES ((SELECT game_id FROM installs WHERE id = ?1), ?1, '2026-01-01T00:00:00Z', '2026-01-01T01:00:00Z', 3600, 'ok')",
-                [sh],
-            )?;
-            set_default(c, g, Some(sh))?;
-            let mut archived = archive_linux_only(c)?;
-            archived.sort();
-            assert_eq!(archived, vec![sh, elf]);
-            assert!(get(c, sh)?.archived && !get(c, exe)?.archived);
-            assert_eq!(games::summary(c, g)?.playtime_s, 3600, "playtime kept");
-            let default: Option<i64> = c.query_row("SELECT default_install_id FROM games WHERE id = ?1", [g], |r| r.get(0))?;
-            assert_eq!(default, None, "an archived install isn't the default any more");
-            assert!(archive_linux_only(c)?.is_empty(), "idempotent");
             Ok(())
         })
         .unwrap();

@@ -59,7 +59,7 @@ const box = mkdtempSync(join(base, "chg-"));
 const dirs = { HOME: "home", XDG_CONFIG_HOME: "config", XDG_DATA_HOME: "data", XDG_CACHE_HOME: "cache", XDG_STATE_HOME: "state", XDG_RUNTIME_DIR: "run" };
 for (const d of Object.values(dirs)) mkdirSync(join(box, d), { mode: 0o700 });
 
-const KEEP = ["PATH", "LANG", "LC_ALL", "LC_CTYPE", "TERM", "NO_COLOR", "FORCE_COLOR"];
+const KEEP = ["PATH", "LANG", "LC_ALL", "LC_CTYPE", "TERM", "NO_COLOR", "FORCE_COLOR", "CHOUMAI_GRID_ONLY"];
 const env = Object.fromEntries(KEEP.filter((k) => process.env[k] !== undefined).map((k) => [k, process.env[k]]));
 for (const [k, d] of Object.entries(dirs)) env[k] = join(box, d);
 Object.assign(env, {

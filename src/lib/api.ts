@@ -49,7 +49,6 @@ import type {
   RemapRule,
   RemapRow,
 } from "./types";
-import { appPlatform } from "./stores/platform.svelte";
 
 export const api = {
   listGames: (query: ListQuery) => invoke<GameSummary[]>("list_games", { query }),
@@ -183,8 +182,7 @@ export async function pickExecutable(): Promise<string | null> {
     filters: [
       {
         name: "Executables",
-        // Windows runs Windows programs only (natively); shortcuts work too.
-        extensions: appPlatform.os === "windows" ? ["exe", "bat", "lnk"] : ["exe", "bat", "sh", "x86_64", "AppImage"],
+        extensions: ["exe", "bat", "sh", "x86_64", "AppImage"],
       },
       { name: "All files", extensions: ["*"] },
     ],
@@ -202,17 +200,6 @@ export async function pickBackupFile(): Promise<string | null> {
       { name: "Choumai backups", extensions: ["sqlite"] },
       { name: "All files", extensions: ["*"] },
     ],
-  });
-  return typeof res === "string" ? res : null;
-}
-
-/** File picker for Locale Emulator's LEProc.exe (Windows). */
-export async function pickLocaleEmulator(): Promise<string | null> {
-  const res = await open({
-    multiple: false,
-    directory: false,
-    title: "Choose Locale Emulator's LEProc.exe",
-    filters: [{ name: "LEProc.exe", extensions: ["exe"] }],
   });
   return typeof res === "string" ? res : null;
 }

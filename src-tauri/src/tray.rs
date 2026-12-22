@@ -1,7 +1,7 @@
 //! The optional system tray icon (0.3.0, off by default): Open, Continue playing ▸, Quit.
 //!
 //! With `tray_close` (default on), closing the window hides it to the tray; with
-//! `tray_minimize`, minimizing does too (X11 and Windows only: Wayland never tells an app
+//! `tray_minimize`, minimizing does too (X11 only: Wayland never tells an app
 //! that it was minimized). Playtime tracking doesn't depend on the window: the tracker thread
 //! and the session hosts keep running while it's hidden.
 //!
@@ -179,7 +179,7 @@ fn build(app: &AppHandle) -> AppResult<TrayIcon> {
         .menu(&menu)
         .show_menu_on_left_click(false)
         .on_menu_event(|app, e| on_menu(app, e.id().as_ref()))
-        // Windows/X11 trays report clicks (Linux appindicator doesn't: there's "Open").
+        // X11 trays report clicks (appindicator doesn't: there's "Open").
         .on_tray_icon_event(|t, e| {
             if let TrayIconEvent::Click { button: MouseButton::Left, button_state: MouseButtonState::Up, .. } = e {
                 show_main(t.app_handle());

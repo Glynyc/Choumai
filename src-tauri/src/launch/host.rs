@@ -107,13 +107,7 @@ pub fn run() -> i32 {
     code
 }
 
-/// Windows: the host owns the session's named Job Object (`host_windows.rs`).
-#[cfg(windows)]
-pub fn run() -> i32 {
-    super::host_windows::run()
-}
-
-#[cfg(not(any(target_os = "linux", windows)))]
+#[cfg(not(target_os = "linux"))]
 pub fn run() -> i32 {
     eprintln!("choumai session host isn't supported on this platform");
     120

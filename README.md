@@ -2,7 +2,7 @@
 
 A visual novel library and launcher for Linux. Choumai keeps track of your VNs and their installs, pulls metadata from [VNDB](https://vndb.org), syncs your VNDB list, launches games natively or through Wine/Proton, and tracks how long you play.
 
-**Status:** 0.3.1, for Linux. Choumai is developed and tested on Fedora KDE Plasma, and the AppImage on Void Linux. 0.3.1 was the last version for Windows: its installer stays on the release page, but it gets no updates or fixes (see [Windows](#windows) below).
+**Status:** 0.4.0, for Linux. Choumai is developed and tested on Fedora KDE Plasma, and the AppImage on Void Linux. 0.3.1 was the last version for Windows: its installer stays on the release page, but it gets no updates or fixes (see [Windows](#windows) below).
 
 ![The Choumai library: a grid of VN covers with filters, search and sort](docs/screenshots/library.png)
 
@@ -82,7 +82,7 @@ Download Choumai from the [Releases](https://github.com/Glynyc/Choumai/releases)
 **RPM (Fedora and similar):**
 
 ```sh
-sudo dnf install ./Choumai-0.3.1-1.x86_64.rpm
+sudo dnf install ./Choumai-0.4.0-1.x86_64.rpm
 ```
 
 This adds Choumai to your application menu (under Games).
@@ -90,11 +90,19 @@ This adds Choumai to your application menu (under Games).
 **AppImage (any distribution):**
 
 ```sh
-chmod +x Choumai_0.3.1_amd64.AppImage
-./Choumai_0.3.1_amd64.AppImage
+chmod +x Choumai_0.4.0_amd64.AppImage
+./Choumai_0.4.0_amd64.AppImage
 ```
 
 The AppImage needs glibc 2.35 or newer (Ubuntu 22.04, Debian 12, Fedora 36 and later distributions of about that age, current Void Linux and Arch).
+
+**If the AppImage stutters** when scrolling or hovering covers (seen on some systems; the RPM isn't affected), start it with one of these variables. Either one removes the stutter, but scrolling and hover animations then feel a little slower:
+
+```sh
+WEBKIT_DISABLE_DMABUF_RENDERER=1 ./Choumai_0.4.0_amd64.AppImage
+# or
+WEBKIT_DISABLE_COMPOSITING_MODE=1 ./Choumai_0.4.0_amd64.AppImage
+```
 
 Your library is stored in `~/.local/share/app.choumai.launcher/`.
 

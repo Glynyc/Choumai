@@ -39,7 +39,7 @@
     }
   }
 
-  /** Phase 6: a backup file from another computer (e.g. Fedora → Windows) replaces this library. */
+  /** Phase 6: a backup file from another computer (another Linux machine, or Windows 0.3.1) replaces this library. */
   async function importBackupFile() {
     const path = await pickBackupFile();
     if (!path) return;
@@ -58,8 +58,6 @@
       const r = await api.importBackupFile(path);
       working = "";
       const lines = [`${r.games} ${r.games === 1 ? "game" : "games"} imported. Covers and other images are downloading again.`];
-      if (r.archivedLinux)
-        lines.push(`${r.archivedLinux} Linux-only ${r.archivedLinux === 1 ? "install was" : "installs were"} archived; ${r.archivedLinux === 1 ? "its" : "their"} playtime still counts.`);
       if (r.missingInstalls)
         lines.push(`${r.missingInstalls} ${r.missingInstalls === 1 ? "install points" : "installs point"} to a launcher that isn't on this computer. Fix them in Settings → Fix install paths.`);
       await ui.confirm({ title: "Library imported", message: lines.join("\n\n"), confirmLabel: "Reload" });

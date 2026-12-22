@@ -316,18 +316,12 @@ export interface AppInfo {
   backupsDir: string;
   schemaVersion: number;
   devBuild: boolean;
-  /** Phase 6: Wine/Proton settings exist only on Linux */
-  platform: AppPlatform;
 }
-
-export type AppPlatform = "linux" | "windows";
 
 // ── Moving a library between computers (Phase 6) ─────────────────────────────
 
 /** What an import changed to fit this system (src-tauri/src/migrate.rs). */
 export interface Adapted {
-  /** Linux-only installs archived on Windows (playtime kept) */
-  archivedLinux: number;
   /** Active installs whose launcher isn't found here */
   missingInstalls: number;
 }

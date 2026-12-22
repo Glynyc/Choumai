@@ -3,7 +3,6 @@
   import { revealItemInDir } from "@tauri-apps/plugin-opener";
   import { api, errorText, pickFolder } from "../lib/api";
   import { ui } from "../lib/stores/ui.svelte";
-  import { appPlatform } from "../lib/stores/platform.svelte";
   import type { Install, InstallUpdate, PrefixMode, ProtonOption, Runner } from "../lib/types";
 
   // Edits the selected install's runner settings; each change saves immediately.
@@ -21,13 +20,10 @@
   let protonPath = $state(initial.protonPath ?? "GE-Proton");
   let japaneseLocale = $state(initial.japaneseLocale);
   let protons = $state<ProtonOption[]>([]);
-  // Windows (Phase 6) runs every install natively: no compatibility layer, prefix or Proton.
-  const onWindows = appPlatform.os === "windows";
-  const wine = $derived(!onWindows && runner !== "native");
-  const windowsOnNative = $derived(!onWindows && runner === "native" && install.platform === "win");
+  const wine = $derived(runner !== "native");
+  const windowsOnNative = $derived(runner === "native" && install.platform === "win");
 
   $effect(() => {
-    if (onWindows) return;
     api.listProtons().then((p) => (protons = p)).catch(() => {});
   });
   const protonOptions = $derived(
@@ -103,11 +99,6 @@
 <section class="runner">
   <h3>Runner <span class="for">for "{install.name}"</span></h3>
 
-  {#if onWindows && install.platform === "lin"}
-    <p class="warn">This is a Linux launcher, which can't run on Windows. Edit the install and pick the game's .exe.</p>
-  {/if}
-
-  {#if !onWindows}
   <label class="row">
     <span>Compatibility layer</span>
     <select
@@ -153,7 +144,6 @@
       <button class="btn small" onclick={() => tool("winetricks")}>winetricks</button>
     </div>
   {/if}
-  {/if}
 
   <label class="toggle">
     <input
@@ -167,7 +157,7 @@
     <span class="switch"></span>
     <span class="text">
       Japanese locale
-      <small>{onWindows ? "Starts through Locale Emulator (Settings → Compatibility)" : "Runs with LANG=ja_JP.UTF-8"}</small>
+      <small>Runs with LANG=ja_JP.UTF-8</small>
     </span>
   </label>
 </section>

@@ -119,8 +119,6 @@ fn library_is_empty(c: &Connection) -> AppResult<bool> {
 /// (existing files in `data_dir` are kept), then swap the database in (`Db::replace_with`,
 /// which migrates an older schema with a premigrate backup first).
 pub fn import(db: &Db, data_dir: &Path, from: &Path, with_prefixes: bool) -> AppResult<Summary> {
-    // Wine prefixes are useless on Windows (games run natively), and full of symlinks.
-    let with_prefixes = with_prefixes && !cfg!(windows);
     let from = fs::canonicalize(from).map_err(|e| AppError::msg(format!("Can't open {}: {e}", from.display())))?;
     if same_dir(&from, data_dir) {
         return Err(AppError::msg("That's the data folder Choumai is already using."));
@@ -261,7 +259,6 @@ fn copy_tree(from: &Path, to: &Path) -> AppResult<(u64, u64)> {
             continue;
         }
         if m.file_type().is_symlink() {
-            #[cfg(unix)]
             std::os::unix::fs::symlink(fs::read_link(&src)?, &dst)?;
         } else if m.is_dir() {
             let (f, b) = copy_tree(&src, &dst)?;
@@ -349,8 +346,8 @@ mod tests {
 
         let s = import(&db, &target, &dev, true).unwrap();
         assert_eq!(s.games, 1);
-        assert_eq!(s.prefixes, cfg!(unix), "never copied on Windows");
-        assert!(s.files >= if cfg!(unix) { 4 } else { 3 });
+        assert!(s.prefixes);
+        assert!(s.files >= 4);
         let t = target.to_string_lossy();
         db.with(|c| {
             let one = |sql: &str| -> String { c.query_row(sql, [], |r| r.get(0)).unwrap() };
@@ -370,8 +367,6 @@ mod tests {
             assert_eq!(fs::read(target.join("prefixes/default/drive_c/saves/save1.dat")).unwrap(), b"save");
             assert_eq!(fs::read_link(target.join("prefixes/default/dosdevices/z:")).unwrap(), PathBuf::from("/"));
         }
-        #[cfg(windows)]
-        assert!(!target.join("prefixes").exists());
         assert!(fs::read_dir(target.join("backups")).unwrap().count() >= 1);
         assert!(!target.join(".import.sqlite").exists());
         assert!(!fs::read_dir(&target).unwrap().flatten().any(|e| e.file_name().to_string_lossy().starts_with(".choumai-import")));

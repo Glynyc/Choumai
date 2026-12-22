@@ -65,7 +65,7 @@ const INFRA: &[&str] = &[
     "conhost.exe", "start.exe", "wineboot.exe", "winemenubuilder.exe", "mscorsvw.exe", "steam.exe", "tabtip.exe",
     "umu-run", "umu_run.py", "proton", "pv-bwrap", "pv-adverb", "pressure-vessel-wrap", "pressure-vessel-adverb",
     "steam-runtime-launcher-service", "srt-bwrap", "srt-logger", "reaper", "wine64-preloader", "wine-preloader",
-    // Windows: Locale Emulator's loader exits once the game runs; COM surrogates.
+    // Locale Emulator's loader (it exits once the game runs) and COM surrogates.
     "leproc.exe", "dllhost.exe",
 ];
 
@@ -102,7 +102,7 @@ const HELPERS: &[&str] = &[
     "falkon", "midori", "zen", "zen-bin", "iexplore.exe", "msedge",
     // document viewers, crash handlers
     "okular", "evince", "drkonqi", "winedbg", "winedbg.exe",
-    // Windows: browsers, viewers and crash reporters a game may open
+    // Windows programs (under Wine): browsers, viewers and crash reporters a game may open
     "msedge.exe", "chrome.exe", "firefox.exe", "brave.exe", "opera.exe", "vivaldi.exe", "iexplore.exe",
     "werfault.exe", "werfaultsecure.exe", "acrord32.exe", "acrobat.exe", "sumatrapdf.exe", "mspaint.exe",
     "photos.exe", "applicationframehost.exe", "openwith.exe",
@@ -455,10 +455,9 @@ pub fn recover_with(
 
 // ── /proc ────────────────────────────────────────────────────────────────────
 
-/// Our user's processes (Linux). `markers` is used on Windows only: Linux reads every
-/// process's marker from its environment.
+/// Our user's processes, each with the session marker from its environment.
 #[cfg(target_os = "linux")]
-pub fn scan(_markers: &[&str]) -> Vec<Proc> {
+pub fn scan() -> Vec<Proc> {
     use std::os::unix::fs::MetadataExt;
     let uid = unsafe { libc::getuid() };
     let me = std::process::id();
@@ -516,15 +515,8 @@ pub fn arg_names(cmdline: &[u8]) -> Vec<String> {
     out
 }
 
-/// Every process (Toolhelp snapshot), with the processes of each session's Job Object
-/// (`markers`) carrying that session's marker.
-#[cfg(windows)]
-pub fn scan(markers: &[&str]) -> Vec<Proc> {
-    super::tracker_windows::scan(markers)
-}
-
-#[cfg(not(any(target_os = "linux", windows)))]
-pub fn scan(_markers: &[&str]) -> Vec<Proc> {
+#[cfg(not(target_os = "linux"))]
+pub fn scan() -> Vec<Proc> {
     vec![]
 }
 
@@ -941,7 +933,7 @@ mod tests {
         let mut ended = vec![];
         for _ in 0..40 {
             std::thread::sleep(std::time::Duration::from_millis(250));
-            ended = tick(&db, &mut list, &scan(&[&marker]), Utc::now()).unwrap();
+            ended = tick(&db, &mut list, &scan(), Utc::now()).unwrap();
             if !ended.is_empty() {
                 break;
             }
@@ -961,7 +953,7 @@ mod tests {
         let marker = format!("test-{}", std::process::id());
         let mut child = std::process::Command::new("sleep").arg("5").env(super::super::MARKER_ENV, &marker).spawn().unwrap();
         std::thread::sleep(std::time::Duration::from_millis(100));
-        let found = members(&scan(&[&marker]), &marker, None);
+        let found = members(&scan(), &marker, None);
         child.kill().ok();
         child.wait().ok();
         assert_eq!(found, vec![child.id()]);

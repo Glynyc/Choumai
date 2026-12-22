@@ -43,7 +43,13 @@ const CASES = [
   { w: 1000, h: 700, scenario: "modal" },
   { w: 1000, h: 560, scenario: "modal" },
   { w: 2560, h: 1440, scenario: "modal" },
+  // Hovering a card must not change how its neighbours are drawn (scripts/grid_hover.py).
+  { w: 1320, h: 840, scenario: "hover" },
 ];
+// CHOUMAI_GRID_ONLY=hover,hover:noglow,… runs just those scenarios (at 1320×840 if not listed above).
+const ONLY = (process.env.CHOUMAI_GRID_ONLY ?? "").split(",").filter(Boolean);
+const RUN = ONLY.length ? ONLY.map((s) => CASES.find((c) => c.scenario === s && !c.tile) ?? { w: 1320, h: 840, scenario: s }) : CASES;
+const isHover = (s) => s.split(":")[0] === "hover";
 
 const near = (a, b) => Math.abs(a - b) <= 1;
 const tracksOf = (r) => r.columns.split(" ").filter(Boolean).length;
@@ -52,6 +58,18 @@ function check(r, scenario, minCard = MIN_CARD) {
   const errors = [];
   if (r.error) return [r.error];
   if (scenario === "modal") return r.errors;
+  if (isHover(scenario)) {
+    // The hovered card's glow may tint a neighbour's edge faintly; anything stronger means the
+    // neighbour itself was drawn differently (WebKitGTK redrew it a pixel larger while composited).
+    const errors = [...r.errors];
+    if (!errors.length && r.blank) errors.push("the captured frames are blank: nothing to compare");
+    if (!errors.length && r.noise > 50) errors.push(`the page wasn't still before the hover (${r.noise} px changed)`);
+    for (const f of r.frames ?? [])
+      for (const [name, d] of Object.entries(f.frames))
+        if (d.cover.strong > 0)
+          errors.push(`card ${f.who} of the hovered one (image ${f.natural?.join("×")}) changed while it was hovered: ${d.cover.strong} px by up to ${d.cover.max}/255 at "${name}", box ${JSON.stringify(d.cover.bbox)} of ${d.cover.size.join("×")} (left half ${d.cover.left}, right half ${d.cover.right})`);
+    return errors;
+  }
   // NSFW blur must survive other cover filters (e.g. the "Not installed" dimming once replaced it).
   for (const [i, k] of r.cards.entries()) {
     if (k.blurred && !/blur\(/.test(k.filter)) errors.push(`card ${i}: blurred cover has no blur filter (filter: ${k.filter})`);
@@ -169,11 +187,11 @@ async function main() {
     await waitForSocket(runtimeDir, kwin);
 
     let failed = 0;
-    for (const c of CASES) {
-      const name = `${c.scenario}-${c.w}x${c.h}${c.tile ? `-tile${c.tile}` : ""}`;
+    for (const c of RUN) {
+      const name = `${c.scenario.replaceAll(":", "-")}-${c.w}x${c.h}${c.tile ? `-tile${c.tile}` : ""}`;
       const png = join(screens, `check-grid-${name}.png`);
       const probe = () =>
-        run("python3", [join(root, "scripts", "grid_probe.py"), c.tile ? `${url}&set=tile_size:${c.tile}` : url, c.w, c.h, c.scenario, png].map(String), {
+        run("python3", [join(root, "scripts", "grid_probe.py"), c.tile ? `${url}&set=tile_size:${c.tile}` : isHover(c.scenario) ? `${url}&set=nsfw_blur:false` : url, c.w, c.h, c.scenario, isHover(c.scenario) ? png.replace(/\.png$/, "") : png].map(String), {
           WAYLAND_DISPLAY: SOCKET,
           GDK_BACKEND: "wayland",
         });
@@ -195,9 +213,13 @@ async function main() {
         failed++;
         console.log(`✗ ${name}: ${errors.length} problem(s)`);
         for (const e of errors.slice(0, 8)) console.log(`    ${e}`);
+        if (isHover(c.scenario)) console.log(`    frames: ${png.replace(/\.png$/, "")}-<before|in-mid|on|out-mid|after>.png`);
         if (c.scenario === "modal" && r.panel)
           console.log(`    measured: panel ${r.panel.h}px, fixed part ${r.fixed.h}px, runner area ${r.scroll.h}px (content ${r.scroll.content}px)${r.compact ? ", collapsed" : ""}`);
-        console.log(`    screenshot: ${png}`);
+        if (!isHover(c.scenario)) console.log(`    screenshot: ${png}`);
+      } else if (isHover(c.scenario)) {
+        const faint = Math.max(0, ...r.frames.flatMap((f) => Object.values(f.frames).map((d) => d.cover.max)));
+        console.log(`✓ ${name}: ${r.frames.length} neighbours unchanged while card ${r.target} lifts and settles (${r.hover} hover; glow tint at most ${faint}/255)`);
       } else if (c.scenario === "modal") {
         console.log(`✓ ${name}: one scroll area, no overlap (fixed ${r.fixed.h}px, runner area ${r.scroll.h}px${r.compact ? ", runner settings collapsed" : ""})`);
       } else {
@@ -217,10 +239,10 @@ async function main() {
       console.log("✓ dev CSS: no ?svelte&type=style requests");
     }
     if (failed) {
-      console.log(`\nGrid check failed (${failed} problem case(s); ${CASES.length} layout cases ran).`);
+      console.log(`\nGrid check failed (${failed} problem case(s); ${RUN.length} layout cases ran).`);
       process.exitCode = 1;
     } else {
-      console.log(`\nGrid and modal layout checks passed (WebKitGTK, ${CASES.length} cases).`);
+      console.log(`\nGrid and modal layout checks passed (WebKitGTK, ${RUN.length} cases).`);
     }
   } finally {
     // The outer script also kills everything left in the sandbox and deletes it.

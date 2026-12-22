@@ -47,9 +47,6 @@ async function start() {
     }
     if (params.has("layoutcheck")) setTimeout(() => check.showModalLayoutCheck(), 0);
   }
-  // Phase 6: Linux or Windows decides which runner settings exist.
-  const { loadPlatform } = await import("./lib/stores/platform.svelte");
-  await loadPlatform();
   mount(App, { target: document.getElementById("app")! });
   // The window starts hidden (no white flash): show it now that the app's DOM and theme CSS
   // exist, so its first paint is the UI. Not requestAnimationFrame: hidden pages get no

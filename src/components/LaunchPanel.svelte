@@ -3,7 +3,6 @@
   import { formatPlaytime, formatRelative } from "../lib/format";
   import { installLabel } from "../lib/releases";
   import { sessions } from "../lib/stores/sessions.svelte";
-  import { appPlatform } from "../lib/stores/platform.svelte";
   import { ui } from "../lib/stores/ui.svelte";
   import type { GameDetail } from "../lib/types";
   import Icon from "./Icon.svelte";
@@ -125,7 +124,7 @@
       {#if sessions.waitingToClose(running)}
         <p class="note" role="status">Waiting for the game to close… If it asks whether to quit, answer it in the game's window.</p>
       {/if}
-      {#if running.waiting && runningInstall?.runner !== "native" && appPlatform.os !== "windows"}
+      {#if running.waiting && runningInstall?.runner !== "native"}
         <p class="note">
           {runningInstall?.runner === "umu" ? "Proton" : "Wine"} is getting ready. The first start can take a few minutes
           ({runningInstall?.runner === "umu" ? "umu downloads Proton and " : ""}a new prefix is set up). Playtime starts when the game appears.

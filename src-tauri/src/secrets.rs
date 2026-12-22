@@ -1,7 +1,7 @@
 //! The VNDB API token (Phase 3b).
 //!
-//! The token is only ever stored in the system keyring: Secret Service on Linux
-//! (KWallet answers it on Plasma 6), Credential Manager on Windows. Never in
+//! The token is only ever stored in the system keyring: Secret Service (KWallet
+//! answers it on Plasma 6). Never in
 //! SQLite, settings, files, logs, `Debug` output or error messages. Without a
 //! keyring it is kept in memory for this session only.
 //!
@@ -48,7 +48,7 @@ pub trait Store: Send + Sync {
 /// blocks (KWallet may even ask to be unlocked), and must not run inside tokio.
 pub struct Keyring;
 
-#[cfg(any(target_os = "linux", windows))]
+#[cfg(target_os = "linux")]
 mod system {
     use super::*;
 
@@ -96,7 +96,7 @@ mod system {
     }
 }
 
-#[cfg(not(any(target_os = "linux", windows)))]
+#[cfg(not(target_os = "linux"))]
 impl Store for Keyring {
     fn get(&self) -> Result<Option<String>, String> {
         Err("no system keyring on this platform".into())

@@ -48,23 +48,17 @@ fn is_candidate(path: &Path) -> bool {
     if SKIP_PREFIXES.iter().any(|p| name.starts_with(p)) {
         return false;
     }
-    // Windows (Phase 6) runs only Windows programs, natively.
-    let exts: &[&str] = if cfg!(windows) { &["exe", "bat"] } else { &["exe", "x86_64", "x86", "appimage", "sh"] };
+    let exts = ["exe", "x86_64", "x86", "appimage", "sh"];
     exts.iter().any(|e| name.ends_with(&format!(".{e}"))) || (path.extension().is_none() && is_native_binary(path))
 }
 
 /// An extensionless Linux executable (many native games ship one): executable bit + ELF header.
-#[cfg(unix)]
 fn is_native_binary(path: &Path) -> bool {
     use std::io::Read;
     use std::os::unix::fs::PermissionsExt;
     let exec = fs::metadata(path).map(|m| m.permissions().mode() & 0o111 != 0).unwrap_or(false);
     let mut magic = [0u8; 4];
     exec && fs::File::open(path).and_then(|mut f| f.read_exact(&mut magic)).is_ok() && magic == *b"\x7fELF"
-}
-#[cfg(not(unix))]
-fn is_native_binary(_: &Path) -> bool {
-    false
 }
 
 pub fn scan(root: &Path, known_exes: &HashSet<String>) -> AppResult<Vec<ScanCandidate>> {
@@ -162,20 +156,6 @@ mod tests {
         let p = root.join(rel);
         fs::create_dir_all(p.parent().unwrap()).unwrap();
         fs::write(p, vec![0u8; size]).unwrap();
-    }
-
-    #[cfg(windows)]
-    #[test]
-    fn windows_finds_exe_and_bat_only() {
-        let d = tempfile::tempdir().unwrap();
-        let r = d.path();
-        touch(r, "Hoshimi Bay/HoshimiBay.exe", 10);
-        touch(r, "Hoshimi Bay/unins000.exe", 5);
-        touch(r, "Kite/Kite Story.sh", 1);
-        touch(r, "Kite/start.bat", 1);
-        let c = scan(r, &HashSet::new()).unwrap();
-        let rels: Vec<_> = c.iter().map(|c| c.relative_path.replace('\\', "/")).collect();
-        assert_eq!(rels, vec!["Hoshimi Bay/HoshimiBay.exe", "Kite/start.bat"]);
     }
 
     #[cfg(unix)]

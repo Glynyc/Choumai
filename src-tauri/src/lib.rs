@@ -27,10 +27,7 @@ const SHOW_FALLBACK: std::time::Duration = std::time::Duration::from_secs(5);
 /// on the window and the webview, so there's no white flash while the page loads. The
 /// frontend shows it (`commands::app_ready`); a fallback shows it anyway after
 /// `SHOW_FALLBACK`, so a page that never signals still appears.
-///
-/// Windows dev builds keep WebView2's browser profile with the dev library (`<data>\webview`)
-/// instead of `%LOCALAPPDATA%\app.choumai.launcher`; release builds keep WebView2's default there.
-fn main_window(app: &tauri::App, data_dir: &std::path::Path) -> tauri::Result<()> {
+fn main_window(app: &tauri::App) -> tauri::Result<()> {
     let config = app
         .config()
         .app
@@ -39,12 +36,7 @@ fn main_window(app: &tauri::App, data_dir: &std::path::Path) -> tauri::Result<()
         .find(|w| w.label == "main")
         .cloned()
         .expect("tauri.conf.json defines the main window");
-    let builder = tauri::WebviewWindowBuilder::from_config(app.handle(), &config)?;
-    #[cfg(all(windows, debug_assertions))]
-    let builder = builder.data_directory(data_dir.join("webview"));
-    #[cfg(not(all(windows, debug_assertions)))]
-    let _ = data_dir;
-    let window = builder.build()?;
+    let window = tauri::WebviewWindowBuilder::from_config(app.handle(), &config)?.build()?;
     // 0.3.0: last size/position (or Start maximized), applied while the window is still hidden.
     window::restore(&window);
     let events = window.clone();
@@ -116,7 +108,6 @@ pub fn run() {
                     if let Err(e) = app.asset_protocol_scope().allow_directory(&images, true) {
                         eprintln!("[choumai] can't allow image directory: {e}");
                     }
-                    let data_dir = state.data_dir.clone();
                     app.manage(state);
                     app.manage(launch::Launcher::default());
                     app.manage(tray::Tray::default());
@@ -124,7 +115,7 @@ pub fn run() {
                     launch::start_tracking(app.handle());
                     // The window is created here, after the state exists (`"create": false` in
                     // tauri.conf.json), so the page's first commands always find it.
-                    main_window(app, &data_dir)?;
+                    main_window(app)?;
                     tray::listen(app.handle());
                     tray::apply(app.handle());
                 }

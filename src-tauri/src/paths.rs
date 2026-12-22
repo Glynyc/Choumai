@@ -8,7 +8,7 @@ pub const DATA_DIR_ENV: &str = "VNL_DATA_DIR";
 /// Where app data (database, backups, images, prefixes) lives:
 /// 1. `$VNL_DATA_DIR` if set and non-empty,
 /// 2. `<project>/dev-data/` in debug builds,
-/// 3. the per-user app data dir (XDG on Linux, AppData on Windows) in release builds.
+/// 3. the per-user app data dir (`~/.local/share/app.choumai.launcher`) in release builds.
 ///
 /// The result is created if needed and made absolute with no `..`: file paths
 /// under it (e.g. cached images) are checked against the asset-protocol scope,
@@ -26,14 +26,7 @@ pub fn resolve_data_dir(app: &tauri::AppHandle) -> AppResult<PathBuf> {
 /// Creates `dir` and returns its absolute, `..`-free form.
 pub fn normalize(dir: &std::path::Path) -> AppResult<PathBuf> {
     std::fs::create_dir_all(dir)?;
-    let abs = std::fs::canonicalize(dir)?;
-    // Windows canonical paths carry a `\\?\` prefix that other APIs dislike.
-    #[cfg(windows)]
-    let abs = match abs.to_str().and_then(|s| s.strip_prefix(r"\\?\")) {
-        Some(p) if !p.starts_with("UNC") => PathBuf::from(p),
-        _ => abs,
-    };
-    Ok(abs)
+    Ok(std::fs::canonicalize(dir)?)
 }
 
 fn resolve(

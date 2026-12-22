@@ -97,7 +97,7 @@ Migrations live in `src-tauri/src/db/sql/`. Before any pending migration the dat
 
 ## Windows (no longer supported)
 
-Choumai is Linux-only; 0.3.1 was the last Windows release. The Windows code is still in the tree, but it's no longer built or tested, and it's due to be removed: the Job Object session host and tracker (`launch/host_windows.rs`, `launch/tracker_windows.rs`), the Windows launch rules and Locale Emulator support in `launch/runners.rs`, and the Windows branches of the settings UI. Don't build on it.
+Choumai is Linux-only; 0.3.1 was the last Windows release. The Windows code was removed in 0.4.0: the Job Object session host and tracker, the Windows launch rules and Locale Emulator support, and the Windows branches of the settings UI. It's still in git at tag `v0.3.1`. The Windows process names in `launch/tracker.rs` stay, because Wine uses them.
 
 What stays is the part that moves a library between computers (`migrate.rs`): importing a backup file, marking installs whose launcher isn't on this computer as Missing, and Settings → Fix install paths.
 

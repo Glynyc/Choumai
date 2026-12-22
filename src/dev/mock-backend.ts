@@ -473,11 +473,7 @@ export function installMockBackend() {
         savedSettings[a.key as string] = a.value as string;
         return null;
       case "app_info":
-        // `&os=windows`: the Windows UI (Phase 6).
-        return {
-          dataDir: "/mock", dbPath: "/mock/library.sqlite", backupsDir: "/mock/backups", schemaVersion: 1, devBuild: true,
-          platform: new URLSearchParams(location.search).get("os") === "windows" ? "windows" : "linux",
-        };
+        return { dataDir: "/mock", dbPath: "/mock/library.sqlite", backupsDir: "/mock/backups", schemaVersion: 1, devBuild: true };
       // `&missing`: two installs whose launcher isn't found (Fix install paths).
       case "installs_missing":
       case "installs_remap_preview": {
@@ -526,8 +522,6 @@ export function installMockBackend() {
           { value: "/mock/compatibilitytools.d/GE-Proton10-4", label: "GE-Proton10-4" },
         ];
       case "compat_status":
-        if (new URLSearchParams(location.search).get("os") === "windows")
-          return [{ id: "locale-emulator", name: "Locale Emulator (Japanese locale)", ok: false, detail: "Not found: installs with \"Japanese locale\" on won't start", fix: "Download Locale Emulator, unpack it anywhere, then pick its LEProc.exe below.", optional: true, link: "https://github.com/xupefei/Locale-Emulator/releases" }];
         return [
           { id: "wine", name: "Wine", ok: true, detail: "wine-11.21 (Staging) · /usr/bin/wine", fix: null, optional: false },
           new URLSearchParams(location.search).has("umumissing")

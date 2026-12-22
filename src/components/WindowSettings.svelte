@@ -3,7 +3,6 @@
 <script lang="ts">
   import { onMount } from "svelte";
   import { api, errorText } from "../lib/api";
-  import { appPlatform } from "../lib/stores/platform.svelte";
   import { ui } from "../lib/stores/ui.svelte";
   import type { TrayStatus } from "../lib/types";
 
@@ -64,9 +63,8 @@
     Start maximized
   </label>
   <p class="hint">
-    Otherwise Choumai opens at the size it had when you closed it{appPlatform.os === "linux"
-      ? " (on Wayland, the desktop decides where the window goes)"
-      : ", in the same place"}. Press F11 for fullscreen.
+    Otherwise Choumai opens at the size it had when you closed it (on Wayland, the desktop decides where the
+    window goes). Press F11 for fullscreen.
   </p>
 
   <label class="check">

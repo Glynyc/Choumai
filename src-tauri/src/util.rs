@@ -9,15 +9,7 @@ pub fn now() -> String {
 /// Looks an executable up on `$PATH`, like `which`.
 pub fn find_in_path(name: &str) -> Option<PathBuf> {
     let path = std::env::var_os("PATH")?;
-    // Windows: `foo` also finds `foo.exe`.
-    let names: Vec<String> = if cfg!(windows) && Path::new(name).extension().is_none() {
-        vec![name.to_owned(), format!("{name}.exe")]
-    } else {
-        vec![name.to_owned()]
-    };
-    std::env::split_paths(&path)
-        .flat_map(|dir| names.iter().map(move |n| dir.join(n)))
-        .find(|p| is_executable(p))
+    std::env::split_paths(&path).map(|dir| dir.join(name)).find(|p| is_executable(p))
 }
 
 /// Like `find_in_path`, but also looks in the usual install locations an app
@@ -34,15 +26,9 @@ pub fn find_tool(name: &str) -> Option<PathBuf> {
     })
 }
 
-#[cfg(unix)]
 fn is_executable(p: &Path) -> bool {
     use std::os::unix::fs::PermissionsExt;
     p.metadata().map(|m| m.is_file() && m.permissions().mode() & 0o111 != 0).unwrap_or(false)
-}
-
-#[cfg(not(unix))]
-fn is_executable(p: &Path) -> bool {
-    p.is_file()
 }
 
 /// English name for a VNDB language code (common ones; others fall back to the code).

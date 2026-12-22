@@ -39,6 +39,18 @@
     border: none;
     background: none;
     text-align: left;
+    /* The hovered card paints above every other card, also while it settles back (the delay
+       is the lift's duration). WebKitGTK composites the lifting cover, and any card painted
+       after it was composited with it for the length of the animation and redrawn a pixel
+       wider and taller: the card below wobbled (check:grid's hover case). */
+    position: relative;
+    z-index: 0;
+    transition: z-index 0s 0.2s;
+  }
+  .card:hover,
+  .card:focus-visible {
+    z-index: 1;
+    transition-delay: 0s;
   }
   .cover {
     position: relative;

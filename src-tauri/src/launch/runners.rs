@@ -42,76 +42,11 @@ pub const UMU_MISSING: &str = concat!(
     "\n\nor switch this install's Compatibility layer to Wine."
 );
 
-/// Locale Emulator's releases page (Windows: the Japanese locale option needs it).
-pub const LE_RELEASES: &str = "https://github.com/xupefei/Locale-Emulator/releases";
-pub const LE_MISSING: &str = "\"Japanese locale\" is on, but Locale Emulator wasn't found.\n\nDownload it from https://github.com/xupefei/Locale-Emulator/releases, unpack it, and pick its LEProc.exe in Settings → Compatibility. Or turn off \"Japanese locale\" for this install.";
-pub const LINUX_ON_WINDOWS: &str =
-    "This is a Linux launcher (.sh script or Linux program), which can't run on Windows. Edit the install and pick the game's Windows .exe.";
-
 pub struct Ctx<'a> {
     /// `<data>/prefixes`
     pub prefixes_dir: PathBuf,
     /// Finds a tool like `wine` or `umu-run` (`util::find_tool` in the app).
     pub find: &'a dyn Fn(&str) -> Option<PathBuf>,
-    /// Windows: Locale Emulator's `LEProc.exe`, if found (`find_locale_emulator`).
-    pub locale_emulator: Option<PathBuf>,
-}
-
-/// Locale Emulator's `LEProc.exe`: the path picked in Settings if it exists, else the usual
-/// places (next to Choumai, Program Files, `%LOCALAPPDATA%\Programs`, PATH). LE is portable,
-/// so there's no install record to read.
-pub fn find_locale_emulator(configured: Option<&str>) -> Option<PathBuf> {
-    if let Some(p) = configured.map(str::trim).filter(|p| !p.is_empty()).map(PathBuf::from) {
-        if p.is_file() {
-            return Some(p);
-        }
-    }
-    let var = |k: &str| std::env::var_os(k).map(PathBuf::from);
-    let mut dirs: Vec<PathBuf> = vec![];
-    if let Some(me) = std::env::current_exe().ok().and_then(|p| p.parent().map(Path::to_path_buf)) {
-        dirs.push(me.join("Locale Emulator"));
-    }
-    for (k, sub) in [("ProgramFiles", ""), ("ProgramFiles(x86)", ""), ("LOCALAPPDATA", "Programs")] {
-        if let Some(base) = var(k) {
-            dirs.push(base.join(sub).join("Locale Emulator"));
-        }
-    }
-    dirs.into_iter()
-        .map(|d| d.join("LEProc.exe"))
-        .find(|p| p.is_file())
-        .or_else(|| crate::util::find_in_path("LEProc.exe"))
-}
-
-/// What a Windows install runs: the exe (or batch file) itself, a shortcut through
-/// `cmd /c start` (so the game it opens is still a child of the session), and with
-/// "Japanese locale" the exe through Locale Emulator (`LEProc.exe -run <exe> …`).
-fn windows_target(install: &InstallInfo, exe: &Path, ctx: &Ctx) -> AppResult<(PathBuf, Vec<String>)> {
-    if install.platform == "lin" || crate::db::installs::detect_platform(exe) == "lin" {
-        return Err(AppError::msg(LINUX_ON_WINDOWS));
-    }
-    let ext = exe.extension().map(|e| e.to_string_lossy().to_lowercase()).unwrap_or_default();
-    let path = exe.to_string_lossy().into_owned();
-    if install.japanese_locale {
-        if !matches!(ext.as_str(), "exe" | "com") {
-            return Err(AppError::msg(
-                "Locale Emulator can only start .exe files. Point this install at the game's .exe, or turn off \"Japanese locale\".",
-            ));
-        }
-        let le = ctx.locale_emulator.clone().ok_or_else(|| AppError::msg(LE_MISSING))?;
-        return Ok((le, vec!["-run".into(), path]));
-    }
-    match ext.as_str() {
-        // Rust's std runs batch files through cmd.exe with safe quoting.
-        "exe" | "com" | "bat" | "cmd" => Ok((exe.to_path_buf(), vec![])),
-        "lnk" => {
-            let cmd = std::env::var_os("ComSpec").map(PathBuf::from).unwrap_or_else(|| PathBuf::from("cmd.exe"));
-            Ok((cmd, vec!["/c".into(), "start".into(), String::new(), path]))
-        }
-        _ => Err(AppError::msg(format!(
-            "This isn't a Windows program (.exe, .bat or .lnk):\n{}\n\nEdit the install and pick the game's .exe.",
-            exe.display()
-        ))),
-    }
 }
 
 /// The install's Wine prefix: its own path if set, else the shared one.
@@ -151,23 +86,12 @@ fn kv(k: &str, v: impl Into<String>) -> (String, String) {
 
 /// The full launch for an install. Doesn't touch the disk (the caller creates the prefix).
 pub fn build(install: &InstallInfo, marker: &str, log: Option<PathBuf>, ctx: &Ctx) -> AppResult<LaunchSpec> {
-    build_for(install, marker, log, ctx, cfg!(windows))
-}
-
-/// `build` for Windows (`windows = true`: every install runs natively, whatever runner it
-/// was given on Linux; the stored runner is kept) or Linux.
-pub fn build_for(install: &InstallInfo, marker: &str, log: Option<PathBuf>, ctx: &Ctx, windows: bool) -> AppResult<LaunchSpec> {
     let (exe, cwd) = exe_and_cwd(install)?;
     let mut env: Vec<(String, String)> = vec![];
-    let (program, mut args) = if windows {
-        windows_target(install, &exe, ctx)?
-    } else {
-        linux_target(install, &exe, ctx, &mut env)?
-    };
+    let (program, mut args) = linux_target(install, &exe, ctx, &mut env)?;
     args.extend(split_args(&install.launch_args)?);
 
-    // Windows has no per-process locale variables: Locale Emulator does that job.
-    if install.japanese_locale && !windows {
+    if install.japanese_locale {
         env.push(kv("LANG", JA_LOCALE));
         env.push(kv("LC_ALL", JA_LOCALE));
     }
@@ -236,7 +160,7 @@ fn linux_target(install: &InstallInfo, exe: &Path, ctx: &Ctx, env: &mut Vec<(Str
     let exe = exe.to_path_buf();
     Ok(match install.runner.as_str() {
         "native" => {
-            if cfg!(unix) && is_windows_file(&exe) {
+            if is_windows_file(&exe) {
                 return Err(AppError::msg(
                     "This is a Windows program. Set this install's Compatibility layer to Proton (umu-launcher) or Wine to run it.",
                 ));
@@ -282,98 +206,13 @@ mod tests {
     }
 
     fn ctx<'a>(find: &'a dyn Fn(&str) -> Option<PathBuf>) -> Ctx<'a> {
-        Ctx { prefixes_dir: "/data/prefixes".into(), find, locale_emulator: None }
+        Ctx { prefixes_dir: "/data/prefixes".into(), find }
     }
 
     /// The Linux launch (wine/umu/native runners).
     #[cfg(unix)]
     fn lb(i: &InstallInfo, marker: &str, log: Option<PathBuf>, ctx: &Ctx) -> AppResult<LaunchSpec> {
-        build_for(i, marker, log, ctx, false)
-    }
-
-    /// The Windows launch.
-    fn wb(i: &InstallInfo, ctx: &Ctx) -> AppResult<LaunchSpec> {
-        build_for(i, "m", None, ctx, true)
-    }
-
-    fn win_install(dir: &Path, exe: &str, runner: &str) -> InstallInfo {
-        let mut i = install(dir, exe, runner);
-        i.platform = "win".into();
-        i
-    }
-
-    #[test]
-    fn windows_runs_everything_natively_whatever_the_runner() {
-        let d = tempfile::tempdir().unwrap();
-        for f in ["Game.exe", "start.bat", "Game.lnk", "readme.txt"] {
-            std::fs::write(d.path().join(f), "MZ").unwrap();
-        }
-        let none = |_: &str| None;
-        for runner in ["native", "wine", "umu"] {
-            let s = wb(&win_install(d.path(), "Game.exe", runner), &ctx(&none)).unwrap();
-            assert_eq!(s.program, d.path().join("Game.exe"), "{runner}");
-            assert_eq!(s.args, ["--fullscreen"]);
-            assert_eq!(s.cwd, d.path());
-            assert_eq!(get(&s, "WINEPREFIX"), None);
-            assert_eq!(get(&s, "FOO"), Some("1"), "the install's env still applies");
-            assert_eq!(s.env.last().unwrap(), &("VNL_SESSION".to_string(), "m".to_string()));
-        }
-        let s = wb(&win_install(d.path(), "start.bat", "native"), &ctx(&none)).unwrap();
-        assert_eq!(s.program, d.path().join("start.bat"), "std runs batch files through cmd safely");
-        // A shortcut opens through `cmd /c start`, so its game is still a child of the session.
-        let s = wb(&win_install(d.path(), "Game.lnk", "native"), &ctx(&none)).unwrap();
-        assert_eq!(&s.args[..3], ["/c", "start", ""]);
-        assert_eq!(s.args[3], d.path().join("Game.lnk").to_string_lossy());
-        assert!(wb(&win_install(d.path(), "readme.txt", "native"), &ctx(&none)).unwrap_err().to_string().contains("isn't a Windows program"));
-    }
-
-    #[test]
-    fn windows_refuses_linux_launchers() {
-        let d = tempfile::tempdir().unwrap();
-        std::fs::write(d.path().join("Game.sh"), "#!/bin/sh\n").unwrap();
-        std::fs::write(d.path().join("game"), "\x7fELF").unwrap();
-        std::fs::write(d.path().join("Game.exe"), "MZ").unwrap();
-        let none = |_: &str| None;
-        for f in ["Game.sh", "game"] {
-            let e = wb(&win_install(d.path(), f, "native"), &ctx(&none)).unwrap_err().to_string();
-            assert!(e.contains("Linux launcher"), "{f}: {e}");
-        }
-        // An install marked as Linux is refused even if the file looks fine.
-        let e = wb(&install(d.path(), "Game.exe", "native"), &ctx(&none)).unwrap_err().to_string();
-        assert!(e.contains("Linux launcher"), "{e}");
-    }
-
-    #[test]
-    fn windows_japanese_locale_goes_through_locale_emulator() {
-        let d = tempfile::tempdir().unwrap();
-        std::fs::write(d.path().join("Game.exe"), "MZ").unwrap();
-        std::fs::write(d.path().join("start.bat"), "").unwrap();
-        let none = |_: &str| None;
-        let mut i = win_install(d.path(), "Game.exe", "native");
-        i.japanese_locale = true;
-        let e = wb(&i, &ctx(&none)).unwrap_err().to_string();
-        assert!(e.contains("Locale Emulator wasn't found") && e.contains(LE_RELEASES), "{e}");
-
-        let le = PathBuf::from(r"C:\Tools\Locale Emulator\LEProc.exe");
-        let with_le = Ctx { locale_emulator: Some(le.clone()), ..ctx(&none) };
-        let s = wb(&i, &with_le).unwrap();
-        assert_eq!(s.program, le);
-        assert_eq!(s.args, ["-run", d.path().join("Game.exe").to_string_lossy().as_ref(), "--fullscreen"]);
-        assert_eq!((get(&s, "LANG"), get(&s, "LC_ALL")), (None, None), "no locale variables on Windows");
-
-        i.exe_path = d.path().join("start.bat").to_string_lossy().into_owned();
-        assert!(wb(&i, &with_le).unwrap_err().to_string().contains("only start .exe"));
-    }
-
-    #[test]
-    fn locale_emulator_setting_wins_when_the_file_exists() {
-        let d = tempfile::tempdir().unwrap();
-        let le = d.path().join("LEProc.exe");
-        std::fs::write(&le, "MZ").unwrap();
-        assert_eq!(find_locale_emulator(Some(le.to_str().unwrap())), Some(le));
-        // A stale setting falls back to the usual places (none in a test environment).
-        let missing = d.path().join("gone").join("LEProc.exe");
-        assert_ne!(find_locale_emulator(Some(missing.to_str().unwrap())), Some(missing));
+        build(i, marker, log, ctx)
     }
 
     // The Linux runner tests use Linux paths (`/data/prefixes/default`).

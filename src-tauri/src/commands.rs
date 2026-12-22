@@ -38,7 +38,7 @@ type S<'a> = State<'a, AppState>;
 
 // Commands that touch the database are `#[tauri::command(async)]`: Tauri runs plain sync
 // commands on the main thread, where waiting for the database (held by a long import or
-// restore) freezes the window ("Not responding" on Windows). Never add a sync DB command.
+// restore) freezes the window. Never add a sync DB command.
 
 #[tauri::command(async)]
 pub fn list_games(state: S, query: ListQuery) -> AppResult<Vec<GameSummary>> {
@@ -215,8 +215,6 @@ pub struct AppInfo {
     backups_dir: String,
     schema_version: u32,
     dev_build: bool,
-    /// "linux" or "windows": the frontend hides Wine/Proton settings on Windows (Phase 6).
-    platform: &'static str,
 }
 
 /// The frontend has mounted and painted: show the main window (created hidden, see
@@ -239,7 +237,6 @@ pub fn app_info(state: S) -> AppResult<AppInfo> {
         backups_dir: state.db.backups_dir.to_string_lossy().into_owned(),
         schema_version: state.db.with(|c| migrations::user_version(c))?,
         dev_build: cfg!(debug_assertions),
-        platform: if cfg!(windows) { "windows" } else { "linux" },
     })
 }
 
@@ -264,7 +261,7 @@ pub async fn restore_backup(app: tauri::AppHandle, file_name: String) -> AppResu
         let t = std::time::Instant::now();
         st.db.restore(&file_name)?;
         // A backup copied over from the other system needs the same fixes as an import.
-        st.db.with(|c| crate::migrate::adapt_for_this_os(c, cfg!(windows)))?;
+        st.db.with(|c| crate::migrate::adapt_for_this_os(c))?;
         crate::migrate::repair_images(&st.db, &st.images_dir(), "restore");
         eprintln!("[choumai] restore: done ({} ms)", t.elapsed().as_millis());
         Ok(())
@@ -332,8 +329,8 @@ pub async fn import_library(app: tauri::AppHandle, path: String, prefixes: bool)
         if let Err(e) = crate::vndb::images::repair_paths(&st.db, &st.images_dir()) {
             eprintln!("[choumai] can't repair image paths after the import: {e}");
         }
-        // A library from the other system (Linux ↔ Windows).
-        summary.adapted = st.db.with(|c| crate::migrate::adapt_for_this_os(c, cfg!(windows)))?;
+        // A library from Windows (0.3.1 and earlier).
+        summary.adapted = st.db.with(|c| crate::migrate::adapt_for_this_os(c))?;
         Ok(summary)
     })
     .await

@@ -2,8 +2,8 @@
 //!
 //! While Choumai runs, its tracker decides when a session ends. When Choumai is closed
 //! mid-game nobody watched the game, and on the next start `recover` could only close the
-//! session at its last heartbeat. The per-launch session host (`host.rs`,
-//! `host_windows.rs`) outlives the app, so it now watches the game with the same rules as
+//! session at its last heartbeat. The per-launch session host (`host.rs`) outlives the
+//! app, so it now watches the game with the same rules as
 //! the tracker (`classify`: Wine infrastructure and helpers such as a browser don't count,
 //! `PlayClock`: sleep doesn't count) and writes what it saw to
 //! `<data>/sessions/<session_id>.json`:
@@ -72,8 +72,8 @@ pub struct HostWatch {
 }
 
 impl HostWatch {
-    /// `host_pid`: the host's own PID on Linux (finds children that cleared their environment);
-    /// None on Windows, where the job already holds the whole tree.
+    /// `host_pid`: the host's own PID (finds children that cleared their environment); tests
+    /// pass None.
     pub fn new(marker: &str, host_pid: Option<u32>) -> Self {
         HostWatch {
             marker: marker.to_owned(),
@@ -189,7 +189,7 @@ pub fn spawn_watcher(
     std::thread::Builder::new().name("choumai-host-watch".into()).spawn(move || {
         let mut watch = HostWatch::new(&marker, host_pid);
         while !stop.load(Ordering::Relaxed) {
-            if let Some(s) = watch.step(&super::tracker::scan(&[&marker]), Utc::now()) {
+            if let Some(s) = watch.step(&super::tracker::scan(), Utc::now()) {
                 let _ = write(&path, &s);
             }
             // Sleep in short steps so the host exits promptly once the game is gone.
@@ -323,7 +323,7 @@ mod tests {
         let mut w = HostWatch::new(&marker, None);
         let mut last = None;
         for _ in 0..40 {
-            if let Some(s) = w.step(&super::super::tracker::scan(&[&marker]), Utc::now()) {
+            if let Some(s) = w.step(&super::super::tracker::scan(), Utc::now()) {
                 last = Some(s);
                 if !last.as_ref().unwrap().running {
                     break;

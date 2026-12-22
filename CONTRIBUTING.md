@@ -2,7 +2,7 @@
 
 Thanks for your interest in Choumai! Bug reports, ideas and pull requests are welcome. For anything bigger than a small fix, please open an issue first, so we can agree on the approach.
 
-Choumai is Linux-only (0.3.1 was the last Windows release), so changes for Windows aren't accepted. The Windows code still in the tree isn't built or tested, and will be removed.
+Choumai is Linux-only (0.3.1 was the last Windows release), so changes for Windows aren't accepted. The Windows code was removed in 0.4.0.
 
 ## Development setup (Fedora)
 

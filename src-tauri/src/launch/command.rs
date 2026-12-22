@@ -109,14 +109,9 @@ fn first_line(path: &Path) -> String {
         .unwrap_or_default()
 }
 
-#[cfg(unix)]
 fn is_executable(p: &Path) -> bool {
     use std::os::unix::fs::PermissionsExt;
     p.metadata().map(|m| m.permissions().mode() & 0o111 != 0).unwrap_or(false)
-}
-#[cfg(not(unix))]
-fn is_executable(_: &Path) -> bool {
-    true
 }
 
 fn is_script(exe: &Path) -> bool {
@@ -225,8 +220,8 @@ pub mod tests {
     #[cfg(unix)]
     fn build_native(i: &InstallInfo, marker: &str, log: Option<PathBuf>) -> AppResult<LaunchSpec> {
         let find = |n: &str| crate::util::find_in_path(n);
-        let ctx = super::super::runners::Ctx { prefixes_dir: "/p".into(), find: &find, locale_emulator: None };
-        super::super::runners::build_for(i, marker, log, &ctx, false)
+        let ctx = super::super::runners::Ctx { prefixes_dir: "/p".into(), find: &find };
+        super::super::runners::build(i, marker, log, &ctx)
     }
 
     #[cfg(unix)]

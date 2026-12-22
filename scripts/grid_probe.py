@@ -10,6 +10,9 @@ webkit2gtk4.1 (both already required to build Tauri on Fedora).
 usage: grid_probe.py URL WIDTH HEIGHT SCENARIO [PNG]
   SCENARIO: initial | switch (list view, then back to grid) | long (long unbroken titles)
             | modal (opens game 1 and runs src/dev/layout-check.ts on its right panel)
+            | hover[:noglow][:nolift][:layers] (hovers one card with JPEG covers of several
+              natural sizes and compares what WebKitGTK really drew for its neighbours
+              before, during and after the lift; PNG is then a file name prefix)
 """
 import json
 import sys
@@ -120,6 +123,15 @@ def on_snapshot(view, res):
         result["snapshotError"] = e.message
     finish()
 
+
+if SCENARIO.split(":")[0] == "hover":
+    import os
+
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import grid_hover
+
+    grid_hover.run(URL, W, H, SCENARIO, PNG)
+    sys.exit(0)
 
 win = Gtk.Window()
 win.set_default_size(W, H)
