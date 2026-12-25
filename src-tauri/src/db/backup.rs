@@ -23,6 +23,9 @@ pub const KEEP: usize = 7;
 const PREFIX: &str = "choumai-";
 const EXT: &str = ".sqlite";
 
+/// Deletes one old backup file.
+type Remove<'a> = dyn Fn(&Path) -> std::io::Result<()> + 'a;
+
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum Reason {
     /// Schema version of the database being backed up.
@@ -57,8 +60,13 @@ pub struct BackupInfo {
 }
 
 /// Backs up the database behind `conn` into `dir`, verifies it, and prunes old
-/// automatic backups. Returns the new file's path.
+/// automatic backups (best effort). Returns the new file's path.
 pub fn create(conn: &Connection, dir: &Path, reason: Reason) -> AppResult<PathBuf> {
+    create_with(conn, dir, reason, &|p| fs::remove_file(p))
+}
+
+/// [`create`] with the function that deletes an old backup (tests make it fail).
+fn create_with(conn: &Connection, dir: &Path, reason: Reason, remove: &Remove<'_>) -> AppResult<PathBuf> {
     fs::create_dir_all(dir)?;
     let stamp = Local::now().format("%Y%m%d-%H%M%S");
     let base = format!("{PREFIX}{stamp}-{}", reason.tag());
@@ -82,7 +90,8 @@ pub fn create(conn: &Connection, dir: &Path, reason: Reason) -> AppResult<PathBu
         return Err(AppError::msg(format!("Backup failed its integrity check and was deleted: {e}")));
     }
     fs::rename(&tmp, &target)?;
-    prune(dir)?;
+    // The backup is done and verified: cleaning up old ones can't undo that.
+    prune(dir, remove);
     Ok(target)
 }
 
@@ -118,10 +127,11 @@ pub fn list(dir: &Path) -> AppResult<Vec<BackupInfo>> {
     };
     let mut out = vec![];
     for entry in rd {
-        let entry = entry?;
+        // One unreadable entry doesn't hide the other backups.
+        let Ok(entry) = entry else { continue };
         let name = entry.file_name().to_string_lossy().into_owned();
         let Some((time, reason)) = parse_name(&name) else { continue };
-        let meta = entry.metadata()?;
+        let Ok(meta) = entry.metadata() else { continue };
         if !meta.is_file() {
             continue;
         }
@@ -156,14 +166,22 @@ pub fn delete(dir: &Path, file_name: &str) -> AppResult<()> {
 
 /// Keeps the newest [`KEEP`] `daily` and the newest [`KEEP`] `premigrate`
 /// backups. `manual` and `prerestore` backups are never removed here.
-fn prune(dir: &Path) -> AppResult<()> {
-    let all = list(dir)?; // newest first
+///
+/// Best effort: a file that can't be removed (or a folder that can't be listed) is logged
+/// and left, and the rest is still pruned. It never fails the backup that was just made:
+/// a failed premigrate backup would stop Choumai from starting.
+fn prune(dir: &Path, remove: &Remove<'_>) {
+    let all = match list(dir) {
+        Ok(all) => all, // newest first
+        Err(e) => return eprintln!("[choumai] backup: can't list old backups to prune them: {e}"),
+    };
     for group in [|r: &str| r == "daily", |r: &str| r.starts_with("premigrate")] {
         for old in all.iter().filter(|b| group(&b.reason)).skip(KEEP) {
-            fs::remove_file(dir.join(&old.file_name))?;
+            if let Err(e) = remove(&dir.join(&old.file_name)) {
+                eprintln!("[choumai] backup: can't remove old backup {}: {e}", old.file_name);
+            }
         }
     }
-    Ok(())
 }
 
 fn read_schema_version(path: &Path) -> Option<u32> {
@@ -253,7 +271,7 @@ mod tests {
             fake_backup(dir.path(), &format!("202001{d:02}-140000"), "manual");
             fake_backup(dir.path(), &format!("202001{d:02}-150000"), "prerestore");
         }
-        prune(dir.path()).unwrap();
+        prune(dir.path(), &|p| fs::remove_file(p));
         let l = list(dir.path()).unwrap();
         let count = |f: fn(&str) -> bool| l.iter().filter(|b| f(&b.reason)).count();
         assert_eq!(count(|r| r == "daily"), KEEP);
@@ -263,6 +281,37 @@ mod tests {
         // The newest ones survive.
         assert!(l.iter().any(|b| b.file_name == "choumai-20200110-120000-daily.sqlite"));
         assert!(!l.iter().any(|b| b.file_name == "choumai-20200103-120000-daily.sqlite"));
+    }
+
+    /// Review item 13 (0.5.0): an old backup that can't be deleted (read-only or immutable
+    /// file, a folder restored by root) must not make the new backup count as failed. A failed
+    /// premigrate backup stops Choumai from starting, a failed prerestore one blocks restore.
+    #[test]
+    fn a_backup_that_cannot_be_pruned_does_not_fail_the_new_one() {
+        let dir = tempfile::tempdir().unwrap();
+        for d in 1..=9 {
+            fake_backup(dir.path(), &format!("202001{d:02}-120000"), "premigrate-v1");
+        }
+        let stuck = "choumai-20200101-120000-premigrate-v1.sqlite";
+        let tried = std::cell::RefCell::new(vec![]);
+        let remove = |p: &Path| {
+            let name = p.file_name().unwrap().to_string_lossy().into_owned();
+            tried.borrow_mut().push(name.clone());
+            if name == stuck {
+                return Err(std::io::Error::from(std::io::ErrorKind::PermissionDenied));
+            }
+            fs::remove_file(p)
+        };
+        let c = db_with_data();
+        let p = create_with(&c, dir.path(), Reason::PreMigrate(3), &remove).expect("the new backup is fine");
+        assert_eq!(verify(&p).unwrap(), 3);
+        // The stuck one stays, and the others past the limit are still removed.
+        let names: Vec<String> = list(dir.path()).unwrap().into_iter().map(|b| b.file_name).collect();
+        assert_eq!(names.len(), KEEP + 1);
+        assert!(names.iter().any(|n| n == stuck));
+        assert!(!names.iter().any(|n| n == "choumai-20200102-120000-premigrate-v1.sqlite"));
+        assert!(!names.iter().any(|n| n == "choumai-20200103-120000-premigrate-v1.sqlite"));
+        assert_eq!(tried.borrow().len(), 3);
     }
 
     #[test]

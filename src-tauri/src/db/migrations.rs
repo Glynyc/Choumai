@@ -13,6 +13,7 @@ const STEPS: &[M] = &[
     M::up(include_str!("sql/006_routes.sql")),
     M::up(include_str!("sql/007_friends.sql")),
     M::up(include_str!("sql/008_session_game.sql")),
+    M::up(include_str!("sql/009_steam_app.sql")),
 ];
 
 pub const MIGRATIONS: Migrations = Migrations::from_slice(STEPS);
@@ -159,7 +160,7 @@ mod tests {
         assert_eq!(backup::verify(&db.backups_dir.join(&pre[0].file_name)).unwrap(), 7);
 
         db.with(|c| {
-            assert_eq!(user_version(c).unwrap(), 8);
+            assert_eq!(user_version(c).unwrap(), LATEST);
             let ok: String = c.query_row("PRAGMA integrity_check", [], |r| r.get(0)).unwrap();
             assert_eq!(ok, "ok");
             let fk: i64 = c.query_row("SELECT COUNT(*) FROM pragma_foreign_key_check", [], |r| r.get(0)).unwrap();
@@ -263,5 +264,33 @@ mod tests {
         c.execute("DELETE FROM games WHERE id = 1", []).unwrap();
         let n: i64 = c.query_row("SELECT COUNT(*) FROM routes", [], |r| r.get(0)).unwrap();
         assert_eq!(n, 0);
+    }
+    /// v9 (0.5.0) only adds `installs.steam_app_id`: every install is kept as it is, with no
+    /// app ID.
+    #[test]
+    fn v9_adds_the_steam_app_id_and_keeps_installs() {
+        let mut c = Connection::open_in_memory().unwrap();
+        c.pragma_update(None, "foreign_keys", true).unwrap();
+        MIGRATIONS.to_version(&mut c, 8).unwrap();
+        c.execute_batch(
+            "INSERT INTO games (id, title, date_added, local_modified_at) VALUES (1, 'A', 'x', 'x');
+             INSERT INTO installs (id, game_id, name, exe_path, working_dir, runner, date_added, platform) VALUES
+               (10, 1, 'a', '/a.exe', '/', 'umu', 'x', 'win'), (20, 1, 'b', '/b.sh', '/', 'native', 'x', 'lin');
+             INSERT INTO sessions (id, game_id, install_id, started_at, last_heartbeat, duration_s, status) VALUES
+               (1, 1, 10, '2026-01-01T10:00:00Z', '2026-01-01T11:00:00Z', 3600, 'ok');",
+        )
+        .unwrap();
+        let rows = |c: &Connection, cols: &str| -> Vec<String> {
+            c.prepare(&format!("SELECT {cols} FROM installs ORDER BY id")).unwrap().query_map([], |r| r.get(0)).unwrap().collect::<Result<_, _>>().unwrap()
+        };
+        let before = rows(&c, "id || '|' || name || '|' || exe_path || '|' || runner || '|' || platform");
+        MIGRATIONS.to_latest(&mut c).unwrap();
+        assert_eq!(user_version(&c).unwrap(), 9);
+        assert_eq!(rows(&c, "id || '|' || name || '|' || exe_path || '|' || runner || '|' || platform"), before);
+        assert_eq!(rows(&c, "COALESCE(steam_app_id, 'none')"), ["none", "none"]);
+        let played: i64 = c.query_row("SELECT SUM(duration_s) FROM sessions WHERE install_id = 10", [], |r| r.get(0)).unwrap();
+        assert_eq!(played, 3600);
+        c.execute("UPDATE installs SET steam_app_id = 812560 WHERE id = 10", []).unwrap();
+        assert!(c.execute("UPDATE installs SET steam_app_id = -1 WHERE id = 20", []).is_err());
     }
 }

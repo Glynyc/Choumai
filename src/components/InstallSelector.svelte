@@ -68,7 +68,7 @@
           <span class="tick">{#if inst.id === selectedId}<Icon name="check" size={14} />{/if}</span>
           <span class="text">
             <span class="iname">{installLabel(inst)}</span>
-            <span class="meta">{baseName(inst.exePath)} · {formatPlaytime(inst.playtimeS)}</span>
+            <span class="meta">{inst.steamAppId != null ? "Steam" : baseName(inst.exePath)} · {formatPlaytime(inst.playtimeS)}</span>
           </span>
         </button>
         <button

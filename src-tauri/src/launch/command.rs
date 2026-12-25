@@ -208,6 +208,7 @@ pub mod tests {
             archived: false,
             date_added: String::new(),
             platform: "lin".into(),
+            steam_app_id: None,
             exe_missing: false,
             playtime_s: 0,
             last_played: None,

@@ -28,8 +28,12 @@ pub struct InstallInfo {
     pub date_added: String,
     /// VNDB platform code the install is built for: `win`, `lin`, `mac` or `oth`.
     pub platform: String,
+    /// Set for an install that launches through Steam (0.5.0): Steam starts the game, so the
+    /// executable and the runner settings aren't used (and the executable may be empty).
+    pub steam_app_id: Option<u32>,
     /// The launcher isn't found on this computer (e.g. a library brought over from Linux):
-    /// shown as "Missing", fixed with Edit install or Settings → Fix install paths.
+    /// shown as "Missing", fixed with Edit install or Settings → Fix install paths. Never
+    /// set for a Steam install.
     pub exe_missing: bool,
     pub playtime_s: i64,
     pub last_played: Option<String>,
@@ -104,6 +108,10 @@ pub struct InstallUpdate {
     /// Wrapper command put in front of the launch (e.g. `gamemoderun`). `None` keeps it.
     #[serde(default)]
     pub extra_args: Option<String>,
+    /// Steam app ID, as typed: a number or a store link (`steam::parse_app_id`). `None` keeps
+    /// it; `Some("")` makes it a normal install again (it then needs an executable).
+    #[serde(default)]
+    pub steam_app: Option<String>,
 }
 
 pub const PLATFORMS: &[&str] = &["win", "lin", "mac", "oth"];
@@ -132,15 +140,17 @@ pub fn detect_platform(exe: &Path) -> &'static str {
 const SELECT_SQL: &str = "
 SELECT i.id, i.game_id, i.name, i.release_id, i.exe_path, i.working_dir, i.launch_args, i.runner,
        i.prefix_path, i.proton_path, i.japanese_locale, i.env_json, i.extra_args, i.archived, i.date_added,
-       i.platform, COALESCE(SUM(s.duration_s), 0), MAX(s.started_at), COUNT(s.id)
+       i.platform, COALESCE(SUM(s.duration_s), 0), MAX(s.started_at), COUNT(s.id), i.steam_app_id
 FROM installs i
 LEFT JOIN sessions s ON s.install_id = i.id AND s.status IN ('ok', 'recovered')";
 
 fn from_row(r: &Row) -> rusqlite::Result<InstallInfo> {
     let env_json: String = r.get(11)?;
     let exe_path: String = r.get(4)?;
+    let steam_app_id: Option<u32> = r.get(19)?;
     Ok(InstallInfo {
-        exe_missing: !Path::new(&exe_path).is_file(),
+        exe_missing: steam_app_id.is_none() && !Path::new(&exe_path).is_file(),
+        steam_app_id,
         id: r.get(0)?,
         game_id: r.get(1)?,
         name: r.get(2)?,
@@ -247,6 +257,26 @@ pub fn add(conn: &Connection, game_id: i64, new: &NewInstall) -> AppResult<i64> 
     Ok(id)
 }
 
+/// A new install that launches through Steam (0.5.0). It has no executable; `name` defaults
+/// to "Steam". The platform starts as `oth` (Steam decides whether Proton runs it) and can be
+/// set in Edit install.
+pub fn add_steam(conn: &Connection, game_id: i64, app_id: u32, name: Option<&str>) -> AppResult<i64> {
+    if app_id == 0 {
+        return Err(AppError::msg("That isn't a Steam app ID"));
+    }
+    let base = name.map(str::trim).filter(|s| !s.is_empty()).unwrap_or("Steam");
+    let names = active_names(conn, game_id, None)?;
+    let name = unique_name(&names.iter().map(String::as_str).collect::<Vec<_>>(), base);
+    conn.execute(
+        "INSERT INTO installs (game_id, name, exe_path, working_dir, runner, platform, date_added, steam_app_id)
+         VALUES (?1, ?2, '', '', 'native', 'oth', ?3, ?4)",
+        params![game_id, name, now(), app_id],
+    )?;
+    let id = conn.last_insert_rowid();
+    touch_game(conn, game_id)?;
+    Ok(id)
+}
+
 /// `prefixes_dir` is `<data>/prefixes`; a separate prefix lives at `<prefixes_dir>/install-<id>`.
 pub fn update(conn: &Connection, id: i64, u: &InstallUpdate, prefixes_dir: &Path) -> AppResult<()> {
     let current = get(conn, id)?;
@@ -254,7 +284,15 @@ pub fn update(conn: &Connection, id: i64, u: &InstallUpdate, prefixes_dir: &Path
     if name.is_empty() {
         return Err(AppError::msg("An install needs a name"));
     }
-    if u.exe_path.trim().is_empty() {
+    let steam_app = match u.steam_app.as_deref().map(str::trim) {
+        None => current.steam_app_id,
+        Some("") => None,
+        Some(text) => Some(
+            crate::steam::parse_app_id(text)
+                .ok_or_else(|| AppError::msg("That isn't a Steam app ID. Enter the number, or the game's Steam store link."))?,
+        ),
+    };
+    if u.exe_path.trim().is_empty() && steam_app.is_none() {
         return Err(AppError::msg("An install needs an executable"));
     }
     if !matches!(u.runner.as_str(), "native" | "wine" | "umu") {
@@ -302,7 +340,8 @@ pub fn update(conn: &Connection, id: i64, u: &InstallUpdate, prefixes_dir: &Path
     crate::launch::command::split_args(&u.launch_args)?;
     conn.execute(
         "UPDATE installs SET name = ?2, exe_path = ?3, working_dir = ?4, launch_args = ?5, runner = ?6,
-                prefix_path = ?7, japanese_locale = ?8, platform = ?9, proton_path = ?10, env_json = ?11, extra_args = ?12
+                prefix_path = ?7, japanese_locale = ?8, platform = ?9, proton_path = ?10, env_json = ?11, extra_args = ?12,
+                steam_app_id = ?13
          WHERE id = ?1",
         params![
             id,
@@ -317,6 +356,7 @@ pub fn update(conn: &Connection, id: i64, u: &InstallUpdate, prefixes_dir: &Path
             proton,
             serde_json::to_string(&env)?,
             extra_args.trim(),
+            steam_app,
         ],
     )?;
     touch_game(conn, current.game_id)
@@ -434,7 +474,7 @@ pub fn remap_path(path: &str, rules: &[RemapRule], sep: char) -> Option<String> 
 pub fn missing(conn: &Connection) -> AppResult<Vec<RemapRow>> {
     let mut stmt = conn.prepare(
         "SELECT i.id, i.game_id, g.title, i.name, i.exe_path FROM installs i JOIN games g ON g.id = i.game_id
-         WHERE i.archived = 0 ORDER BY g.title COLLATE NOCASE, i.id",
+         WHERE i.archived = 0 AND i.steam_app_id IS NULL ORDER BY g.title COLLATE NOCASE, i.id",
     )?;
     let rows: Vec<RemapRow> = stmt
         .query_map([], |r| {
@@ -510,6 +550,7 @@ mod tests {
             archived,
             date_added: String::new(),
             platform: "lin".into(),
+            steam_app_id: None,
             exe_missing: false,
             playtime_s: 0,
             last_played: None,
@@ -649,6 +690,7 @@ mod tests {
                 proton_path: None,
                 env: None,
                 extra_args: None,
+                steam_app: None,
             };
             update(c, i, &u, Path::new("/p"))?;
             assert_eq!(get(c, i)?.platform, "mac", "user choice wins");
@@ -686,6 +728,7 @@ mod tests {
                 proton_path: None,
                 env: None,
                 extra_args: None,
+                steam_app: None,
             };
             update(c, i, &u, Path::new("/data/prefixes"))?;
             let got = get(c, i)?;
@@ -721,6 +764,80 @@ mod tests {
             u.env = None;
             u.runner = "dosbox".into();
             assert!(update(c, i, &u, Path::new("/p")).is_err());
+            Ok(())
+        })
+        .unwrap();
+    }
+    /// 0.5.0: an install that launches through Steam has an app ID instead of an executable.
+    #[test]
+    fn steam_installs_have_an_app_id_and_are_never_missing() {
+        let db = Db::open_in_memory();
+        db.with(|c| {
+            let g = games::create(c, "G", None)?;
+            let s = add_steam(c, g, 812560, None)?;
+            let i = get(c, s)?;
+            assert_eq!((i.name.as_str(), i.steam_app_id, i.exe_path.as_str(), i.runner.as_str()), ("Steam", Some(812560), "", "native"));
+            assert!(!i.exe_missing, "no executable to miss");
+            assert!(missing(c)?.is_empty(), "not offered to Fix install paths");
+            let summary = games::list(c, &Default::default())?;
+            assert_eq!(summary[0].missing_installs, 0, "no Missing badge in the grid");
+            // A second one gets its own name; app ID 0 isn't one.
+            assert_eq!(get(c, add_steam(c, g, 427980, Some(" Steam "))?)?.name, "Steam (2)");
+            assert!(add_steam(c, g, 0, None).is_err());
+            assert!(c.execute("UPDATE installs SET steam_app_id = 0 WHERE id = ?1", [s]).is_err(), "the schema refuses it too");
+            // A normal install next to it is still reported.
+            add(c, g, &NewInstall { exe_path: "/nowhere/g.exe".into(), name: None })?;
+            assert_eq!(missing(c)?.len(), 1);
+            assert_eq!(games::list(c, &Default::default())?[0].missing_installs, 1);
+            Ok(())
+        })
+        .unwrap();
+    }
+
+    #[test]
+    fn edit_install_sets_keeps_and_clears_the_steam_app() {
+        let db = Db::open_in_memory();
+        db.with(|c| {
+            let g = games::create(c, "G", None)?;
+            let i = add(c, g, &NewInstall { exe_path: "/x/G/g.exe".into(), name: None })?;
+            let mut u = InstallUpdate {
+                name: "G".into(),
+                exe_path: "/x/G/g.exe".into(),
+                working_dir: "/x/G".into(),
+                launch_args: String::new(),
+                runner: "umu".into(),
+                prefix_mode: PrefixMode::Shared,
+                japanese_locale: false,
+                platform: None,
+                prefix_path: None,
+                proton_path: None,
+                env: None,
+                extra_args: None,
+                steam_app: None,
+            };
+            update(c, i, &u, Path::new("/p"))?;
+            assert_eq!(get(c, i)?.steam_app_id, None, "None keeps it (not a Steam install)");
+            // A store link, as VNDB gives it.
+            u.steam_app = Some("https://store.steampowered.com/app/812560/".into());
+            update(c, i, &u, Path::new("/p"))?;
+            let got = get(c, i)?;
+            assert_eq!((got.steam_app_id, got.runner.as_str(), got.exe_path.as_str()), (Some(812560), "umu", "/x/G/g.exe"), "the rest is kept");
+            assert!(!got.exe_missing);
+            u.steam_app = None;
+            update(c, i, &u, Path::new("/p"))?;
+            assert_eq!(get(c, i)?.steam_app_id, Some(812560), "None keeps it");
+            // A Steam install doesn't need an executable; a normal one does.
+            u.exe_path = String::new();
+            update(c, i, &u, Path::new("/p"))?;
+            u.steam_app = Some("not an id".into());
+            assert!(update(c, i, &u, Path::new("/p")).unwrap_err().to_string().contains("Steam app ID"));
+            u.steam_app = Some(String::new());
+            assert!(update(c, i, &u, Path::new("/p")).unwrap_err().to_string().contains("executable"), "cleared: it needs one again");
+            u.exe_path = "/x/G/g.exe".into();
+            update(c, i, &u, Path::new("/p"))?;
+            let back = get(c, i)?;
+            assert_eq!(back.steam_app_id, None);
+            assert!(back.exe_missing, "a normal install again: its launcher is checked");
             Ok(())
         })
         .unwrap();

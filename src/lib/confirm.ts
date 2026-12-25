@@ -13,6 +13,9 @@ export interface ConfirmOptions {
 
 export class ConfirmQueue {
   current: ConfirmOptions | null = null;
+  /** Changes with every request. ConfirmHost keys the dialog on it, so a dialog (and its
+   *  "Working…" state) is never reused for the next request, however soon that comes. */
+  id = 0;
   #resolve: ((ok: boolean) => void) | null = null;
   #onChange: () => void;
 
@@ -25,6 +28,7 @@ export class ConfirmQueue {
     this.answer(false);
     return new Promise<boolean>((resolve) => {
       this.current = options;
+      this.id++;
       this.#resolve = resolve;
       this.#onChange();
     });

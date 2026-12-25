@@ -35,10 +35,13 @@ async function start() {
     // Called by scripts/grid_probe.py (check:grid, scenario "modal").
     (window as unknown as Record<string, unknown>).__choumaiCheckModal =
       check.checkModalLayout;
+    const confirmCheck = await import("./dev/confirm-check");
+    // Called by scripts/grid_probe.py (check:grid, scenario "confirm").
+    (window as unknown as Record<string, unknown>).__choumaiCheckConfirm = confirmCheck.checkConfirmDialogs;
     const params = new URLSearchParams(location.search);
-    // `&hold=<ms>` (and `&layoutcheck`): a slow image (dev server only, see vite.config.ts) keeps
+    // `&hold=<ms>` (and `&layoutcheck`, `&confirmcheck`): a slow image (dev server only, see vite.config.ts) keeps
     // the load event pending so `firefox --headless --screenshot` captures async UI too.
-    const hold = params.has("layoutcheck") ? 2500 : Number(params.get("hold")) || 0;
+    const hold = params.has("confirmcheck") ? 5000 : params.has("layoutcheck") ? 2500 : Number(params.get("hold")) || 0;
     if (hold) {
       const img = new Image();
       img.src = `/__dev/hold?ms=${hold}`;
@@ -46,6 +49,7 @@ async function start() {
       document.body.append(img);
     }
     if (params.has("layoutcheck")) setTimeout(() => check.showModalLayoutCheck(), 0);
+    if (params.has("confirmcheck")) setTimeout(() => confirmCheck.showConfirmCheck(), 0);
   }
   mount(App, { target: document.getElementById("app")! });
   // The window starts hidden (no white flash): show it now that the app's DOM and theme CSS

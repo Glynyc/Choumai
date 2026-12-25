@@ -5,7 +5,9 @@ pub mod compat;
 pub mod desktop_env;
 pub mod host;
 pub mod host_state;
+pub mod logs;
 pub mod runners;
+pub mod steam_watch;
 pub mod tracker;
 
 use std::path::{Path, PathBuf};
@@ -78,6 +80,8 @@ pub struct RunningInfo {
     pub waiting: bool,
     /// Playtime counted so far (sleep left out), for the UI's "Running · …".
     pub played_s: i64,
+    /// Launched through Steam.
+    pub steam: bool,
 }
 
 #[tauri::command(async)]
@@ -97,6 +101,9 @@ pub fn launch_install(app: AppHandle, install_id: i64) -> AppResult<RunningInfo>
 
     // Without a display the game can't open a window: say so instead of launching.
     let desktop = desktop_env::current().map_err(AppError::msg)?;
+    if let Some(app_id) = install.steam_app_id {
+        return launch_steam(&app, &install, app_id, desktop);
+    }
     let marker = uuid::Uuid::new_v4().to_string();
     let logs = logs_dir(&state);
     std::fs::create_dir_all(&logs)?;
@@ -151,7 +158,79 @@ pub fn launch_install(app: AppHandle, install_id: i64) -> AppResult<RunningInfo>
     };
     let _ = app.emit(SESSION_EVENT, a.event("running", "running", 0, None));
     launcher.active.lock().unwrap().push(a);
-    Ok(RunningInfo { session_id, game_id: install.game_id, install_id, started_at, waiting: true, played_s: 0 })
+    Ok(RunningInfo { session_id, game_id: install.game_id, install_id, started_at, waiting: true, played_s: 0, steam: false })
+}
+
+/// What a Steam game must not inherit from Choumai: another session's marker, and the IDs
+/// of the game Choumai itself was started as, if Steam started it.
+const STEAM_ENV_REMOVE: &[&str] = &[MARKER_ENV, "SteamAppId", "SteamGameId", "SteamOverlayGameId"];
+
+/// Asks Steam to start an install's game (0.5.0). Steam runs it with its own Proton, prefix
+/// and launch options, so there's no session host, log or marker: the tracker finds the
+/// game by its `SteamAppId`, and a watcher records it while Choumai is closed
+/// (`steam_watch`). A Steam that isn't running is started by the same command.
+fn launch_steam(app: &AppHandle, install: &installs::InstallInfo, app_id: u32, desktop: Vec<(String, String)>) -> AppResult<RunningInfo> {
+    let state = app.state::<AppState>();
+    let launcher = app.state::<Launcher>();
+    let marker = tracker::steam_marker(app_id);
+    if launcher.active.lock().unwrap().iter().any(|a| a.marker == marker) {
+        return Err(AppError::msg("This Steam game is already running, for another entry in your library."));
+    }
+    let args = crate::steam::launch_args(app_id, &command::split_args(&install.launch_args)?);
+    let program = crate::util::find_tool("steam")
+        .ok_or_else(|| AppError::msg("Steam wasn't found (no `steam` command). Install it with your system's package manager; the Flatpak isn't supported."))?;
+    spawn_steam(&program, &args, desktop)?;
+
+    let now = Utc::now();
+    let started_at = now.to_rfc3339_opts(chrono::SecondsFormat::Secs, true);
+    let session_id = state.db.with(|c| {
+        let tx = c.transaction()?;
+        let id = sessions::start(&tx, install.id, &marker, None, &started_at)?;
+        installs::record_pick(&tx, install.game_id, install.id)?;
+        tx.commit()?;
+        Ok(id)
+    })?;
+    // Without the watcher the session still works; only time while Choumai is closed is lost.
+    let states = states_dir(&state);
+    let state_file = host_state::path(&states, session_id);
+    let watching = std::fs::create_dir_all(&states)
+        .and_then(|_| std::env::current_exe())
+        .and_then(|me| steam_watch::spawn(&me, app_id, &state_file));
+    if let Err(e) = watching {
+        eprintln!("[choumai] the Steam watcher didn't start: {e}");
+    }
+    let a = Active { waiting: true, state_file: Some(state_file), ..Active::new(session_id, install.game_id, install.id, marker, None, now) };
+    let _ = app.emit(SESSION_EVENT, a.event("running", "running", 0, None));
+    launcher.active.lock().unwrap().push(a);
+    Ok(RunningInfo { session_id, game_id: install.game_id, install_id: install.id, started_at, waiting: true, played_s: 0, steam: true })
+}
+
+/// Runs `steam …` detached. If Steam wasn't running, this process becomes the client, so it
+/// gets its own session (`setsid`) and outlives Choumai.
+fn spawn_steam(program: &Path, args: &[String], desktop: Vec<(String, String)>) -> AppResult<()> {
+    use std::os::unix::process::CommandExt;
+    let mut cmd = Command::new(program);
+    cmd.args(args).envs(desktop).stdin(Stdio::null()).stdout(Stdio::null()).stderr(Stdio::null());
+    for k in STEAM_ENV_REMOVE {
+        cmd.env_remove(k);
+    }
+    if std::env::var_os("APPIMAGE").is_some() {
+        for k in APPIMAGE_ENV {
+            cmd.env_remove(k);
+        }
+    }
+    // SAFETY: setsid is async-signal-safe.
+    unsafe {
+        cmd.pre_exec(|| {
+            libc::setsid();
+            Ok(())
+        });
+    }
+    let mut child = cmd.spawn().map_err(|e| AppError::msg(format!("Couldn't start Steam: {e}")))?;
+    std::thread::spawn(move || {
+        let _ = child.wait(); // reap it, whenever it ends
+    });
+    Ok(())
 }
 
 /// Starts the session host. The host itself does *not* carry the session marker
@@ -188,6 +267,7 @@ pub fn running_sessions(launcher: State<Launcher>) -> Vec<RunningInfo> {
             started_at: a.started.to_rfc3339_opts(chrono::SecondsFormat::Secs, true),
             waiting: a.waiting,
             played_s: a.clock.played_s(),
+            steam: a.is_steam(),
         })
         .collect()
 }
@@ -200,14 +280,18 @@ pub fn running_sessions(launcher: State<Launcher>) -> Vec<RunningInfo> {
 ///   a dialog.
 /// - Native: SIGTERM.
 ///
+/// - Steam: SIGTERM to the game (never to Steam), which ends it at once without a dialog.
+///   Before the game has appeared, this cancels the wait.
+///
 /// Nothing is forced automatically: a game may answer with its own "Quit?" dialog, so the
 /// UI offers "Force close" after a few seconds instead; `force` is SIGKILL.
 #[tauri::command(async)]
 pub fn stop_session(state: State<AppState>, launcher: State<Launcher>, session_id: i64, force: Option<bool>) -> AppResult<()> {
     let force = force.unwrap_or(false);
     let (marker, host, install_id, log) = {
-        let list = launcher.active.lock().unwrap();
-        let a = list.iter().find(|a| a.session_id == session_id).ok_or_else(|| AppError::msg("That session isn't running."))?;
+        let mut list = launcher.active.lock().unwrap();
+        let a = list.iter_mut().find(|a| a.session_id == session_id).ok_or_else(|| AppError::msg("That session isn't running."))?;
+        a.cancelled = a.is_steam() && !a.real_seen;
         (a.marker.clone(), a.host.as_ref().map(|h| h.id()), a.install_id, a.log.clone())
     };
     let procs = tracker::scan();
@@ -218,6 +302,10 @@ pub fn stop_session(state: State<AppState>, launcher: State<Launcher>, session_i
             unsafe { libc::kill(pid as i32, sig) };
         }
     };
+    if tracker::steam_app_of(&marker).is_some() {
+        signal(&tracker::steam_stop_targets(&procs, &marker, force), if force { libc::SIGKILL } else { libc::SIGTERM });
+        return Ok(());
+    }
     if force {
         signal(&all, libc::SIGKILL);
         return Ok(());
@@ -318,4 +406,39 @@ pub fn start_tracking(app: &AppHandle) {
             }
         })
         .expect("spawn tracker thread");
+}
+
+#[cfg(test)]
+mod steam_tests {
+    use super::*;
+
+    /// A stand-in for the `steam` command records how it was called.
+    #[test]
+    fn steam_is_called_detached_with_the_app_and_without_our_ids() {
+        use std::os::unix::fs::PermissionsExt;
+        let d = tempfile::tempdir().unwrap();
+        let (fake, out) = (d.path().join("steam"), d.path().join("out"));
+        let script = "#!/bin/sh\n{ echo \"args:$*\"; echo \"ids:${VNL_SESSION-}${SteamAppId-}${SteamGameId-}\"; echo \"display:$DISPLAY\"; echo \"sid:$(cut -d' ' -f6 /proc/$$/stat) pid:$$\"; } > \"$OUT.tmp\"\nmv \"$OUT.tmp\" \"$OUT\"\n";
+        std::fs::write(&fake, script).unwrap();
+        std::fs::set_permissions(&fake, std::fs::Permissions::from_mode(0o755)).unwrap();
+        let args = crate::steam::launch_args(900010, &command::split_args("-lang \"en us\"").unwrap());
+        assert_eq!(args, ["-applaunch", "900010", "-lang", "en us"]);
+        let env = vec![("DISPLAY".to_owned(), ":7".to_owned()), ("OUT".to_owned(), out.to_string_lossy().into_owned())];
+        // `sh fake` rather than the file itself: another test's fork could still hold it open for writing.
+        let mut all = vec![fake.to_string_lossy().into_owned()];
+        all.extend(args);
+        spawn_steam(Path::new("/bin/sh"), &all, env).unwrap();
+        for _ in 0..100 {
+            if out.exists() {
+                break;
+            }
+            std::thread::sleep(Duration::from_millis(50));
+        }
+        let text = std::fs::read_to_string(&out).unwrap();
+        let line = |k: &str| text.lines().find_map(|l| l.strip_prefix(k)).unwrap().to_owned();
+        assert_eq!((line("args:").as_str(), line("ids:").as_str(), line("display:").as_str()), ("-applaunch 900010 -lang en us", "", ":7"));
+        let (sid, pid) = text.lines().find_map(|l| l.strip_prefix("sid:")).unwrap().split_once(" pid:").unwrap();
+        assert_eq!(sid, pid, "its own session, so it outlives Choumai");
+        assert!(STEAM_ENV_REMOVE.contains(&MARKER_ENV) && STEAM_ENV_REMOVE.contains(&"SteamAppId"));
+    }
 }

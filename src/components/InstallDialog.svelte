@@ -1,6 +1,7 @@
 <script lang="ts">
   import { untrack } from "svelte";
   import { api, errorText, pickExecutable, pickFolder } from "../lib/api";
+  import { parseSteamAppId } from "../lib/steam";
   import type { Install, InstallPlatform } from "../lib/types";
   import ConfirmDialog from "./ConfirmDialog.svelte";
   import Dialog from "./Dialog.svelte";
@@ -25,6 +26,10 @@
       .join("\n"),
   );
   let wrapper = $state(initial.extraArgs);
+  /** 0.5.0: a Steam app ID (or store link) makes this an install that launches through Steam. */
+  let steamApp = $state(initial.steamAppId != null ? String(initial.steamAppId) : "");
+  const steamId = $derived(parseSteamAppId(steamApp));
+  const viaSteam = $derived(steamApp.trim() !== "");
 
   /** `KEY=value` per line; blank lines and `#` comments are skipped. */
   function parseEnv(text: string): Record<string, string> {
@@ -86,6 +91,7 @@
         prefixPath: install.prefixPath,
         env,
         extraArgs: wrapper,
+        steamApp: steamApp.trim(),
       });
       await onsaved();
       onclose();
@@ -102,8 +108,22 @@
     <span>Name</span>
     <input bind:value={name} placeholder="e.g. English Steam release" />
   </label>
+  <label class="field">
+    <span>Steam app ID</span>
+    <input class="mono" bind:value={steamApp} placeholder="optional: the number or the game's Steam store link" aria-describedby="steam-hint" />
+  </label>
+  <p class="hint" id="steam-hint">
+    {#if viaSteam && steamId == null}
+      That isn't a Steam app ID. Enter the number, or the game's Steam store link.
+    {:else if viaSteam}
+      This install launches through Steam (app {steamId}). The executable, working directory, environment variables and
+      wrapper command below aren't used: Steam starts the game with its own settings. Launch arguments are passed on.
+    {:else}
+      Fill this in to launch the install through Steam instead of its executable.
+    {/if}
+  </p>
   <div class="field">
-    <span>Executable</span>
+    <span>Executable{viaSteam ? " (not used with Steam)" : ""}</span>
     <div class="row">
       <input class="mono" bind:value={exePath} aria-label="Executable path" />
       <button class="btn" onclick={browseExe}>Browse…</button>

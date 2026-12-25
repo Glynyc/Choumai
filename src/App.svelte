@@ -15,6 +15,7 @@
   import ConfirmHost from "./components/ConfirmHost.svelte";
   import WriteConfirmHost from "./components/WriteConfirmHost.svelte";
   import RefreshProgress from "./components/RefreshProgress.svelte";
+  import ReplacingOverlay from "./components/ReplacingOverlay.svelte";
   import Toasts from "./components/Toasts.svelte";
   import Toolbar from "./components/Toolbar.svelte";
   import TopBar from "./components/TopBar.svelte";
@@ -40,6 +41,9 @@
     if (import.meta.env.DEV && new URLSearchParams(location.search).has("settings")) ui.page = "settings";
     if (import.meta.env.DEV && new URLSearchParams(location.search).has("stats")) ui.page = "stats";
     if (import.meta.env.DEV && new URLSearchParams(location.search).has("friends")) ui.page = "friends";
+    // Dev only: `?mock&settings&replacing` (or `=restore`) shows the overlay of an import/restore.
+    const replacing = import.meta.env.DEV ? new URLSearchParams(location.search).get("replacing") : null;
+    if (replacing !== null) ui.replacing = replacing === "restore" ? "restore" : "import";
   });
 
   // A VNDB refresh finished: covers, titles and dates in the library may have changed.
@@ -122,6 +126,7 @@
 <ConfirmHost />
 <WriteConfirmHost />
 <RefreshProgress />
+<ReplacingOverlay />
 <Toasts />
 
 <style>

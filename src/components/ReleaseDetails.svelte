@@ -4,6 +4,7 @@
   import { openUrl, revealItemInDir } from "@tauri-apps/plugin-opener";
   import { api, errorText, pickExecutable } from "../lib/api";
   import { installLabel, OWN_STATUS, storeOptions } from "../lib/releases";
+  import { steamAppOf, steamLabel } from "../lib/steam";
   import { ui } from "../lib/stores/ui.svelte";
   import { writeback } from "../lib/stores/writeback.svelte";
   import type { GameDetail, Install, Ownership, ReleaseInfo } from "../lib/types";
@@ -73,6 +74,21 @@
       await api.addReleaseInstall(game.id, release.id, exe);
       await onchanged();
       ui.toast(`Added an install for ${release.title}.`);
+    } catch (e) {
+      ui.toast(errorText(e), "error");
+    }
+  }
+
+  /** The Steam app this release is sold as (from its VNDB store link), if any. */
+  const steamApp = $derived(steamAppOf(release.extlinks));
+
+  /** 0.5.0: an install of this release that launches through Steam. */
+  async function useSteam() {
+    if (steamApp == null) return;
+    try {
+      await api.addSteamInstall(game.id, release.id, String(steamApp));
+      await onchanged();
+      ui.toast(`Added a Steam install for ${release.title}.`);
     } catch (e) {
       ui.toast(errorText(e), "error");
     }
@@ -172,12 +188,18 @@
         <div class="inst">
           <div class="inst-text">
             <span class="iname">{installLabel(i)}</span>
-            <span class="path mono" title={i.exePath}>{i.exePath}</span>
+            {#if i.steamAppId != null}
+              <span class="path mono">{steamLabel(i.steamAppId)}</span>
+            {:else}
+              <span class="path mono" title={i.exePath}>{i.exePath}</span>
+            {/if}
           </div>
           <button class="btn small" onclick={() => onlaunch(i.id)}><Icon name="play" size={13} /> Launch this release</button>
-          <button class="icon-btn" title="Open folder" onclick={() => revealItemInDir(i.exePath).catch((e) => ui.toast(errorText(e), "error"))}>
-            <Icon name="folder" size={16} />
-          </button>
+          {#if i.steamAppId == null}
+            <button class="icon-btn" title="Open folder" onclick={() => revealItemInDir(i.exePath).catch((e) => ui.toast(errorText(e), "error"))}>
+              <Icon name="folder" size={16} />
+            </button>
+          {/if}
           <button class="icon-btn" title="Edit install" onclick={() => (editing = i)}><Icon name="edit" size={16} /></button>
           <button class="icon-btn" title="Archive" onclick={() => (archiving = i)}><Icon name="archive" size={16} /></button>
         </div>
@@ -186,6 +208,11 @@
         <Icon name="folder" size={14} />
         {linked.length ? "Add another install of this release" : "Set install location"}
       </button>
+      {#if steamApp != null && !linked.some((i) => i.steamAppId === steamApp)}
+        <button class="btn small" onclick={useSteam} title="Add an install that launches this release through Steam">
+          <Icon name="play" size={13} /> Use Steam (app {steamApp})
+        </button>
+      {/if}
     {/if}
   </div>
 </div>

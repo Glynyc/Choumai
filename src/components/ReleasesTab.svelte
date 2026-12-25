@@ -11,6 +11,7 @@
     ownStatusLabel,
     unlinkedInstalls,
   } from "../lib/releases";
+  import { steamLabel } from "../lib/steam";
   import { ui } from "../lib/stores/ui.svelte";
   import { vndb } from "../lib/stores/vndb.svelte";
   import type { GameDetail, Install, ReleaseInfo, ReleasesData } from "../lib/types";
@@ -206,7 +207,7 @@
     <div class="inst">
       <div class="inst-text">
         <span class="iname">{installLabel(i)}</span>
-        <span class="path mono" title={i.exePath}>{i.exePath}</span>
+        <span class="path mono" title={i.steamAppId != null ? undefined : i.exePath}>{i.steamAppId != null ? steamLabel(i.steamAppId) : i.exePath}</span>
       </div>
       {#if linkTargets.length}
         <select class="input small" value="" onchange={(e) => link(i.id, e.currentTarget.value)} aria-label="Link {i.name} to a release">

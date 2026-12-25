@@ -280,7 +280,7 @@ WITH play AS (
            WHERE rv.vn_id = g.vndb_id) AS min_age,
          (SELECT COUNT(*) FROM routes ro WHERE ro.game_id = g.id AND ro.done = 1) AS routes_done,
          (SELECT COUNT(*) FROM routes ro WHERE ro.game_id = g.id) AS routes_total,
-         (SELECT json_group_array(i.exe_path) FROM installs i WHERE i.game_id = g.id AND i.archived = 0) AS exe_paths
+         (SELECT json_group_array(i.exe_path) FROM installs i WHERE i.game_id = g.id AND i.archived = 0 AND i.steam_app_id IS NULL) AS exe_paths
   FROM games g
   LEFT JOIN vndb_vns v ON v.id = g.vndb_id
   LEFT JOIN vndb_images img ON img.id = v.image_id

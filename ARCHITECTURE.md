@@ -39,6 +39,7 @@ src-tauri/src/
                   images, list sync (import), write-back, friends
   launch/         command building, runners (Wine/umu), desktop environment, session host,
                   process tracker, dependency checks and prefix tools
+  steam.rs        Steam app IDs, Steam's library files, matching apps to releases
 scripts/          dev server wrapper, tauri wrapper (dev log), release build, public export,
                   check:grid (WebKitGTK layout check)
 ```
@@ -88,6 +89,13 @@ Migrations live in `src-tauri/src/db/sql/`. Before any pending migration the dat
 5. Playtime is the sum of the gaps between sightings; a gap over 60 s (a suspended computer, a clock jump) doesn't count.
 6. On startup, `running` sessions reattach if their processes are alive. Otherwise they're closed from the host's state file (`ok` at the game's real end), or, without one, at their last heartbeat as `recovered`.
 7. Tracking doesn't depend on the window: with the tray enabled, closing the window only hides it, and the tracker thread keeps running. Quitting Choumai leaves games running; they reattach on the next start.
+
+**Steam installs** (`steam.rs`, `launch/steam_watch.rs`): an install with a `steam_app_id` is started with `steam -applaunch <id>`, which also starts Steam if needed. Steam runs the game itself, so there's no session host and no marker of ours.
+- The tracker finds the game by `SteamAppId=<id>` in its environment. Steam's wrappers, the runtime container and Proton's own processes carry it too; they're told apart by their command lines (`tracker::is_steam_wrapper`) and names.
+- The session shows "Starting…" until the game appears: up to 10 minutes, longer while Steam is seen preparing it.
+- `choumai --steam-watch` stands in for the session host as a pure observer: it reads `/proc` and writes the same state file, so sessions stay right while Choumai is closed.
+- Stop sends SIGTERM to the game's processes only, never to Steam or the container around the game.
+- "Find Steam games…" reads `libraryfolders.vdf` and `appmanifest_*.acf` (never writes to Steam's folders) and matches apps to cached releases by their Steam store links.
 
 **Manual sessions** (Sessions dialog in the launch panel): playtime entered by hand (date, start time, duration, optional install) is stored as an `ok` session marked `manual`, and counts everywhere tracked time does. Sessions can be edited (stamped `edited_at`) or deleted, except while running.
 

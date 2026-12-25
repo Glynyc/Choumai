@@ -19,7 +19,7 @@ const escapeHtml = (t: string) =>
 function build(): GameDetail[] {
   let installId = 1;
   return demoLibrary.map((g, gi): GameDetail => {
-    const installs: Install[] = g.installs.map((s) => ({
+    const installs: Install[] = g.installs.map((s, ii) => ({
       id: installId++,
       gameId: gi + 1,
       name: s.name,
@@ -41,6 +41,8 @@ function build(): GameDetail[] {
       playCount: s.sessions,
       // `&missing`: the first game's launchers aren't found (Phase 6, Fix install paths).
       exeMissing: gi === 0 && new URLSearchParams(location.search).has("missing"),
+      // `&steam`: the first game's first install launches through Steam (0.5.0).
+      steamAppId: gi === 0 && ii === 0 && new URLSearchParams(location.search).has("steam") ? 812560 : null,
       release: null,
       patches: [],
     }));
@@ -141,6 +143,7 @@ function demoReleases(g: GameDetail): ReleaseInfo[] {
       ownership: own(2, 0), uncensored: true, installIds: active.slice(0, 1).map((i) => i.id),
       extlinks: [
         { url: "https://example.com/store/demo", label: "Demo Store", name: "demostore" },
+        { url: "https://store.steampowered.com/app/812560/", label: "Steam", name: "steam" },
         { url: "https://example.com", label: "Official website", name: "website" },
       ],
     }),
@@ -403,6 +406,31 @@ export function installMockBackend() {
   mockIPC((cmd, args) => {
     const a = (args ?? {}) as Record<string, unknown>;
     switch (cmd) {
+      // "Find Steam games…" (0.5.0), invented games; `&nosteam` = no Steam here.
+      case "steam_scan": {
+        if (new URLSearchParams(location.search).has("nosteam")) return { steamFound: false, apps: [] };
+        const app = (appId: number, name: string, over: object = {}) => ({
+          appId, name, installDir: `/mock/Steam/steamapps/common/${name}`, installed: true, platform: "win", addedGameId: null, matches: [], ...over,
+        });
+        return {
+          steamFound: true,
+          apps: [
+            app(900010, "Amber Harbor", { platform: "lin" }),
+            app(812560, `${games[0].title}: Steam Edition`, {
+              matches: [
+                { gameId: 1, gameTitle: games[0].title, releaseId: "r9003", releaseTitle: `${games[0].title} (English)` },
+                { gameId: 1, gameTitle: games[0].title, releaseId: "r9004", releaseTitle: `${games[0].title} Console Edition` },
+              ],
+            }),
+            app(900020, games[2].title, { addedGameId: 3 }),
+            app(900030, "Zenith Ascending", { installed: false }),
+            // Not visual novels: they start unticked.
+            ...["Space Tractor", "Tractor Racing 2", "Goblin Depot", "Hex Quarry", "Rally of Teapots", "Turnip Tactics"].map((n, i) => app(900040 + i, n)),
+          ],
+        };
+      }
+      case "steam_import":
+        return (a.items as unknown[]).length;
       case "friends_list":
         return friends;
       case "friend_stats_data":
@@ -513,8 +541,13 @@ export function installMockBackend() {
         return games.find((x) => x.id === a.gameId)?.vndbId ? demoCharacters() : [];
       case "vndb_job_running":
         return false;
-      case "running_sessions":
-        return [];
+      case "running_sessions": {
+        // `&steamrun`: game 1 runs through Steam (`=wait`: Steam is still starting it;
+        // `=umu`: not Steam, Proton getting ready).
+        const run = new URLSearchParams(location.search).get("steamrun");
+        if (run === null) return [];
+        return [{ sessionId: 1, gameId: 1, installId: games[0].installs[0].id, startedAt: new Date().toISOString(), waiting: run === "wait" || run === "umu", playedS: 754, steam: run !== "umu" }];
+      }
       case "list_protons":
         return [
           { value: "GE-Proton", label: "GE-Proton (latest, downloaded by umu)" },

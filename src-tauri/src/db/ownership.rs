@@ -99,6 +99,14 @@ pub fn add_release_install(c: &Connection, game_id: i64, release_id: &str, exe_p
     Ok(id)
 }
 
+/// "Use Steam" on a release with a Steam store link: a new Steam install linked to it.
+pub fn add_release_steam_install(c: &Connection, game_id: i64, release_id: &str, app_id: u32) -> AppResult<i64> {
+    let name = release_install_name(c, game_id, release_id, None)?;
+    let id = installs::add_steam(c, game_id, app_id, Some(&name))?;
+    c.execute("UPDATE installs SET release_id = ?2 WHERE id = ?1", params![id, release_id])?;
+    Ok(id)
+}
+
 /// Links (or unlinks) an existing install; linking renames it after the release.
 pub fn link_install(c: &Connection, install_id: i64, release_id: Option<&str>) -> AppResult<()> {
     let inst = installs::get(c, install_id)?;
@@ -263,5 +271,20 @@ mod tests {
         assert!(db.with(|c| set(c, "r1", &Ownership { status: Some(7), ..Default::default() })).is_err());
         db.with(|c| set(c, "r349", &Ownership::default())).unwrap();
         assert!(db.with(|c| get(c, "r349")).unwrap().is_none(), "empty record is removed");
+    }
+    /// 0.5.0: "Use Steam" on a release makes a Steam install linked to it, named like any
+    /// other install of that release.
+    #[test]
+    fn a_release_can_get_a_steam_install() {
+        let db = Db::open_in_memory();
+        db.with(|c| {
+            let g = games::create(c, "G", None)?;
+            let id = add_release_steam_install(c, g, "r123", 812560)?;
+            let i = installs::get(c, id)?;
+            assert_eq!((i.release_id.as_deref(), i.steam_app_id, i.exe_missing), (Some("r123"), Some(812560), false));
+            assert_eq!(i.name, "r123", "an uncached release falls back to its ID, as for other installs");
+            Ok(())
+        })
+        .unwrap();
     }
 }

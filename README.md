@@ -2,7 +2,7 @@
 
 A visual novel library and launcher for Linux. Choumai keeps track of your VNs and their installs, pulls metadata from [VNDB](https://vndb.org), syncs your VNDB list, launches games natively or through Wine/Proton, and tracks how long you play.
 
-**Status:** 0.4.0, for Linux. Choumai is developed and tested on Fedora KDE Plasma, and the AppImage on Void Linux. 0.3.1 was the last version for Windows: its installer stays on the release page, but it gets no updates or fixes (see [Windows](#windows) below).
+**Status:** 0.5.0, for Linux. Choumai is developed and tested on Fedora KDE Plasma, and the AppImage on Void Linux. 0.3.1 was the last version for Windows: its installer stays on the release page, but it gets no updates or fixes (see [Windows](#windows) below).
 
 ![The Choumai library: a grid of VN covers with filters, search and sort](docs/screenshots/library.png)
 
@@ -29,7 +29,8 @@ A visual novel library and launcher for Linux. Choumai keeps track of your VNs a
 **Launching**
 - Each install has its own launch arguments, environment variables and wrapper command (e.g. `gamemoderun` or `mangohud`).
 - Native Linux games (including `.sh` launchers), or Windows games through Wine or Proton (via [umu-launcher](https://github.com/Open-Wine-Components/umu-launcher)). Prefix, Proton version and Japanese locale are set per install, with prefix tools (winecfg, winetricks) and a check for missing dependencies.
-- Stop asks the game to quit the normal way, so it can show its own "Quit?" dialog; Force close is there if it doesn't respond.
+- Steam games launch through Steam, which runs them with its own Proton and settings. "Find Steam games…" lists what Steam has installed and links it to your releases through VNDB's Steam links. Needs Steam from your distribution's packages; the Flatpak isn't supported.
+- Stop asks the game to quit the normal way, so it can show its own "Quit?" dialog; Force close is there if it doesn't respond. Steam games are the exception: Stop closes them immediately, so save first.
 
 **Playtime**
 - Tracking follows the game's whole process tree, so launchers that hand off to the real game are counted correctly, and helpers such as browsers or text editors aren't.
@@ -82,7 +83,7 @@ Download Choumai from the [Releases](https://github.com/Glynyc/Choumai/releases)
 **RPM (Fedora and similar):**
 
 ```sh
-sudo dnf install ./Choumai-0.4.0-1.x86_64.rpm
+sudo dnf install ./Choumai-0.5.0-1.x86_64.rpm
 ```
 
 This adds Choumai to your application menu (under Games).
@@ -90,18 +91,18 @@ This adds Choumai to your application menu (under Games).
 **AppImage (any distribution):**
 
 ```sh
-chmod +x Choumai_0.4.0_amd64.AppImage
-./Choumai_0.4.0_amd64.AppImage
+chmod +x Choumai_0.5.0_amd64.AppImage
+./Choumai_0.5.0_amd64.AppImage
 ```
 
 The AppImage needs glibc 2.35 or newer (Ubuntu 22.04, Debian 12, Fedora 36 and later distributions of about that age, current Void Linux and Arch).
 
-**If the AppImage stutters** when scrolling or hovering covers (seen on some systems; the RPM isn't affected), start it with one of these variables. Either one removes the stutter, but scrolling and hover animations then feel a little slower:
+**If Choumai stutters** when scrolling or hovering covers: this affects some systems and isn't specific to the AppImage (a build made on the same system stutters the same way). It seems to come from WebKitGTK's GPU rendering with some graphics drivers. Start Choumai with one of these variables (`choumai` instead of the AppImage file if you installed the RPM). Either one removes the stutter, but scrolling and hover animations then feel a little slower:
 
 ```sh
-WEBKIT_DISABLE_DMABUF_RENDERER=1 ./Choumai_0.4.0_amd64.AppImage
+WEBKIT_DISABLE_DMABUF_RENDERER=1 ./Choumai_0.5.0_amd64.AppImage
 # or
-WEBKIT_DISABLE_COMPOSITING_MODE=1 ./Choumai_0.4.0_amd64.AppImage
+WEBKIT_DISABLE_COMPOSITING_MODE=1 ./Choumai_0.5.0_amd64.AppImage
 ```
 
 Your library is stored in `~/.local/share/app.choumai.launcher/`.

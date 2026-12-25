@@ -42,6 +42,8 @@ import type {
   RunningInfo,
   ScanCandidate,
   ScanImport,
+  SteamImport,
+  SteamScan,
   SearchHit,
   LibraryImportSource,
   LibraryImportSummary,
@@ -72,6 +74,9 @@ export const api = {
 
   scanFolder: (path: string) => invoke<ScanCandidate[]>("scan_folder", { path }),
   importScan: (items: ScanImport[]) => invoke<number>("import_scan", { items }),
+  /** The games in Steam's libraries on this computer, matched to library releases. */
+  steamScan: () => invoke<SteamScan>("steam_scan"),
+  steamImport: (items: SteamImport[]) => invoke<number>("steam_import", { items }),
 
   getSettings: () => invoke<Record<string, string>>("get_settings"),
   setSetting: (key: string, value: string) => invoke<void>("set_setting", { key, value }),
@@ -168,6 +173,9 @@ export const api = {
   setOwnership: (releaseId: string, ownership: Ownership) => invoke<void>("set_ownership", { releaseId, ownership }),
   addReleaseInstall: (gameId: number, releaseId: string, exePath: string) =>
     invoke<number>("add_release_install", { gameId, releaseId, exePath }),
+  /** A new install that launches through Steam; `app` is an app ID or a store link. */
+  addSteamInstall: (gameId: number, releaseId: string | null, app: string) =>
+    invoke<number>("add_steam_install", { gameId, releaseId, app }),
   linkInstall: (installId: number, releaseId: string | null) => invoke<void>("link_install", { installId, releaseId }),
   setPatchApplied: (gameId: number, releaseId: string, installIds: number[]) =>
     invoke<void>("set_patch_applied", { gameId, releaseId, installIds }),

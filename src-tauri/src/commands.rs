@@ -136,6 +136,26 @@ pub async fn scan_folder(state: S<'_>, path: String) -> AppResult<Vec<ScanCandid
         .map_err(|e| AppError::msg(format!("Scan failed: {e}")))?
 }
 
+/// "Find Steam games…" (0.5.0): the games in Steam's libraries on this computer, each with
+/// the library releases VNDB links to it. Reads Steam's folders, never writes there.
+#[tauri::command(async)]
+pub fn steam_scan(state: S) -> AppResult<crate::steam::SteamScan> {
+    let libraries = crate::steam::libraries(&crate::steam::default_roots());
+    let apps = crate::steam::apps(&libraries);
+    Ok(crate::steam::SteamScan { steam_found: !libraries.is_empty(), apps: state.db.with(|c| crate::steam::describe(c, &apps))? })
+}
+
+/// Adds the picked Steam games as Steam installs. Returns the number added.
+#[tauri::command(async)]
+pub fn steam_import(state: S, items: Vec<crate::steam::SteamImport>) -> AppResult<usize> {
+    state.db.with(|c| {
+        let tx = c.transaction()?;
+        let n = crate::steam::import(&tx, &items)?;
+        tx.commit()?;
+        Ok(n)
+    })
+}
+
 /// Imports the chosen scan results. Items with a `game_id` become installs of that
 /// game; the rest create new games, where items sharing a title (ignoring case)
 /// become installs of one new game. Returns the number of installs added.

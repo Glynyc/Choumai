@@ -11,9 +11,16 @@ interface Toast {
 class Ui {
   page = $state<Page>("library");
   toasts = $state<Toast[]>([]);
+  /** An import or restore is replacing the library: ReplacingOverlay covers the app until the reload. */
+  replacing = $state<"" | "import" | "restore">("");
   /** The open in-app confirmation (shown by ConfirmHost in App.svelte). */
   confirmRequest = $state<ConfirmOptions | null>(null);
-  #confirms = new ConfirmQueue(() => (this.confirmRequest = this.#confirms.current));
+  /** The open request's id: a new one per request (see ConfirmQueue.id). */
+  confirmId = $state(0);
+  #confirms = new ConfirmQueue(() => {
+    this.confirmId = this.#confirms.id;
+    this.confirmRequest = this.#confirms.current;
+  });
 
   /** Asks in Choumai's own dialog. Resolves true only on the confirm button; Cancel, Esc and ✕ give false. */
   confirm(options: ConfirmOptions): Promise<boolean> {

@@ -7,11 +7,14 @@
   import Icon from "./Icon.svelte";
   import AddFromVndbDialog from "./AddFromVndbDialog.svelte";
   import ScanDialog from "./ScanDialog.svelte";
+  import SteamDialog from "./SteamDialog.svelte";
 
   let menuOpen = $state(false);
   let addBtn: HTMLButtonElement | undefined = $state();
   let menu: HTMLDivElement | undefined = $state();
   let scanning = $state(false);
+  // Dev: `/?mock&steamfind` opens "Find Steam games…".
+  let findingSteam = $state(import.meta.env.DEV && new URLSearchParams(location.search).has("steamfind"));
   // Dev only: `?mock&addvndb` opens the dialog, for screenshots.
   const devAdd = import.meta.env.DEV ? new URLSearchParams(location.search).get("addvndb") : null;
   let addingVndb = $state(devAdd !== null);
@@ -75,6 +78,7 @@
     <button onclick={addFromExe}><Icon name="plus" size={16} /> Add a game from its executable…</button>
     <button onclick={scan}><Icon name="folder" size={16} /> Scan a folder for games…</button>
     <button onclick={() => ((menuOpen = false), (addingVndb = true))}><Icon name="search" size={16} /> Add from VNDB…</button>
+    <button onclick={() => ((menuOpen = false), (findingSteam = true))}><Icon name="play" size={16} /> Find Steam games…</button>
   </div>
 {/if}
 
@@ -84,6 +88,10 @@
 
 {#if scanning}
   <ScanDialog onclose={() => (scanning = false)} />
+{/if}
+
+{#if findingSteam}
+  <SteamDialog onclose={() => (findingSteam = false)} />
 {/if}
 
 <style>

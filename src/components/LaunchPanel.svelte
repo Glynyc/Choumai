@@ -2,6 +2,7 @@
   import { api, errorText } from "../lib/api";
   import { formatPlaytime, formatRelative } from "../lib/format";
   import { installLabel } from "../lib/releases";
+  import { STEAM_STOP_HINT } from "../lib/steam";
   import { sessions } from "../lib/stores/sessions.svelte";
   import { ui } from "../lib/stores/ui.svelte";
   import type { GameDetail } from "../lib/types";
@@ -117,17 +118,23 @@
             class="btn danger-ghost stop"
             onclick={() => sessions.stop(running.sessionId)}
             disabled={sessions.isStopping(running)}
-            title="Ask the game to quit">{sessions.isStopping(running) ? "Closing…" : "Stop"}</button
+            title={running.steam && !running.waiting ? STEAM_STOP_HINT : running.steam ? "Stop waiting for Steam" : "Ask the game to quit"}>{sessions.isStopping(running) ? "Closing…" : "Stop"}</button
           >
         {/if}
       </div>
       {#if sessions.waitingToClose(running)}
         <p class="note" role="status">Waiting for the game to close… If it asks whether to quit, answer it in the game's window.</p>
       {/if}
-      {#if running.waiting && runningInstall?.runner !== "native"}
+      {#if running.steam && running.waiting}
         <p class="note">
-          {runningInstall?.runner === "umu" ? "Proton" : "Wine"} is getting ready. The first start can take a few minutes
-          ({runningInstall?.runner === "umu" ? "umu downloads Proton and " : ""}a new prefix is set up). Playtime starts when the game appears.
+          Waiting for Steam. If this takes long, check its window: it may be updating or asking something.
+        </p>
+      {:else if running.steam}
+        <p class="note">{active.length > 1 && runningInstall ? `Playing ${installLabel(runningInstall)}. ` : ""}{STEAM_STOP_HINT}</p>
+      {:else if running.waiting && runningInstall?.runner !== "native"}
+        <p class="note">
+          {runningInstall?.runner === "umu" ? "Proton" : "Wine"} is getting ready. The first start can take a few minutes{runningInstall?.runner === "umu" ? " (umu downloads Proton)" : ""}.
+          Playtime starts when the game appears.
         </p>
       {:else if runningInstall && active.length > 1}<p class="note">Playing {installLabel(runningInstall)}</p>{/if}
     {:else}
@@ -188,9 +195,16 @@
         </button>
       {/if}
       {#if !compact || runnerOpen}
-        {#key selected.id}
-          <RunnerSettings install={selected} onchanged={() => onchanged()} />
-        {/key}
+        {#if selected.steamAppId != null}
+          <!-- Steam starts the game with its own Proton, prefix and launch options. -->
+          <p class="note steam">
+            Launches through Steam (app {selected.steamAppId}). Proton, the prefix and launch options are set in Steam, not here.
+          </p>
+        {:else}
+          {#key selected.id}
+            <RunnerSettings install={selected} onchanged={() => onchanged()} />
+          {/key}
+        {/if}
       {/if}
     {/if}
   </div>
@@ -403,5 +417,21 @@
   }
   .not-installed .note {
     margin: 6px 0 12px;
+  }
+  /* Short windows (the modal's compact header, GameModal): keep room under the stats when a
+     note stands below the running button. */
+  @media (max-height: 640px) {
+    .fixed {
+      padding-top: 14px;
+    }
+    .launch-btn {
+      height: 46px;
+    }
+    .stats {
+      margin-top: 10px;
+    }
+    .stats div {
+      padding: 8px 10px;
+    }
   }
 </style>

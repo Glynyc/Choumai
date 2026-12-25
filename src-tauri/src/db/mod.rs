@@ -77,8 +77,15 @@ impl Db {
 
     /// Replaces the live database with the database file `source` (a backup, or an imported
     /// library), after `check` approves the live one. `what` names the source in errors.
+    ///
+    /// The source is first copied next to the library, **without the database lock** (it may
+    /// sit on a USB stick or a network share, and every other database command waits for
+    /// that lock), and that copy is what's checked and installed: the source itself may
+    /// change or vanish afterwards. The lock then covers the prerestore backup, a rename and
+    /// the migration.
     pub fn replace_with(&self, source: &Path, what: &str, check: impl FnOnce(&Connection) -> AppResult<()>) -> AppResult<()> {
-        let version = backup::verify(source)
+        let staged = Staged::copy(source, &self.path).map_err(|e| AppError::msg(format!("{what} can't be read: {e}")))?;
+        let version = backup::verify(&staged.path)
             .map_err(|e| AppError::msg(format!("{what} can't be used: {e}")))?;
         if version > migrations::LATEST {
             return Err(AppError::msg(format!(
@@ -99,18 +106,16 @@ impl Db {
         let old = std::mem::replace(&mut *guard, Connection::open_in_memory()?);
         old.close().map_err(|(_, e)| AppError::from(e))?;
 
-        let install = |from: &Path| -> AppResult<Connection> {
-            replace_db_file(from, &self.path)?;
-            open_and_migrate(&self.path, &self.backups_dir)
-        };
-        match install(source) {
+        let installed = staged.install(&self.path).and_then(|()| open_and_migrate(&self.path, &self.backups_dir));
+        match installed {
             Ok(conn) => {
                 *guard = conn;
                 Ok(())
             }
             Err(e) => {
                 // Roll back to the state before the restore.
-                *guard = install(&safety)?;
+                replace_db_file(&safety, &self.path)?;
+                *guard = open_and_migrate(&self.path, &self.backups_dir)?;
                 Err(AppError::msg(format!("Restore failed, your library was left unchanged: {e}")))
             }
         }
@@ -162,13 +167,51 @@ pub fn open_and_migrate(path: &Path, backups_dir: &Path) -> AppResult<Connection
 
 /// Copies `from` next to `to`, then renames it over `to`, removing any stale WAL files.
 fn replace_db_file(from: &Path, to: &Path) -> AppResult<()> {
-    let tmp = to.with_extension("sqlite.restore-tmp");
-    fs::copy(from, &tmp)?;
-    for ext in ["sqlite-wal", "sqlite-shm"] {
-        let _ = fs::remove_file(to.with_extension(ext));
+    Staged::copy(from, to)?.install(to)
+}
+
+/// A private copy of a database file, next to the library it may replace (same folder, so
+/// installing it is a rename). Deleted on drop unless it was installed.
+struct Staged {
+    path: PathBuf,
+}
+
+impl Staged {
+    fn copy(from: &Path, library: &Path) -> AppResult<Staged> {
+        // Its own name per copy: two replaces never share a file.
+        static NEXT: std::sync::atomic::AtomicU64 = std::sync::atomic::AtomicU64::new(1);
+        let n = NEXT.fetch_add(1, std::sync::atomic::Ordering::Relaxed);
+        let staged = Staged { path: library.with_extension(format!("sqlite.incoming-{}-{n}.tmp", std::process::id())) };
+        fs::copy(from, &staged.path)?;
+        Ok(staged)
     }
-    fs::rename(&tmp, to)?;
-    Ok(())
+
+    /// Renames the copy over `to`, removing any stale WAL files of the old database.
+    fn install(self, to: &Path) -> AppResult<()> {
+        // Opening the copy to check it may have left WAL files of its own.
+        self.remove_side_files();
+        for ext in ["sqlite-wal", "sqlite-shm"] {
+            let _ = fs::remove_file(to.with_extension(ext));
+        }
+        fs::rename(&self.path, to)?;
+        Ok(())
+    }
+
+    fn remove_side_files(&self) {
+        for suffix in ["-wal", "-shm"] {
+            let mut p = self.path.clone().into_os_string();
+            p.push(suffix);
+            let _ = fs::remove_file(p);
+        }
+    }
+}
+
+impl Drop for Staged {
+    fn drop(&mut self) {
+        // Already renamed away after an install: nothing to remove then.
+        let _ = fs::remove_file(&self.path);
+        self.remove_side_files();
+    }
 }
 
 #[cfg(test)]
@@ -298,6 +341,62 @@ mod tests {
         assert!(db.restore(corrupt).is_err());
 
         assert_eq!(count_backups(&db, "prerestore"), 0, "refused restores must not touch anything");
+    }
+
+    /// Review item 9 (0.5.0): the file that's installed is the copy that was checked, made
+    /// before the database is locked. The source may sit on a USB stick or a network share:
+    /// it can change or vanish after the check, and copying it must not hold the lock.
+    #[test]
+    fn replace_installs_the_checked_copy_not_the_source_as_it_is_later() {
+        let dir = tempfile::tempdir().unwrap();
+        let db = Db::open(dir.path()).unwrap();
+        db.with(|c| games::create(c, "Checked", None)).unwrap();
+        let checked = db.backup_now().unwrap();
+        db.with(|c| Ok(c.execute("UPDATE games SET title = 'Swapped in later'", [])?)).unwrap();
+        let other = db.backup_now().unwrap();
+        db.with(|c| Ok(c.execute("UPDATE games SET title = 'Live'", [])?)).unwrap();
+        let title = |db: &Db| -> String { db.with(|c| Ok(c.query_row("SELECT title FROM games", [], |r| r.get(0))?)).unwrap() };
+
+        // `check` runs under the lock, after the source was verified: the source changes now.
+        let source = dir.path().join("on-a-usb-stick.sqlite");
+        fs::copy(&checked, &source).unwrap();
+        db.replace_with(&source, "This backup file", |_| {
+            fs::copy(&other, &source)?;
+            Ok(())
+        })
+        .unwrap();
+        assert_eq!(title(&db), "Checked", "not what the file became after the check");
+
+        // Or it's gone by then (stick pulled): the checked copy is still installed.
+        fs::copy(&other, &source).unwrap();
+        db.replace_with(&source, "This backup file", |_| {
+            fs::remove_file(&source)?;
+            Ok(())
+        })
+        .unwrap();
+        assert_eq!(title(&db), "Swapped in later");
+
+        // Nothing is left behind next to the library.
+        let left: Vec<String> = fs::read_dir(dir.path())
+            .unwrap()
+            .flatten()
+            .map(|e| e.file_name().to_string_lossy().into_owned())
+            .filter(|n| n.contains("tmp"))
+            .collect();
+        assert!(left.is_empty(), "{left:?}");
+    }
+
+    /// A source that can't be used leaves no staged copy behind either.
+    #[test]
+    fn a_refused_source_leaves_no_staged_copy() {
+        let dir = tempfile::tempdir().unwrap();
+        let db = Db::open(dir.path()).unwrap();
+        let bad = dir.path().join("not-a-library.sqlite");
+        fs::write(&bad, vec![7u8; 4096]).unwrap();
+        assert!(db.replace_with(&bad, "This backup file", |_| Ok(())).is_err());
+        assert!(db.replace_with(&dir.path().join("missing.sqlite"), "This backup file", |_| Ok(())).is_err());
+        let names: Vec<String> = fs::read_dir(dir.path()).unwrap().flatten().map(|e| e.file_name().to_string_lossy().into_owned()).collect();
+        assert!(!names.iter().any(|n| n.contains("tmp")), "{names:?}");
     }
 
     #[test]

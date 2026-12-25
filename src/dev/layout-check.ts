@@ -33,17 +33,23 @@ const TOL = 1; // px
 
 /** Finishes running animations (the modal's open fade/scale). Headless compositors can
  *  throttle animation frames so much that the transition is still running when we measure,
- *  and a scale transform moves every rect between two reads. */
-function settleAnimations(): number {
-  const running = document.getAnimations().filter((a) => a.playState === "running" || a.pending);
-  for (const a of running) {
-    try {
+ *  and a scale transform moves every rect between two reads. Returns how many were running.
+ *  Endless ones (the "Running"/"Starting…" dot) can't finish: they're paused instead, added
+ *  to `paused` for the caller to resume, and not counted. */
+function settleAnimations(paused: Set<Animation>): number {
+  let finished = 0;
+  for (const a of document.getAnimations()) {
+    if (a.effect?.getComputedTiming().endTime === Infinity) {
+      if (!paused.has(a)) {
+        a.pause();
+        paused.add(a);
+      }
+    } else if (a.playState === "running" || a.pending) {
       a.finish();
-    } catch {
-      // Infinite animations (e.g. the "running" pulse) can't finish; they don't move layout.
+      finished++;
     }
   }
-  return running.length;
+  return finished;
 }
 
 const px = (n: number) => n.toFixed(1);
@@ -54,12 +60,14 @@ export async function checkModalLayout(): Promise<ModalLayout> {
   while (Date.now() < until && !(panel = document.querySelector<HTMLElement>(".panel.right"))?.querySelector(".stats")) await sleep(50);
   // Let async content (Proton list, etc.) arrive, then stop any transition mid-way.
   await sleep(300);
-  const settled = settleAnimations();
+  const paused = new Set<Animation>();
+  const settled = settleAnimations(paused);
   await frame();
   const errors: string[] = [];
   const fixed = panel?.querySelector<HTMLElement>(".fixed");
   const scroll = panel?.querySelector<HTMLElement>(".scroll");
   if (!panel || !fixed || !scroll) {
+    for (const a of paused) a.play();
     return {
       errors: ["modal right panel not found (.panel.right with .fixed and .scroll)"],
       viewport: [innerWidth, innerHeight],
@@ -71,7 +79,7 @@ export async function checkModalLayout(): Promise<ModalLayout> {
   }
   const p0 = panel;
   const oneColumn = getComputedStyle(scroll).overflowY === "visible";
-  if (settleAnimations() > 0) errors.push("animations were still starting after settling (measurements may be off)");
+  if (settleAnimations(paused) > 0) errors.push("animations were still starting after settling (measurements may be off)");
 
   // Positions relative to the panel, so transforms on ancestors don't matter.
   const rel = () => {
@@ -125,6 +133,7 @@ export async function checkModalLayout(): Promise<ModalLayout> {
   (document.activeElement as HTMLElement | null)?.blur();
   scroll.scrollTop = 0;
   await frame();
+  for (const a of paused) a.play();
   if (settled) console.info(`[choumai] layout check: finished ${settled} running animation(s) before measuring`);
 
   return {

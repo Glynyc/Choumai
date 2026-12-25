@@ -240,7 +240,8 @@ pub fn prefix_dir(state: State<AppState>, install_id: i64) -> AppResult<String> 
 }
 
 /// Starts winecfg or winetricks for the install's prefix and runner. Not a play
-/// session: it isn't tracked. Output goes to `<data>/logs/prefix-tools.log`.
+/// session: it isn't tracked. Output goes to `<data>/logs/prefix-tools.log`
+/// (started over past 1 MB, the previous one kept as `.old`).
 #[tauri::command(async)]
 pub fn run_prefix_tool(state: State<AppState>, install_id: i64, tool: String) -> AppResult<()> {
     let install = state.db.with(|c| installs::get(c, install_id))?;
@@ -255,7 +256,9 @@ pub fn run_prefix_tool(state: State<AppState>, install_id: i64, tool: String) ->
     }
     let logs = state.data_dir.join("logs");
     std::fs::create_dir_all(&logs)?;
-    let log = std::fs::OpenOptions::new().create(true).append(true).open(logs.join("prefix-tools.log"))?;
+    let log_path = logs.join("prefix-tools.log");
+    super::logs::rotate(&log_path, super::logs::TOOLS_MAX);
+    let log = std::fs::OpenOptions::new().create(true).append(true).open(log_path)?;
     let mut cmd = Command::new(&program);
     cmd.args(&args).envs(env).env_remove(super::MARKER_ENV).stdin(Stdio::null()).stdout(log.try_clone()?).stderr(log);
     let mut child = cmd.spawn().map_err(|e| AppError::msg(format!("Couldn't start {tool}: {e}")))?;

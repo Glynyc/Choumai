@@ -144,6 +144,8 @@ export interface Install {
   dateAdded: string;
   platform: InstallPlatform;
   /** The launcher isn't found on this computer (e.g. a library brought over from Linux) */
+  /** Set when the install launches through Steam (0.5.0); it then needs no executable */
+  steamAppId: number | null;
   exeMissing: boolean;
   playtimeS: number;
   lastPlayed: string | null;
@@ -267,6 +269,8 @@ export interface InstallUpdate {
   env?: Record<string, string> | null;
   /** Wrapper command (e.g. gamemoderun); omitted keeps it */
   extraArgs?: string | null;
+  /** Steam app ID or store link, as typed; omitted keeps it, "" makes it a normal install again */
+  steamApp?: string | null;
 }
 
 export interface DepCheck {
@@ -294,6 +298,40 @@ export interface ScanCandidate {
   sizeBytes: number;
   recommended: boolean;
   alreadyAdded: boolean;
+}
+
+/** A cached release of a library game that VNDB links to a Steam app */
+export interface SteamMatch {
+  gameId: number;
+  gameTitle: string;
+  releaseId: string;
+  releaseTitle: string;
+}
+
+/** One game found in Steam's libraries ("Find Steam games…", 0.5.0) */
+export interface SteamFound {
+  appId: number;
+  name: string;
+  installDir: string;
+  /** false while Steam is still downloading it */
+  installed: boolean;
+  platform: InstallPlatform;
+  /** The game that already has an install for this app */
+  addedGameId: number | null;
+  matches: SteamMatch[];
+}
+
+export interface SteamScan {
+  steamFound: boolean;
+  apps: SteamFound[];
+}
+
+export interface SteamImport {
+  appId: number;
+  title: string;
+  gameId: number | null;
+  releaseId: string | null;
+  platform: InstallPlatform;
 }
 
 export interface ScanImport {
@@ -468,6 +506,8 @@ export interface RunningInfo {
   waiting: boolean;
   /** Playtime counted so far, sleep left out (0.3.1) */
   playedS: number;
+  /** Launched through Steam: Stop closes the game at once */
+  steam: boolean;
 }
 
 export interface SessionEvent {
@@ -482,6 +522,8 @@ export interface SessionEvent {
   message: string | null;
   /** Playtime counted so far, sleep left out (0.3.1) */
   playedS: number;
+  /** Launched through Steam: Stop closes the game at once */
+  steam: boolean;
 }
 
 // ── VNDB account sync (3b) ───────────────────────────────────────────────────

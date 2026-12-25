@@ -119,6 +119,16 @@ impl HostWatch {
         Some(self.written(now))
     }
 
+    /// The game has been seen (it may be gone again).
+    pub fn appeared(&self) -> bool {
+        self.first_seen.is_some()
+    }
+
+    /// The game was seen and is gone.
+    pub fn ended(&self) -> bool {
+        self.ended
+    }
+
     fn written(&mut self, now: DateTime<Utc>) -> HostState {
         self.last_write = Some(now);
         self.state(false, None)
@@ -219,7 +229,7 @@ mod tests {
     use chrono::Duration as D;
 
     fn p(pid: u32, ppid: u32, name: &str, marker: Option<&str>) -> Proc {
-        Proc { pid, ppid, names: vec![name.into()], marker: marker.map(String::from) }
+        Proc { pid, ppid, names: vec![name.into()], steam_app: None, marker: marker.map(String::from) }
     }
 
     #[test]

@@ -52,6 +52,7 @@ class Sessions {
         startedAt: e.startedAt,
         waiting: e.waiting,
         playedS: e.playedS,
+        steam: e.steam,
       });
     } else {
       delete this.running[e.gameId];

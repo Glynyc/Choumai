@@ -7,6 +7,7 @@ mod migrate;
 mod paths;
 mod net;
 mod scan;
+mod steam;
 pub mod secrets;
 mod tray;
 mod util;
@@ -147,6 +148,8 @@ pub fn run() {
             commands::pick_install,
             commands::scan_folder,
             commands::import_scan,
+            commands::steam_scan,
+            commands::steam_import,
             commands::get_settings,
             commands::set_setting,
             commands::app_info,
@@ -216,6 +219,7 @@ pub fn run() {
             vndb_commands::set_ownership,
             vndb_commands::add_release_install,
             vndb_commands::link_install,
+            vndb_commands::add_steam_install,
             vndb_commands::set_patch_applied,
             vndb_commands::friends_list,
             vndb_commands::friend_add,

@@ -61,3 +61,29 @@ test("no native confirm() anywhere in the app", () => {
   walk(root);
   assert.deepEqual(offenders, [], "use ui.confirm() (in-app dialog) instead");
 });
+
+// 0.5.0 (found in the real app): "Import a backup file…" asks, imports, then shows its summary
+// through ui.confirm() again. The import took 177 ms, the first dialog's closing animation
+// 140 ms: Svelte hadn't destroyed the closing dialog yet, so the summary was shown in the same
+// ConfirmDialog instance, still in its "Working…" state (buttons disabled, ✕ and Esc ignored),
+// and the window was stuck. Every request must get a dialog of its own.
+test("every request has its own id, so a dialog is never reused for the next one", async () => {
+  const q = new ConfirmQueue();
+  const first = q.ask(opts);
+  const firstId = q.id;
+  q.answer(true);
+  assert.equal(await first, true);
+  const second = q.ask(opts); // the same options object, straight after the first answer
+  assert.notEqual(q.id, firstId);
+  const secondId = q.id;
+  q.ask(opts); // superseding a pending request is a new request too
+  assert.equal(await second, false);
+  assert.notEqual(q.id, secondId);
+});
+
+test("ConfirmHost creates a new dialog per request (keyed by the request id)", () => {
+  const host = readFileSync("src/components/ConfirmHost.svelte", "utf8");
+  assert.match(host, /\{#key ui\.confirmId\}\s*<ConfirmDialog[\s\S]*?\/>\s*\{\/key\}/);
+  const store = readFileSync("src/lib/stores/ui.svelte.ts", "utf8");
+  assert.match(store, /this\.confirmId = this\.#confirms\.id/);
+});

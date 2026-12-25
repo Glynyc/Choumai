@@ -622,6 +622,23 @@ pub fn add_release_install(state: S, game_id: i64, release_id: String, exe_path:
     })
 }
 
+/// A new install that launches through Steam (0.5.0), linked to `release_id` if given.
+/// `app` is an app ID or a Steam store link.
+#[tauri::command(async)]
+pub fn add_steam_install(state: S, game_id: i64, release_id: Option<String>, app: String) -> AppResult<i64> {
+    let app_id = crate::steam::parse_app_id(&app)
+        .ok_or_else(|| AppError::msg("That isn't a Steam app ID. Enter the number, or the game's Steam store link."))?;
+    state.db.with(|c| {
+        let tx = c.transaction()?;
+        let id = match &release_id {
+            Some(rid) => ownership::add_release_steam_install(&tx, game_id, rid, app_id)?,
+            None => crate::db::installs::add_steam(&tx, game_id, app_id, None)?,
+        };
+        tx.commit()?;
+        Ok(id)
+    })
+}
+
 #[tauri::command(async)]
 pub fn link_install(state: S, install_id: i64, release_id: Option<String>) -> AppResult<()> {
     state.db.with(|c| ownership::link_install(c, install_id, release_id.as_deref()))

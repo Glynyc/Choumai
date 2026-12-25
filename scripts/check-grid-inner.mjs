@@ -8,6 +8,7 @@
 // and scenarios and asserts: a multi-column CSS grid, every card the same size,
 // the expected number of columns, rows aligned, nothing wider than its column.
 // Scenario "modal" checks the detail modal's right panel instead (src/dev/layout-check.ts).
+// Scenario "confirm" checks confirm dialogs asked in quick succession (src/dev/confirm-check.ts).
 
 import { spawn } from "node:child_process";
 import { existsSync, mkdirSync } from "node:fs";
@@ -43,6 +44,8 @@ const CASES = [
   { w: 1000, h: 700, scenario: "modal" },
   { w: 1000, h: 560, scenario: "modal" },
   { w: 2560, h: 1440, scenario: "modal" },
+  // A confirm that follows another at once is a usable dialog of its own (src/dev/confirm-check.ts).
+  { w: 1320, h: 840, scenario: "confirm" },
   // Hovering a card must not change how its neighbours are drawn (scripts/grid_hover.py).
   { w: 1320, h: 840, scenario: "hover" },
 ];
@@ -57,7 +60,7 @@ const tracksOf = (r) => r.columns.split(" ").filter(Boolean).length;
 function check(r, scenario, minCard = MIN_CARD) {
   const errors = [];
   if (r.error) return [r.error];
-  if (scenario === "modal") return r.errors;
+  if (scenario === "modal" || scenario === "confirm") return r.errors;
   if (isHover(scenario)) {
     // The hovered card's glow may tint a neighbour's edge faintly; anything stronger means the
     // neighbour itself was drawn differently (WebKitGTK redrew it a pixel larger while composited).
@@ -220,6 +223,8 @@ async function main() {
       } else if (isHover(c.scenario)) {
         const faint = Math.max(0, ...r.frames.flatMap((f) => Object.values(f.frames).map((d) => d.cover.max)));
         console.log(`✓ ${name}: ${r.frames.length} neighbours unchanged while card ${r.target} lifts and settles (${r.hover} hover; glow tint at most ${faint}/255)`);
+      } else if (c.scenario === "confirm") {
+        console.log(`✓ ${name}: every confirm dialog could be answered (${r.cases.join(", ")})`);
       } else if (c.scenario === "modal") {
         console.log(`✓ ${name}: one scroll area, no overlap (fixed ${r.fixed.h}px, runner area ${r.scroll.h}px${r.compact ? ", runner settings collapsed" : ""})`);
       } else {

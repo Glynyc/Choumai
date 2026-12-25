@@ -48,6 +48,10 @@ pub fn run() -> i32 {
             let _ = writeln!(f, "[choumai] {k}={v}");
         }
     }
+    // Keep the log under its size limit while the game writes to it (`logs.rs`).
+    if let (Some(_), Some(path)) = (&log, &spec.log) {
+        super::logs::spawn_cap(path.clone());
+    }
     let (out, err) = match &log {
         Some(f) => (f.try_clone().map(Stdio::from).unwrap_or(Stdio::null()), f.try_clone().map(Stdio::from).unwrap_or(Stdio::null())),
         None => (Stdio::null(), Stdio::null()),

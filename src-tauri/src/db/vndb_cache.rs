@@ -151,16 +151,23 @@ pub fn store_staff(c: &Connection, st: &Value) -> AppResult<()> {
     Ok(())
 }
 
+/// Pending images that something in the cache shows. The wanted IDs are collected in one
+/// pass (each release's JSON is parsed once) and the pending rows are checked against that
+/// set: up to 0.4.0 the three lookups ran again for every pending image (review item 5).
+const PENDING_IMAGES_SQL: &str = "WITH wanted(id) AS (
+           SELECT image_id FROM vndb_vns WHERE image_id IS NOT NULL
+           UNION
+           SELECT image_id FROM vndb_characters WHERE image_id IS NOT NULL
+           UNION
+           SELECT json_extract(j.value, '$.id') FROM vndb_releases r, json_each(r.raw_json, '$.images') j
+            WHERE json_extract(j.value, '$.type') = 'pkgfront')
+         SELECT i.id, i.url FROM vndb_images i
+          WHERE i.local_path IS NULL AND i.id IN (SELECT id FROM wanted)
+          ORDER BY i.id";
+
 /// Images still to download: VN covers, character images and release package fronts.
 pub fn images_to_download(c: &Connection) -> AppResult<Vec<(String, String)>> {
-    let mut stmt = c.prepare(
-        "SELECT id, url FROM vndb_images i WHERE local_path IS NULL AND (
-           EXISTS (SELECT 1 FROM vndb_vns v WHERE v.image_id = i.id)
-           OR EXISTS (SELECT 1 FROM vndb_characters ch WHERE ch.image_id = i.id)
-           OR EXISTS (SELECT 1 FROM vndb_releases r, json_each(r.raw_json, '$.images') j
-                      WHERE json_extract(j.value, '$.id') = i.id AND json_extract(j.value, '$.type') = 'pkgfront'))
-         ORDER BY id",
-    )?;
+    let mut stmt = c.prepare(PENDING_IMAGES_SQL)?;
     let rows = stmt.query_map([], |r| Ok((r.get(0)?, r.get(1)?)))?;
     Ok(rows.collect::<Result<_, _>>()?)
 }
@@ -174,4 +181,107 @@ pub fn set_image_error(c: &Connection, id: &str, error: &str) -> AppResult<()> {
     let short: String = error.chars().take(300).collect();
     c.execute("UPDATE vndb_images SET download_error = ?2 WHERE id = ?1", params![id, short])?;
     Ok(())
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use crate::db::Db;
+
+    /// The query as it was up to 0.4.0: for every pending image, three subqueries, one of
+    /// which parsed every release's JSON again.
+    const OLD_PENDING_IMAGES_SQL: &str = "SELECT id, url FROM vndb_images i WHERE local_path IS NULL AND (
+           EXISTS (SELECT 1 FROM vndb_vns v WHERE v.image_id = i.id)
+           OR EXISTS (SELECT 1 FROM vndb_characters ch WHERE ch.image_id = i.id)
+           OR EXISTS (SELECT 1 FROM vndb_releases r, json_each(r.raw_json, '$.images') j
+                      WHERE json_extract(j.value, '$.id') = i.id AND json_extract(j.value, '$.type') = 'pkgfront'))
+         ORDER BY id";
+
+    fn pending(c: &Connection, sql: &str) -> Vec<(String, String)> {
+        c.prepare(sql).unwrap().query_map([], |r| Ok((r.get(0)?, r.get(1)?))).unwrap().collect::<Result<_, _>>().unwrap()
+    }
+
+    /// `n` VNs, characters and releases, each with images: wanted ones (cover, character
+    /// image, package front), unwanted ones (a release's other images, an orphan), and some
+    /// already downloaded.
+    fn fill(c: &Connection, n: usize) {
+        let tx = c.unchecked_transaction().unwrap();
+        let image = |id: String, done: bool| {
+            tx.execute(
+                "INSERT INTO vndb_images (id, url, local_path) VALUES (?1, 'https://t.vndb.org/x/' || ?1 || '.jpg', ?2)",
+                params![id, done.then_some("/images/x.jpg")],
+            )
+            .unwrap();
+        };
+        for i in 0..n {
+            let done = i % 5 == 0;
+            image(format!("cv{i}"), done);
+            image(format!("ch{i}"), done);
+            image(format!("cv{}", 100_000 + i), done); // package front
+            image(format!("cv{}", 200_000 + i), false); // a release's disc image: never downloaded
+            image(format!("sf{i}"), false); // on no VN, character or release
+            tx.execute("INSERT INTO vndb_vns (id, title, image_id, raw_json, fetched_at) VALUES (?1, 't', ?2, '{}', 'x')", params![format!("v{i}"), format!("cv{i}")]).unwrap();
+            tx.execute("INSERT INTO vndb_characters (id, name, image_id, raw_json, fetched_at) VALUES (?1, 'n', ?2, '{}', 'x')", params![format!("c{i}"), format!("ch{i}")]).unwrap();
+            let raw = serde_json::json!({ "id": format!("r{i}"), "images": [
+                { "id": format!("cv{}", 100_000 + i), "type": "pkgfront" },
+                { "id": format!("cv{}", 200_000 + i), "type": "dig" },
+            ]});
+            tx.execute("INSERT INTO vndb_releases (id, title, raw_json, fetched_at) VALUES (?1, 't', ?2, 'x')", params![format!("r{i}"), raw.to_string()]).unwrap();
+        }
+        // Rows the query must cope with: no image, no images list.
+        tx.execute_batch(
+            "INSERT INTO vndb_vns (id, title, raw_json, fetched_at) VALUES ('v-none', 't', '{}', 'x');
+             INSERT INTO vndb_characters (id, name, raw_json, fetched_at) VALUES ('c-none', 'n', '{}', 'x');
+             INSERT INTO vndb_releases (id, title, raw_json, fetched_at) VALUES ('r-none', 't', '{}', 'x'), ('r-null', 't', '{\"images\":null}', 'x');",
+        )
+        .unwrap();
+        tx.commit().unwrap();
+    }
+
+    /// Review item 5 (0.5.0): the pending-images query does its work once, not once per
+    /// pending image. After a backup import every image is pending (thousands), and the old
+    /// query then parsed every release's JSON for each of them, with the database locked.
+    #[test]
+    fn pending_images_query_does_not_repeat_work_per_image() {
+        let db = Db::open_in_memory();
+        db.with(|c| {
+            fill(c, 40);
+            let got = images_to_download(c)?;
+            // Covers, character images and package fronts that aren't downloaded yet; nothing else.
+            assert_eq!(got.len(), 3 * 32);
+            assert!(got.iter().all(|(id, url)| url.ends_with(&format!("{id}.jpg"))));
+            assert!(!got.iter().any(|(id, _)| id.starts_with("sf") || id.starts_with("cv2000")));
+            assert_eq!(got, pending(c, OLD_PENDING_IMAGES_SQL), "same images, same order as the old query");
+
+            let plan: Vec<String> = c
+                .prepare(&format!("EXPLAIN QUERY PLAN {PENDING_IMAGES_SQL}"))?
+                .query_map([], |r| r.get::<_, String>(3))?
+                .collect::<Result<_, _>>()?;
+            assert!(
+                !plan.iter().any(|step| step.contains("CORRELATED")),
+                "a subquery runs again for every pending image:\n{}",
+                plan.join("\n")
+            );
+            Ok(())
+        })
+        .unwrap();
+    }
+
+    /// Not run by default: prints how long the old and the new query take on a library the
+    /// size of one after a backup import (`cargo test pending_images_timing -- --ignored --nocapture`).
+    #[test]
+    #[ignore]
+    fn pending_images_timing() {
+        let db = Db::open_in_memory();
+        db.with(|c| {
+            fill(c, 3000);
+            for (name, sql) in [("new", PENDING_IMAGES_SQL), ("old", OLD_PENDING_IMAGES_SQL)] {
+                let t = std::time::Instant::now();
+                let n = pending(c, sql).len();
+                eprintln!("{name}: {n} pending images in {} ms", t.elapsed().as_millis());
+            }
+            Ok(())
+        })
+        .unwrap();
+    }
 }

@@ -10,6 +10,7 @@ webkit2gtk4.1 (both already required to build Tauri on Fedora).
 usage: grid_probe.py URL WIDTH HEIGHT SCENARIO [PNG]
   SCENARIO: initial | switch (list view, then back to grid) | long (long unbroken titles)
             | modal (opens game 1 and runs src/dev/layout-check.ts on its right panel)
+            | confirm (runs src/dev/confirm-check.ts: confirm dialogs asked in quick succession)
             | hover[:noglow][:nolift][:layers] (hovers one card with JPEG covers of several
               natural sizes and compares what WebKitGTK really drew for its neighbours
               before, during and after the lift; PNG is then a file name prefix)
@@ -34,6 +35,12 @@ if (scenario === "modal") {
   while (Date.now() < until && !window.__choumaiCheckModal) await sleep(100);
   if (!window.__choumaiCheckModal) return { error: "layout check not loaded (needs ?mock in a dev build)" };
   return await window.__choumaiCheckModal();
+}
+if (scenario === "confirm") {
+  const until = Date.now() + 10000;
+  while (Date.now() < until && !window.__choumaiCheckConfirm) await sleep(100);
+  if (!window.__choumaiCheckConfirm) return { error: "confirm check not loaded (needs ?mock in a dev build)" };
+  return await window.__choumaiCheckConfirm();
 }
 const findGrid = () => document.querySelector('[data-testid="cover-grid"]');
 const until = Date.now() + 10000;

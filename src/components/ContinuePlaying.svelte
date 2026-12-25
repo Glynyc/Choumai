@@ -4,6 +4,7 @@
   import { formatPlaytime, formatRelative } from "../lib/format";
   import { cardsPerRow } from "../lib/routes";
   import { library } from "../lib/stores/library.svelte";
+  import { STEAM_STOP_HINT } from "../lib/steam";
   import { sessions } from "../lib/stores/sessions.svelte";
   import { ui } from "../lib/stores/ui.svelte";
   import type { RecentGame } from "../lib/types";
@@ -62,7 +63,7 @@
               class="btn small playing"
               onclick={() => sessions.stop(running.sessionId)}
               disabled={sessions.isStopping(running)}
-              title="Stop the game"
+              title={running.steam && !running.waiting ? STEAM_STOP_HINT : "Stop the game"}
             >
               {sessions.isStopping(running) ? "Closing…" : `${running.waiting ? "Starting…" : "● Playing"} · Stop`}
             </button>
